@@ -1,4 +1,4 @@
-const CACHE_NAME = 'estudio-pro-v3';
+const CACHE_NAME = 'estudio-pro-v5';
 const urlsToCache = [
   './',
   './index.html',

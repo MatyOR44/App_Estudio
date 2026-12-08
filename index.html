@@ -201,7 +201,7 @@
         .tab-view.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* SUB-NAVEGACIÓN IDIOMAS (4 PESTAÑAS) */
+        /* SUB-NAVEGACIÓN (4 PESTAÑAS EN REPASO E IDIOMAS) */
         .sub-nav {
             display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
             background: rgba(0,0,0,0.3); padding: 5px;
@@ -212,6 +212,7 @@
             color: var(--texto-sec); font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif;
         }
         .sub-nav button.activo { background: var(--secundario); color: #fff; }
+        .sub-nav.facu-rep button.activo { background: var(--primario); color: #fff; }
 
         /* CHIPS Y BADGES */
         .pill {
@@ -320,7 +321,7 @@
         .sprint-dia.atrasado { border-color: rgba(255,159,10,0.45); }
         .sprint-dia-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; font-weight: 800; }
 
-        /* FLASHCARDS, QUIZ, DICCIONARIO, SINÓNIMOS, READING Y CHAT */
+        /* FLASHCARDS, QUIZ, TUTOR, MESA ORAL, DICCIONARIO Y READING */
         .flashcard-box {
             background: var(--glass-soft); border: 1px solid var(--glass-border);
             border-left: 4px solid var(--secundario); border-radius: 16px; padding: 15px; margin-bottom: 12px;
@@ -338,6 +339,37 @@
         }
         .quiz-opt.ok { background: rgba(52,199,89,0.22); border-color: var(--exito); color: #A6F7BC; }
         .quiz-opt.err { background: rgba(255,69,58,0.22); border-color: var(--peligro); color: #FF9C96; }
+
+        .foto-chip {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            background: rgba(50,173,230,0.14); border: 1px solid rgba(50,173,230,0.4);
+            border-radius: 10px; padding: 7px 10px; margin-bottom: 10px; font-size: 12px; color: var(--cian);
+        }
+        .tutor-step-card {
+            background: rgba(0,0,0,0.32); border: 1px solid var(--glass-border);
+            border-left: 4px solid var(--cian); border-radius: 14px; padding: 12px 13px;
+            margin-bottom: 10px; font-size: 13px; line-height: 1.52; overflow-x: auto;
+        }
+        .tutor-step-card.user {
+            border-left-color: var(--primario); background: rgba(0,122,255,0.12);
+        }
+        .tutor-step-card.solucion {
+            border-left-color: var(--exito); background: rgba(52,199,89,0.09);
+        }
+        .tutor-bloque {
+            margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+            background: rgba(255,255,255,0.04); font-size: 12.5px;
+        }
+        .oral-eval-box {
+            margin-top: 8px; padding: 9px 11px; border-radius: 10px;
+            background: rgba(0,0,0,0.36); border-left: 3px solid var(--alerta);
+            font-size: 12px; line-height: 1.45;
+        }
+        .oral-nota-card {
+            background: linear-gradient(135deg, rgba(52,199,89,0.14), rgba(0,122,255,0.14));
+            border: 1px solid rgba(52,199,89,0.45); border-radius: 16px;
+            padding: 15px; margin-top: 12px;
+        }
 
         .dict-result {
             background: rgba(0,0,0,0.34); border: 1px solid rgba(94,92,230,0.45);
@@ -366,11 +398,11 @@
         }
 
         .chat-box {
-            max-height: 360px; overflow-y: auto; padding: 6px 2px; margin-bottom: 10px;
+            max-height: 390px; overflow-y: auto; padding: 6px 2px; margin-bottom: 10px;
             display: flex; flex-direction: column; gap: 10px;
         }
         .chat-msg {
-            padding: 11px 13px; border-radius: 14px; font-size: 13px; line-height: 1.45; max-width: 92%;
+            padding: 11px 13px; border-radius: 14px; font-size: 13px; line-height: 1.48; max-width: 94%;
         }
         .chat-msg.ai { align-self: flex-start; background: rgba(94,92,230,0.18); border: 1px solid rgba(94,92,230,0.4); }
         .chat-msg.user { align-self: flex-end; background: rgba(0,122,255,0.22); border: 1px solid rgba(0,122,255,0.45); }
@@ -496,7 +528,7 @@
                     <div id="colaHoyLista"></div>
                     <div id="avisoRepasosHoy" class="oculto" style="margin-top:10px; padding:10px 12px; border-radius:12px; background:rgba(94,92,230,0.14); border:1px solid rgba(94,92,230,0.4); display:flex; justify-content:space-between; align-items:center; gap:8px;">
                         <span id="txtAvisoRepasosHoy" style="font-size:12px; color:#C5C3FF; font-weight:700;"></span>
-                        <button type="button" class="btn-sm ia" onclick="cambiarTab('tab-repaso', 3)">Repasar →</button>
+                        <button type="button" class="btn-sm ia" onclick="cambiarTab('tab-repaso', 3); cambiarSubRepaso('tarjetas')">Repasar →</button>
                     </div>
                 </div>
 
@@ -528,7 +560,6 @@
                         <div class="barra-bg"><div id="pomoBarra" class="barra-fill" style="width:100%; background:var(--primario);"></div></div>
                     </div>
 
-                    <!-- RESUMEN SEMANAL DE HORAS POR MATERIA -->
                     <div id="resumenSemanalHoras" style="margin-top:12px;"></div>
                 </div>
             </div>
@@ -618,68 +649,182 @@
                 <div id="contenedorSprintsActivos"></div>
             </div>
 
-            <!-- TAB 4: REPASO -->
+            <!-- TAB 4: REPASO (4 SUB-PESTAÑAS: TARJETAS / QUIZ / TUTOR / ORAL) -->
             <div id="tab-repaso" class="tab-view">
-                <div class="card" style="border-top: 3px solid var(--secundario);">
-                    <h2>📝 Simulacro Rápido IA (5 Preguntas)</h2>
-                    <p class="subtxt">Ponete a prueba antes de un parcial o final. Si fallás alguna, podés mandarla a tus Flashcards en 1 toque.</p>
-                    <div class="fila stack-sm">
-                        <select id="quizMateriaSel" onchange="poblarUnidadesQuiz()"></select>
-                        <select id="quizUnidadSel"><option value="">-- Toda la materia --</option></select>
-                    </div>
-                    <input type="text" id="quizTemaLibre" placeholder="Opcional: foco específico (Ej: Método de Newton-Raphson)">
-                    <button type="button" id="btnGenerarQuiz" class="btn btn-ia" onclick="generarMiniQuizIA()">✨ Armar Simulacro de 5 Preguntas</button>
-                    <div id="estadoQuizIA" class="oculto" style="margin-top:10px; font-size:12px; color:#C5C3FF; text-align:center;"></div>
-                    <div id="contenedorQuizIA" class="oculto" style="margin-top:12px;"></div>
+
+                <div class="sub-nav facu-rep">
+                    <button type="button" id="facuRepSubBtn-tarjetas" class="activo" onclick="cambiarSubRepaso('tarjetas')">🃏 Tarjetas</button>
+                    <button type="button" id="facuRepSubBtn-quiz" onclick="cambiarSubRepaso('quiz')">📝 Quiz</button>
+                    <button type="button" id="facuRepSubBtn-tutor" onclick="cambiarSubRepaso('tutor')">🧑‍🏫 Tutor</button>
+                    <button type="button" id="facuRepSubBtn-oral" onclick="cambiarSubRepaso('oral')">🎙️ Oral</button>
                 </div>
 
-                <div class="card">
-                    <h2>
-                        <span>🧠 Flashcards para Hoy</span>
-                        <button type="button" class="btn-sm" onclick="imprimirMachete()">🖨️ PDF</button>
-                    </h2>
-                    <select id="filtroRepasoMateria" onchange="renderizarRepasosHoy()" style="margin-bottom:12px;">
-                        <option value="">Todas las materias</option>
-                    </select>
-                    <div id="listaRepasosHoy"></div>
+                <!-- SUB-TAB 4.1: FLASHCARDS SM-2 -->
+                <div id="facu-sub-tarjetas">
+                    <div class="card">
+                        <h2>
+                            <span>🧠 Flashcards para Hoy</span>
+                            <button type="button" class="btn-sm" onclick="imprimirMachete()">🖨️ PDF</button>
+                        </h2>
+                        <select id="filtroRepasoMateria" onchange="renderizarRepasosHoy()" style="margin-bottom:12px;">
+                            <option value="">Todas las materias</option>
+                        </select>
+                        <div id="listaRepasosHoy"></div>
 
-                    <!-- EXPLORADOR / EDITOR DE TODAS LAS FLASHCARDS -->
-                    <details style="margin-top:14px; border-top:1px dashed var(--glass-border); padding-top:10px;">
-                        <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--texto-sec);">
-                            🗂️ Ver y editar todas mis tarjetas (<span id="contadorTodasFc">0</span>)
-                        </summary>
-                        <div style="margin-top:10px;">
-                            <input type="text" id="buscarTodasFc" placeholder="🔍 Buscar por pregunta, respuesta o materia..." oninput="renderizarTodasFlashcards()">
-                            <div id="listaTodasFc" style="max-height:280px; overflow-y:auto;"></div>
-                        </div>
-                    </details>
-                </div>
-
-                <div class="card">
-                    <h2>✨ Crear Flashcards (Con IA o Manual)</h2>
-                    <div style="background:rgba(94,92,230,0.12); border:1px solid rgba(94,92,230,0.4); border-radius:14px; padding:12px; margin-bottom:14px;">
-                        <strong style="font-size:13px; color:#C5C3FF; display:block; margin-bottom:4px;">🤖 Desde apuntes o foto de fórmula</strong>
-                        <span style="font-size:11.5px; color:var(--texto-sec); display:block; margin-bottom:8px;">Pegá un resumen o subí foto de una hoja y Gemini genera 4 tarjetas listas con LaTeX.</span>
-                        <select id="iaFcMateriaSel" style="margin-bottom:8px;"></select>
-                        <textarea id="iaFcTexto" rows="3" placeholder="Pegá apuntes, definiciones o teoremas acá (o dejá vacío y subí foto)..."></textarea>
-                        <input type="file" id="iaFcFoto" accept="image/*" style="display:none" onchange="generarFlashcardsConIA(this.files[0])">
-                        <div class="fila">
-                            <button type="button" class="btn btn-ia" style="padding:10px; font-size:12.5px;" onclick="generarFlashcardsConIA(null)">✨ Desde Texto</button>
-                            <button type="button" class="btn btn-sec" style="padding:10px; font-size:12.5px;" onclick="document.getElementById('iaFcFoto').click()">📷 Desde Foto</button>
-                        </div>
-                        <div id="estadoIaFc" class="oculto" style="margin-top:8px; font-size:12px; color:#C5C3FF;"></div>
+                        <details style="margin-top:14px; border-top:1px dashed var(--glass-border); padding-top:10px;">
+                            <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--texto-sec);">
+                                🗂️ Ver y editar todas mis tarjetas (<span id="contadorTodasFc">0</span>)
+                            </summary>
+                            <div style="margin-top:10px;">
+                                <input type="text" id="buscarTodasFc" placeholder="🔍 Buscar por pregunta, respuesta o materia..." oninput="renderizarTodasFlashcards()">
+                                <div id="listaTodasFc" style="max-height:280px; overflow-y:auto;"></div>
+                            </div>
+                        </details>
                     </div>
 
-                    <details>
-                        <summary style="cursor:pointer; font-size:13px; font-weight:700; color:var(--texto-sec); padding:6px 0;">➕ Agregar tarjeta manualmente</summary>
-                        <div style="margin-top:10px;">
-                            <select id="fcMateriaSel"></select>
-                            <input type="text" id="fcPregunta" placeholder="Pregunta o concepto">
-                            <textarea id="fcRespuesta" placeholder="Respuesta (podés usar $...$ para ecuaciones LaTeX)"></textarea>
-                            <button type="button" class="btn btn-exito" onclick="agregarFlashcardManual()">💾 Guardar Tarjeta</button>
+                    <div class="card">
+                        <h2>✨ Crear Flashcards (Con IA o Manual)</h2>
+                        <div style="background:rgba(94,92,230,0.12); border:1px solid rgba(94,92,230,0.4); border-radius:14px; padding:12px; margin-bottom:14px;">
+                            <strong style="font-size:13px; color:#C5C3FF; display:block; margin-bottom:4px;">🤖 Desde apuntes o foto de fórmula</strong>
+                            <span style="font-size:11.5px; color:var(--texto-sec); display:block; margin-bottom:8px;">Pegá un resumen o subí foto de una hoja y Gemini genera 4 tarjetas listas con LaTeX.</span>
+                            <select id="iaFcMateriaSel" style="margin-bottom:8px;"></select>
+                            <textarea id="iaFcTexto" rows="3" placeholder="Pegá apuntes, definiciones o teoremas acá (o dejá vacío y subí foto)..."></textarea>
+                            <input type="file" id="iaFcFoto" accept="image/*" style="display:none" onchange="generarFlashcardsConIA(this.files[0])">
+                            <div class="fila">
+                                <button type="button" class="btn btn-ia" style="padding:10px; font-size:12.5px;" onclick="generarFlashcardsConIA(null)">✨ Desde Texto</button>
+                                <button type="button" class="btn btn-sec" style="padding:10px; font-size:12.5px;" onclick="document.getElementById('iaFcFoto').click()">📷 Desde Foto</button>
+                            </div>
+                            <div id="estadoIaFc" class="oculto" style="margin-top:8px; font-size:12px; color:#C5C3FF;"></div>
                         </div>
-                    </details>
+
+                        <details>
+                            <summary style="cursor:pointer; font-size:13px; font-weight:700; color:var(--texto-sec); padding:6px 0;">➕ Agregar tarjeta manualmente</summary>
+                            <div style="margin-top:10px;">
+                                <select id="fcMateriaSel"></select>
+                                <input type="text" id="fcPregunta" placeholder="Pregunta o concepto">
+                                <textarea id="fcRespuesta" placeholder="Respuesta (podés usar $...$ para ecuaciones LaTeX)"></textarea>
+                                <button type="button" class="btn btn-exito" onclick="agregarFlashcardManual()">💾 Guardar Tarjeta</button>
+                            </div>
+                        </details>
+                    </div>
                 </div>
+
+                <!-- SUB-TAB 4.2: SIMULACRO RÁPIDO IA (5 PREGUNTAS) -->
+                <div id="facu-sub-quiz" class="oculto">
+                    <div class="card" style="border-top: 3px solid var(--secundario);">
+                        <h2>📝 Simulacro Rápido IA (5 Preguntas)</h2>
+                        <p class="subtxt">Ponete a prueba antes de un parcial o final. Si fallás alguna, podés mandarla a tus Flashcards en 1 toque.</p>
+                        <div class="fila stack-sm">
+                            <select id="quizMateriaSel" onchange="poblarUnidadesQuiz()"></select>
+                            <select id="quizUnidadSel"><option value="">-- Toda la materia --</option></select>
+                        </div>
+                        <input type="text" id="quizTemaLibre" placeholder="Opcional: foco específico (Ej: Método de Newton-Raphson)">
+                        <button type="button" id="btnGenerarQuiz" class="btn btn-ia" onclick="generarMiniQuizIA()">✨ Armar Simulacro de 5 Preguntas</button>
+                        <div id="estadoQuizIA" class="oculto" style="margin-top:10px; font-size:12px; color:#C5C3FF; text-align:center;"></div>
+                        <div id="contenedorQuizIA" class="oculto" style="margin-top:12px;"></div>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 4.3: TUTOR SIN SPOILERS (FOTO + PASO A PASO) -->
+                <div id="facu-sub-tutor" class="oculto">
+                    <div class="card" style="border-top: 3px solid var(--cian);">
+                        <h2>
+                            <span>🧑‍🏫 Tutor sin Spoilers</span>
+                            <button type="button" class="btn-sm" onclick="reiniciarTutorIA()">🔄 Nuevo ej.</button>
+                        </h2>
+                        <p class="subtxt">Subí foto del ejercicio práctico y tu intento (o escribí dónde te trabaste). Gemini detecta el error de planteo y te da <b>solo el próximo paso</b> sin arruinarte la solución.</p>
+
+                        <div id="tutorConfigBox">
+                            <div class="fila stack-sm">
+                                <select id="tutorMateriaSel" onchange="poblarUnidadesTutor()"></select>
+                                <select id="tutorUnidadSel"><option value="">-- Unidad (opcional) --</option></select>
+                            </div>
+                            <textarea id="tutorEnunciado" rows="3" placeholder="Contá el ejercicio o dónde te trabaste (Ej: planteé mallas pero no me cierra el signo de la fuente dependiente)..."></textarea>
+
+                            <input type="file" id="tutorFoto" accept="image/*" style="display:none" onchange="seleccionarFotoTutor(this.files[0], false)">
+                            <div id="tutorFotoPreview" class="foto-chip oculto">
+                                <span id="tutorFotoNombre">📷 Foto adjunta</span>
+                                <button type="button" class="btn-sm del" onclick="quitarFotoTutor(false)">✖</button>
+                            </div>
+
+                            <div class="fila">
+                                <button type="button" class="btn btn-sec" style="flex:0.9;" onclick="document.getElementById('tutorFoto').click()">📷 Adjuntar Foto</button>
+                                <button type="button" id="btnIniciarTutor" class="btn" style="flex:1.4;" onclick="iniciarTutorIA()">🔍 Analizar sin Spoilers</button>
+                            </div>
+                        </div>
+
+                        <div id="tutorEstado" class="oculto" style="margin-top:10px; font-size:12px; color:var(--cian); text-align:center;"></div>
+                        <div id="tutorHiloBox" class="oculto" style="margin-top:12px;"></div>
+
+                        <!-- CONTROLES DE SEGUIMIENTO DEL TUTOR -->
+                        <div id="tutorControlesWrap" class="oculto" style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--glass-border);">
+                            <label class="lbl" style="margin-top:0;">Mostrá tu nuevo paso o pregunta</label>
+                            <textarea id="tutorReplyInput" rows="2" placeholder="Ej: despejé I1 = 2.4 A, ahora debería plantear el nodo B?"></textarea>
+                            <input type="file" id="tutorReplyFoto" accept="image/*" style="display:none" onchange="seleccionarFotoTutor(this.files[0], true)">
+                            <div id="tutorReplyFotoTag" class="foto-chip oculto">
+                                <span id="tutorReplyFotoNombre">📷 Foto del nuevo paso</span>
+                                <button type="button" class="btn-sm del" onclick="quitarFotoTutor(true)">✖</button>
+                            </div>
+                            <div class="fila" style="margin-bottom:8px;">
+                                <button type="button" class="btn btn-sec" style="flex:0.65; padding:10px; font-size:12.5px;" onclick="document.getElementById('tutorReplyFoto').click()">📷 Foto</button>
+                                <button type="button" class="btn" style="flex:1.5; padding:10px; font-size:13px;" onclick="enviarPasoTutorIA('avance')">➡️ Revisar mi paso</button>
+                            </div>
+                            <div class="fila">
+                                <button type="button" class="btn-sm ia" style="flex:1; padding:9px;" onclick="enviarPasoTutorIA('pista')">💡 Otra pista</button>
+                                <button type="button" class="btn-sm alerta" style="flex:1; padding:9px;" onclick="enviarPasoTutorIA('resolver')">🔓 Ver solución completa</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 4.4: MESA EXAMINADORA ORAL (MICRÓFONO + REPREGUNTAS) -->
+                <div id="facu-sub-oral" class="oculto">
+                    <div class="card" style="border-top: 3px solid var(--alerta);">
+                        <h2>
+                            <span>🎙️ Mesa Examinadora Oral</span>
+                            <button type="button" class="btn-sm" onclick="reiniciarMesaOral()">🔄 Reiniciar</button>
+                        </h2>
+                        <p class="subtxt">Simulá un examen final oral. Respondé hablando con el micrófono o escribiendo; el tribunal corrige rigor técnico, hace repreguntas y al cierre te da devolución + nota.</p>
+
+                        <div id="oralConfigBox">
+                            <div class="fila stack-sm">
+                                <select id="oralMateriaSel" onchange="poblarUnidadesOral()"></select>
+                                <select id="oralUnidadSel"><option value="">-- Toda la materia --</option></select>
+                            </div>
+                            <div class="fila stack-sm">
+                                <input type="text" id="oralTemaLibre" placeholder="Opcional: tema específico (Ej: Transformada Z)">
+                                <select id="oralEstilo">
+                                    <option value="Estándar universitario: claridad conceptual y criterios prácticos">🎓 Mesa Estándar</option>
+                                    <option value="Exigente: rigor técnico, hipótesis, casos límite y demostraciones">🔥 Mesa Exigente</option>
+                                    <option value="Aplicado: casos reales de ingeniería, diseño y resolución">🛠️ Enfoque Práctico</option>
+                                </select>
+                            </div>
+                            <button type="button" id="btnIniciarOral" class="btn btn-alerta" onclick="iniciarMesaOralIA()">🎙️ Sentarme a Rendir (Iniciar Mesa)</button>
+                        </div>
+
+                        <div id="oralEstado" class="oculto" style="margin-top:10px; font-size:12px; color:var(--alerta); text-align:center;"></div>
+
+                        <div id="oralSesionBox" class="oculto" style="margin-top:12px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                <span id="oralRondaBadge" class="pill pronto">Pregunta 1</span>
+                                <button type="button" id="btnCerrarOral" class="btn-sm ok" onclick="pedirDevolucionFinalOralIA()">🏁 Cerrar mesa y calificar</button>
+                            </div>
+
+                            <div id="oralChatBox" class="chat-box"></div>
+
+                            <div id="oralInputWrap" style="margin-top:8px;">
+                                <textarea id="oralInput" rows="3" placeholder="Tocá el micrófono para defender tu respuesta en voz alta, o escribila acá..."></textarea>
+                                <div class="fila">
+                                    <button type="button" id="btnMicOral" class="btn btn-sec" style="flex:0.85; padding:11px;" onclick="toggleDictadoVoz('oral')">🎙️ Dictar respuesta</button>
+                                    <button type="button" id="btnEnviarOral" class="btn btn-ia" style="flex:1.35; padding:11px;" onclick="enviarRespuestaOralIA()">Enviar al Tribunal</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="oralResumenFinal" class="oculto"></div>
+                    </div>
+                </div>
+
             </div>
 
             <!-- TAB 5: AJUSTE (HORARIOS + GEMINI + BACKUP) -->
@@ -770,7 +915,6 @@
         <!-- =============================================================== -->
         <div id="wrap-idiomas" class="oculto">
 
-            <!-- SELECTOR DE IDIOMA + NIVEL INDEPENDIENTE POR IDIOMA -->
             <div class="card" style="padding:14px; border-top:3px solid var(--secundario);">
                 <div class="fila" style="align-items:center;">
                     <button type="button" id="idiBtn-en" class="btn-sm ia" style="flex:1; padding:10px;" onclick="seleccionarIdioma('en')">🇬🇧 Inglés</button>
@@ -785,7 +929,6 @@
                 <div id="idiBadgeModo" style="font-size:11px; color:var(--cian); margin-top:8px; font-weight:700; text-align:center;"></div>
             </div>
 
-            <!-- SUB-NAVEGACIÓN DE IDIOMAS (4 PESTAÑAS) -->
             <div class="sub-nav">
                 <button type="button" id="idiSubBtn-vocab" class="activo" onclick="cambiarSubIdioma('vocab')">📖 Vocab</button>
                 <button type="button" id="idiSubBtn-reading" onclick="cambiarSubIdioma('reading')">📄 Reading</button>
@@ -793,7 +936,7 @@
                 <button type="button" id="idiSubBtn-practica" onclick="cambiarSubIdioma('practica')">🎙️ Speaking</button>
             </div>
 
-            <!-- SUB-TAB 1: VOCABULARIO IA + SINÓNIMOS + REPASO SM-2 -->
+            <!-- SUB-TAB 1: VOCABULARIO -->
             <div id="idi-sub-vocab">
                 <div class="card">
                     <h2>🔍 Buscar y Guardar Palabra / Expresión</h2>
@@ -805,7 +948,6 @@
                     <div id="idiResultadoBox" class="oculto"></div>
                 </div>
 
-                <!-- REPASO SM-2 -->
                 <div id="idiRepasoCard" class="card" style="border-left: 4px solid var(--exito);">
                     <h2>
                         <span>🧠 Repaso Espaciado</span>
@@ -814,7 +956,6 @@
                     <div id="idiRepasoContenedor"></div>
                 </div>
 
-                <!-- BASE DE VOCABULARIO -->
                 <div class="card">
                     <h2>
                         <span>🗂️ Mi Vocabulario Guardado</span>
@@ -825,11 +966,11 @@
                 </div>
             </div>
 
-            <!-- SUB-TAB 2: READING (GENERADOR O ANALIZADOR DE TEXTOS) -->
+            <!-- SUB-TAB 2: READING -->
             <div id="idi-sub-reading" class="oculto">
                 <div class="card">
                     <h2>📄 Reading y Extracción de Expresiones</h2>
-                    <p id="idiReadSubtxt" class="subtxt">Generá un texto calibrado a tu nivel con 3 preguntas de comprensión, o pegá un artículo/párrafo real para extraer vocabulario útil.</p>
+                    <p id="idiReadSubtxt" class="subtxt">Generá un texto calibrado a tu nivel con 3 preguntas de comprensión, o pegá un artículo real para extraer vocabulario útil.</p>
                     <input type="text" id="idiReadTema" placeholder="Tema para generar texto (Ej: tecnología, economía, vida cotidiana)">
                     <textarea id="idiReadPegar" rows="3" placeholder="O pegá acá un texto real en el idioma para analizarlo y practicar lectura..."></textarea>
                     <div class="fila">
@@ -841,7 +982,7 @@
                 </div>
             </div>
 
-            <!-- SUB-TAB 3: CÁPSULA DIARIA (CALIBRADA A2 vs C1) -->
+            <!-- SUB-TAB 3: CÁPSULA -->
             <div id="idi-sub-capsula" class="oculto">
                 <div class="card">
                     <h2>⚡ Cápsula Diaria (5 Ejercicios)</h2>
@@ -853,7 +994,7 @@
                 </div>
             </div>
 
-            <!-- SUB-TAB 4: PRÁCTICA SPEAKING / ROLEPLAY -->
+            <!-- SUB-TAB 4: SPEAKING -->
             <div id="idi-sub-practica" class="oculto">
                 <div class="card">
                     <h2>
@@ -900,7 +1041,6 @@
                 <div id="lecResultadoBox" class="oculto"></div>
             </div>
 
-            <!-- REPASO RÁPIDO AL AZAR (PRIORIZA NUEVAS) -->
             <div class="card">
                 <h2>
                     <span>🎲 Repaso Rápido de Lectura</span>
@@ -910,7 +1050,6 @@
                 <div id="lecRepasoBox"></div>
             </div>
 
-            <!-- GLOSARIO POR LIBRO -->
             <div class="card">
                 <h2>
                     <span>📚 Mi Glosario de Libros</span>
@@ -1174,6 +1313,7 @@
 </div>
 
 <div id="zonaImpresion"></div>
+
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
@@ -1205,17 +1345,19 @@
     const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 
     let unsubNube = null, nubeLista = false, wakeLock = null;
-    let modoAppActual = 'facu', tabActual = 'tab-hoy';
+    let modoAppActual = 'facu', tabActual = 'tab-hoy', subTabRepaso = 'tarjetas';
 
     // Datos persistentes en Firebase
     let materias = [], entregables = [], sprints = [], flashcards = [], horarios = [];
-    let historialEstudio = []; // [{ fecha: 'YYYY-MM-DD', materiaId, materiaNombre, minutos }]
+    let historialEstudio = [];
     let vocabIdiomas = [], glosarioLectura = [];
     let nivelesIdioma = { en: 'C1', pt: 'A2' };
 
-    // Estados de UI temporales
+    // Estados temporales de UI
     let filtroEstadoMat = 'todas', materiaAbiertaId = null;
     let previewImportacion = null, previewHorariosIA = [], quizActual = null;
+    let tutorSesion = { activa: false, materiaId: '', materiaNombre: '', unidad: '', historial: [], fotoInicial: null, fotoReply: null, guardados: {} };
+    let oralSesion = { activa: false, materiaId: '', materiaNombre: '', unidad: '', temaLibre: '', estilo: '', ronda: 0, historial: [], resumen: null, guardados: {} };
     let idiomaActivo = 'en', subTabIdioma = 'vocab';
     let ultimoResultadoIdioma = null, readingActual = null, capsulaActual = null, chatIdiomaHist = [];
     let ultimoResultadoLectura = null, palabraAzarLectura = null;
@@ -1277,9 +1419,10 @@
     function hablarTexto(texto, langCode) {
         if (!('speechSynthesis' in window) || !texto) return;
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(String(texto));
+        const limpio = String(texto).replace(/\$/g, '');
+        const u = new SpeechSynthesisUtterance(limpio);
         u.lang = langCode === 'pt' ? 'pt-BR' : (langCode === 'es' ? 'es-AR' : 'en-US');
-        u.rate = (langCode === 'pt' && !esNivelAvanzado('pt')) ? 0.85 : (langCode === 'en' && esNivelAvanzado('en') ? 1.0 : 0.92);
+        u.rate = (langCode === 'pt' && !esNivelAvanzado('pt')) ? 0.85 : (langCode === 'en' && esNivelAvanzado('en') ? 1.0 : 0.94);
         window.speechSynthesis.speak(u);
     }
     window.hablarDesdeEl = (el, lang) => {
@@ -1329,6 +1472,14 @@
         if (btns[idx]) btns[idx].classList.add('active');
         if (tabId === 'tab-ajuste') renderizarHorarios();
         window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.cambiarSubRepaso = function(sub) {
+        subTabRepaso = sub;
+        ['tarjetas', 'quiz', 'tutor', 'oral'].forEach(k => {
+            $(`facu-sub-${k}`)?.classList.toggle('oculto', k !== sub);
+            $(`facuRepSubBtn-${k}`)?.classList.toggle('activo', k === sub);
+        });
     };
 
     window.cerrarModales = () => {
@@ -1476,7 +1627,7 @@
     }
 
     function poblarSelectsMaterias() {
-        const ids = ['pomoMateriaSel', 'sprintMateriaSel', 'quizMateriaSel', 'filtroRepasoMateria', 'iaFcMateriaSel', 'fcMateriaSel', 'editFcMateriaSel', 'horMateriaSel', 'entMateriaSel', 'impMateriaSel'];
+        const ids = ['pomoMateriaSel', 'sprintMateriaSel', 'quizMateriaSel', 'tutorMateriaSel', 'oralMateriaSel', 'filtroRepasoMateria', 'iaFcMateriaSel', 'fcMateriaSel', 'editFcMateriaSel', 'horMateriaSel', 'entMateriaSel', 'impMateriaSel'];
         const orden = [...materias].sort((a, b) => a.nombre.localeCompare(b.nombre));
         ids.forEach(id => {
             const sel = $(id); if (!sel) return;
@@ -1492,6 +1643,8 @@
             if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
         });
         poblarUnidadesQuiz();
+        poblarUnidadesTutor();
+        poblarUnidadesOral();
     }
 
     // =========================================================================
@@ -1531,7 +1684,7 @@
                 if (file.size > 10 * 1024 * 1024) return rej(new Error("El PDF supera los 10 MB."));
                 const rd = new FileReader();
                 rd.onerror = () => rej(new Error("No se pudo leer el PDF."));
-                rd.onload = ev => res({ base64: ev.target.result.split(',')[1], mimeType: 'application/pdf' });
+                rd.onload = ev => res({ base64: ev.target.result.split(',')[1], mimeType: 'application/pdf', nombre: file.name });
                 rd.readAsDataURL(file);
                 return;
             }
@@ -1544,7 +1697,7 @@
                     const sc = Math.min(1, 1400 / img.width), c = document.createElement('canvas');
                     c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
                     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-                    res({ base64: c.toDataURL('image/jpeg', 0.84).split(',')[1], mimeType: 'image/jpeg' });
+                    res({ base64: c.toDataURL('image/jpeg', 0.84).split(',')[1], mimeType: 'image/jpeg', nombre: file.name || 'Foto' });
                 };
                 img.src = ev.target.result;
             };
@@ -1800,7 +1953,6 @@
     };
     window.toggleAbrirMateria = id => { materiaAbiertaId = (materiaAbiertaId === id) ? null : id; renderizarMaterias(); };
 
-    // Modal Unidad (crear o editar)
     window.abrirModalUnidad = function(matId, uniId = '') {
         const m = getMat(matId); if (!m) return;
         const u = uniId ? (m.unidades || []).find(x => x.id === uniId) : null;
@@ -1827,7 +1979,6 @@
         toast(uniId ? "✏️ Unidad actualizada" : "➕ Unidad agregada");
     };
 
-    // Modal Notas de Cursada
     window.abrirModalNotasMateria = function(matId) {
         const m = getMat(matId); if (!m) return;
         const n = m.notas || {};
@@ -2024,7 +2175,7 @@ Devolvé SOLO JSON válido:
     };
 
     // =========================================================================
-    // MODO 1 (FACU): SPRINTS INTELIGENTES (PONDERADOS POR HORARIO DE CURSADA)
+    // MODO 1 (FACU): SPRINTS INTELIGENTES + ACCESO RÁPIDO A MESA ORAL
     // =========================================================================
     function horasCursadaPorDiaSemana() {
         const hDia = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
@@ -2142,6 +2293,15 @@ Devolvé SOLO JSON válido:
         guardarEnNube(); refrescarTodo(); toast("🔄 Sprint recalibrado");
     };
     window.borrarSprint = spId => { if (!confirm("¿Eliminar este sprint?")) return; sprints = sprints.filter(s => s.id !== spId); guardarEnNube(); refrescarTodo(); };
+    window.practicarOralDesdeSprint = function(matId) {
+        window.cambiarTab('tab-repaso', 3);
+        window.cambiarSubRepaso('oral');
+        if (matId && $('oralMateriaSel')) {
+            $('oralMateriaSel').value = matId;
+            poblarUnidadesOral();
+        }
+        toast("🎙️ Mesa Oral lista para esta materia");
+    };
 
     function renderizarSprints() {
         const cont = $('contenedorSprintsActivos'), hoy = hoyISO();
@@ -2157,8 +2317,9 @@ Devolvé SOLO JSON válido:
                 <div style="font-size:12px; color:var(--texto-sec); margin-bottom:8px;">Mesa: <b>${fmtFechaCorta(sp.fechaMesa)}</b> · Avance: <b>${ok}/${tot} (${pct}%)</b></div>
                 <div class="barra-bg" style="margin-bottom:10px;"><div class="barra-fill" style="width:${pct}%; background:${col};"></div></div>
                 ${sp.alertaCarga ? `<div class="dict-alerta" style="margin-bottom:10px;">${esc(sp.alertaCarga)}</div>` : ''}
-                <div style="display:flex; gap:8px; margin-bottom:12px;">
-                    <button type="button" class="btn-sm ${atras ? 'ia' : ''}" style="flex:1;" onclick="recalibrarSprint('${sp.id}')">🔄 Recalibrar atrasos ${atras ? `(${atras})` : ''}</button>
+                <div style="display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap;">
+                    <button type="button" class="btn-sm ${atras ? 'ia' : ''}" style="flex:1;" onclick="recalibrarSprint('${sp.id}')">🔄 Recalibrar ${atras ? `(${atras})` : ''}</button>
+                    <button type="button" class="btn-sm alerta" onclick="practicarOralDesdeSprint('${sp.materiaId}')">🎙️ Practicar Oral</button>
                     <button type="button" class="btn-sm del" onclick="borrarSprint('${sp.id}')">🗑️</button>
                 </div>
                 ${Object.keys(porDia).sort().map(f => {
@@ -2176,7 +2337,7 @@ Devolvé SOLO JSON válido:
     }
 
     // =========================================================================
-    // MODO 1 (FACU): FLASHCARDS SM-2 (EDITABLES) + MINI-QUIZ CON GUARDAR ERROR
+    // MODO 1 (FACU) — SUB-TAB 1 & 2: FLASHCARDS SM-2 + SIMULACRO QUIZ IA
     // =========================================================================
     window.agregarFlashcardManual = function() {
         const matId = $('fcMateriaSel').value, p = $('fcPregunta').value.trim(), r = $('fcRespuesta').value.trim();
@@ -2316,8 +2477,7 @@ Devolvé SOLO JSON válido:
     window.guardarErrorQuizEnFlashcards = function(idx) {
         if (!quizActual?.preguntas?.[idx]) return;
         const p = quizActual.preguntas[idx];
-        const respTxt = `✅ ${p.opciones[p.correcta] || ''}\n\n💡 ${p.explicacion || ''}`;
-        flashcards.push({ id: 'fc_' + Date.now(), materiaId: quizActual.materiaId, pregunta: p.enunciado, respuesta: respTxt, n: 0, ef: 2.5, intervalo: 1, fechaProximoRepaso: hoyISO() });
+        flashcards.push({ id: 'fc_' + Date.now(), materiaId: quizActual.materiaId, pregunta: p.enunciado, respuesta: `✅ ${p.opciones[p.correcta] || ''}\n\n💡 ${p.explicacion || ''}`, n: 0, ef: 2.5, intervalo: 1, fechaProximoRepaso: hoyISO() });
         quizActual.guardadas[idx] = true;
         guardarEnNube(); refrescarTodo(); renderizarQuiz();
         toast("🧠 Pregunta enviada a Flashcards");
@@ -2331,6 +2491,394 @@ Devolvé SOLO JSON válido:
         zona.innerHTML = `<h2 style="text-align:center;">Hoja de Repaso</h2>` + lista.map(f => `<div class="machete-item"><strong>[${esc(getMat(f.materiaId)?.nombre || '')}] ${esc(f.pregunta)}</strong><p style="white-space:pre-wrap;margin:4px 0 0 0;">${esc(f.respuesta)}</p></div>`).join('');
         if (window.MathJax) MathJax.typesetPromise([zona]).then(() => { window.print(); zona.innerHTML = ''; });
         else { window.print(); zona.innerHTML = ''; }
+    };
+
+    // =========================================================================
+    // MODO 1 (FACU) — SUB-TAB 3: TUTOR SIN SPOILERS (FOTO + PASO A PASO)
+    // =========================================================================
+    window.poblarUnidadesTutor = function() {
+        const m = getMat($('tutorMateriaSel')?.value), sel = $('tutorUnidadSel'); if (!sel) return;
+        sel.innerHTML = '<option value="">-- Unidad (opcional) --</option>' + (m?.unidades || []).map(u => `<option value="${esc(u.titulo)}">${esc(u.titulo)}</option>`).join('');
+    };
+
+    window.seleccionarFotoTutor = async function(file, esReply) {
+        if (!file) return;
+        try {
+            const media = await archivoABase64(file);
+            if (esReply) {
+                tutorSesion.fotoReply = media;
+                $('tutorReplyFotoNombre').innerText = `📷 ${media.nombre}`;
+                $('tutorReplyFotoTag').classList.remove('oculto');
+            } else {
+                tutorSesion.fotoInicial = media;
+                $('tutorFotoNombre').innerText = `📷 ${media.nombre}`;
+                $('tutorFotoPreview').classList.remove('oculto');
+            }
+            toast("📷 Foto lista para analizar");
+        } catch (err) { alert(err.message); }
+        $('tutorFoto').value = ''; $('tutorReplyFoto').value = '';
+    };
+
+    window.quitarFotoTutor = function(esReply) {
+        if (esReply) { tutorSesion.fotoReply = null; $('tutorReplyFotoTag').classList.add('oculto'); }
+        else { tutorSesion.fotoInicial = null; $('tutorFotoPreview').classList.add('oculto'); }
+    };
+
+    window.reiniciarTutorIA = function() {
+        tutorSesion = { activa: false, materiaId: '', materiaNombre: '', unidad: '', historial: [], fotoInicial: null, fotoReply: null, guardados: {} };
+        $('tutorEnunciado').value = ''; $('tutorReplyInput').value = '';
+        $('tutorFotoPreview').classList.add('oculto'); $('tutorReplyFotoTag').classList.add('oculto');
+        $('tutorConfigBox').classList.remove('oculto');
+        $('tutorEstado').classList.add('oculto');
+        $('tutorHiloBox').classList.add('oculto'); $('tutorHiloBox').innerHTML = '';
+        $('tutorControlesWrap').classList.add('oculto');
+    };
+
+    window.iniciarTutorIA = async function() {
+        const txt = $('tutorEnunciado').value.trim(), media = tutorSesion.fotoInicial;
+        if (!txt && !media) return alert("Escribí el problema o subí una foto del enunciado y tu intento.");
+        const matId = $('tutorMateriaSel').value, m = getMat(matId), uni = $('tutorUnidadSel').value;
+        const st = $('tutorEstado'), btn = $('btnIniciarTutor');
+        st.classList.remove('oculto'); st.innerText = "🤖 Analizando tu planteo (sin spoilear el resultado)...";
+        btn.disabled = true;
+
+        try {
+            const prompt = `Sos tutor universitario de ingeniería en Argentina usando el método socrático SIN SPOILERS.
+- Materia: ${m?.nombre || 'Ingeniería'}${uni ? ` (${uni})` : ''}
+- Enunciado / duda del estudiante: ${txt || '(Ver foto adjunta)'}
+${media ? '- Hay una foto adjunta con el ejercicio y/o el desarrollo del estudiante. Leela con mucha atención.' : ''}
+
+REGLAS ESTRICTAS:
+1. NUNCA des el resultado numérico o algebraico final ni resuelvas el ejercicio entero.
+2. Si el estudiante mostró un desarrollo, indicá primero qué planteó bien y dónde aparece el primer error de signo, unidad o concepto.
+3. Dá SOLO el próximo paso inmediato para destrabarlo (podés dar la fórmula base en LaTeX entre $...$ sin despejar el valor final).
+4. Cerrá con 1 pregunta guía corta para que él/ella haga ese paso.
+
+Devolvé SOLO JSON válido:
+{
+  "diagnostico": "Qué está bien y dónde está la traba o el error de planteo (2-3 líneas)",
+  "siguiente_paso": "Indicación concreta del próximo paso únicamente (sin resolver todo)",
+  "pregunta_guia": "Pregunta puntual para que responda ahora",
+  "concepto_clave": "Nombre del principio/fórmula clave",
+  "resumen_flashcard": "Explicación breve del principio clave para repasar a futuro (con LaTeX si aplica)"
+}`;
+            const r = await llamarGeminiJSON(prompt, media);
+            tutorSesion.activa = true;
+            tutorSesion.materiaId = matId || materias[0]?.id || '';
+            tutorSesion.materiaNombre = m?.nombre || 'Ingeniería';
+            tutorSesion.unidad = uni;
+            tutorSesion.historial = [
+                { rol: 'user', texto: txt || '(Foto del ejercicio y desarrollo adjunta)', tuvoFoto: !!media },
+                { rol: 'tutor', modo: 'guia', ...r }
+            ];
+            tutorSesion.fotoInicial = null;
+            $('tutorConfigBox').classList.add('oculto');
+            $('tutorControlesWrap').classList.remove('oculto');
+            st.classList.add('oculto');
+            renderizarTutorHilo();
+        } catch (err) {
+            st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`;
+        } finally {
+            btn.disabled = false;
+        }
+    };
+
+    window.enviarPasoTutorIA = async function(modo) {
+        const inp = $('tutorReplyInput'), txt = inp.value.trim(), media = tutorSesion.fotoReply;
+        if (modo === 'avance' && !txt && !media) return alert("Escribí tu nuevo paso o subí una foto de tu cuaderno.");
+        if (modo === 'resolver' && !confirm("¿Seguro que querés ver la solución completa paso a paso?")) return;
+
+        const st = $('tutorEstado');
+        st.classList.remove('oculto');
+        st.innerText = modo === 'resolver' ? "🤖 Redactando solución completa..." : (modo === 'pista' ? "🤖 Preparando una pista más clara..." : "🤖 Revisando tu avance...");
+
+        const msgUser = modo === 'pista' ? '💡 Necesito una pista extra para este paso (sin dar la respuesta final).'
+            : (modo === 'resolver' ? '🔓 Me trabé del todo: mostrame la solución completa paso a paso.' : (txt || '(Foto del nuevo paso adjunta)'));
+
+        tutorSesion.historial.push({ rol: 'user', texto: msgUser, tuvoFoto: !!media });
+        inp.value = ''; tutorSesion.fotoReply = null; $('tutorReplyFotoTag').classList.add('oculto');
+        renderizarTutorHilo();
+
+        const resumenHilo = tutorSesion.historial.map(h => h.rol === 'user'
+            ? `Estudiante: ${h.texto}`
+            : `Tutor: ${h.diagnostico || ''} | Paso: ${h.siguiente_paso || h.solucion_pasos?.join(' ; ') || ''}`).join('\n');
+
+        try {
+            const prompt = modo === 'resolver'
+                ? `Sos tutor universitario de ingeniería (${tutorSesion.materiaNombre}).
+Historial del ejercicio:
+${resumenHilo}
+El estudiante pidió ver la solución completa. Resolvelo de forma clara, ordenada y con LaTeX entre $...$, explicando el porqué de cada paso y qué error evitar en parciales.
+Devolvé SOLO JSON válido:
+{"diagnostico":"Resumen del enfoque correcto","solucion_pasos":["Paso 1: ...","Paso 2: ...","Resultado final: ..."],"concepto_clave":"Concepto/fórmula principal","resumen_flashcard":"Regla o fórmula clave para recordar"}`
+                : `Sos tutor universitario de ingeniería (${tutorSesion.materiaNombre}) en modo SIN SPOILERS.
+Historial del ejercicio:
+${resumenHilo}
+${media ? 'Hay una foto nueva adjunta con el desarrollo actualizado del estudiante.' : ''}
+${modo === 'pista' ? 'Dá una pista un poco más concreta para destrabar el paso actual, PERO seguí sin revelar el resultado final.' : 'Evaluá el paso que acaba de mandar el estudiante. Si está correcto, confirmalo y guialo al siguiente paso (o felicitalo si ya llegó al resultado correcto). Si tiene un error, señalá exactamente dónde sin resolverlo por él.'}
+Usá LaTeX entre $...$ si hay ecuaciones.
+Devolvé SOLO JSON válido:
+{"diagnostico":"Evaluación del paso actual","siguiente_paso":"Próximo paso concreto o cierre si ya lo resolvió","pregunta_guia":"Pregunta corta de guía (o vacío si terminó)","concepto_clave":"Concepto clave","resumen_flashcard":"Nota breve para flashcard"}`;
+
+            const r = await llamarGeminiJSON(prompt, media);
+            tutorSesion.historial.push({ rol: 'tutor', modo, ...r });
+            st.classList.add('oculto');
+            renderizarTutorHilo();
+        } catch (err) {
+            st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`;
+        }
+    };
+
+    function renderizarTutorHilo() {
+        const box = $('tutorHiloBox');
+        box.innerHTML = tutorSesion.historial.map((h, idx) => {
+            if (h.rol === 'user') {
+                return `<div class="tutor-step-card user">
+                    <span style="font-size:10.5px; font-weight:800; color:#70B5FF; text-transform:uppercase;">👤 Tu intento ${h.tuvoFoto ? '· 📷 con foto' : ''}</span>
+                    <div style="margin-top:4px;">${esc(h.texto)}</div>
+                </div>`;
+            }
+            const esSol = h.modo === 'resolver' || Array.isArray(h.solucion_pasos);
+            const guard = !!tutorSesion.guardados[idx];
+            return `<div class="tutor-step-card ${esSol ? 'solucion' : ''}">
+                <span style="font-size:10.5px; font-weight:800; color:${esSol ? 'var(--exito)' : 'var(--cian)'}; text-transform:uppercase;">
+                    ${esSol ? '🔓 Solución Paso a Paso' : '🧑‍🏫 Guía del Tutor (Sin Spoilers)'}
+                </span>
+                ${h.diagnostico ? `<div style="margin-top:6px;"><b>🔎 Análisis:</b> ${esc(h.diagnostico)}</div>` : ''}
+                ${h.siguiente_paso ? `<div class="tutor-bloque"><b>👉 Próximo paso:</b> ${esc(h.siguiente_paso)}</div>` : ''}
+                ${h.pregunta_guia ? `<div class="tutor-bloque" style="border-left:3px solid var(--alerta);"><b>❓ Para pensar:</b> ${esc(h.pregunta_guia)}</div>` : ''}
+                ${Array.isArray(h.solucion_pasos) ? `<ol style="margin:8px 0 4px 0; padding-left:18px;">${h.solucion_pasos.map(p => `<li style="margin-bottom:5px;">${esc(p)}</li>`).join('')}</ol>` : ''}
+                ${h.concepto_clave ? `<div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span class="pill info">📌 ${esc(h.concepto_clave)}</span>
+                    ${h.resumen_flashcard ? `<button type="button" class="btn-sm ${guard ? 'ok' : 'ia'}" ${guard ? 'disabled' : ''} onclick="guardarConceptoTutorEnFlashcard(${idx})">${guard ? '✅ En Flashcards' : '➕ Guardar concepto'}</button>` : ''}
+                </div>` : ''}
+            </div>`;
+        }).join('');
+        box.classList.remove('oculto');
+        if (window.MathJax) MathJax.typesetPromise([box]).catch(() => {});
+    }
+
+    window.guardarConceptoTutorEnFlashcard = function(idx) {
+        const h = tutorSesion.historial[idx]; if (!h) return;
+        flashcards.push({
+            id: 'fc_' + Date.now(), materiaId: tutorSesion.materiaId,
+            pregunta: `${h.concepto_clave} (${tutorSesion.materiaNombre})`,
+            respuesta: h.resumen_flashcard || h.diagnostico || '',
+            n: 0, ef: 2.5, intervalo: 1, fechaProximoRepaso: hoyISO()
+        });
+        tutorSesion.guardados[idx] = true;
+        guardarEnNube(); refrescarTodo(); renderizarTutorHilo();
+        toast("🧠 Concepto guardado en Flashcards");
+    };
+
+    // =========================================================================
+    // MODO 1 (FACU) — SUB-TAB 4: MESA EXAMINADORA ORAL (VOZ + REPREGUNTAS)
+    // =========================================================================
+    window.poblarUnidadesOral = function() {
+        const m = getMat($('oralMateriaSel')?.value), sel = $('oralUnidadSel'); if (!sel) return;
+        sel.innerHTML = '<option value="">-- Toda la materia --</option>' + (m?.unidades || []).map(u => `<option value="${esc(u.titulo)}">${esc(u.titulo)}</option>`).join('');
+    };
+
+    window.reiniciarMesaOral = function() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        oralSesion = { activa: false, materiaId: '', materiaNombre: '', unidad: '', temaLibre: '', estilo: '', ronda: 0, historial: [], resumen: null, guardados: {} };
+        $('oralConfigBox').classList.remove('oculto');
+        $('oralSesionBox').classList.add('oculto');
+        $('oralInputWrap').classList.remove('oculto');
+        $('oralResumenFinal').classList.add('oculto'); $('oralResumenFinal').innerHTML = '';
+        $('oralEstado').classList.add('oculto');
+        $('oralInput').value = '';
+    };
+
+    window.iniciarMesaOralIA = async function() {
+        const matId = $('oralMateriaSel').value, m = getMat(matId);
+        const uni = $('oralUnidadSel').value, libre = $('oralTemaLibre').value.trim(), estilo = $('oralEstilo').value;
+        if (!m && !libre) return alert("Elegí una materia o escribí un tema para rendir.");
+
+        const st = $('oralEstado'), btn = $('btnIniciarOral');
+        st.classList.remove('oculto'); st.innerText = "🤖 El tribunal está preparando tu primera pregunta...";
+        btn.disabled = true;
+
+        try {
+            const listaUnis = (m?.unidades || []).map(u => u.titulo).slice(0, 12).join(' | ');
+            const prompt = `Sos una mesa examinadora de examen final oral universitario en Argentina (ingeniería).
+- Materia: ${m?.nombre || 'Ingeniería'}
+- Unidad / Foco: ${uni || libre || 'Programa general'}
+${listaUnis ? `- Programa de la materia: ${listaUnis}` : ''}
+- Estilo de la mesa: ${estilo}
+
+Presentate en 1 frase realista y hacé la PRIMERA pregunta conceptual/técnica de examen final oral (clara, abierta, que invite a explicar fundamento y criterio, no choice).
+Devolvé SOLO JSON válido:
+{"saludo":"Buenas tardes, arrancamos con...","pregunta":"Pregunta clara del tribunal","tema_evaluado":"Nombre corto del subtema"}`;
+            const r = await llamarGeminiJSON(prompt);
+            oralSesion = {
+                activa: true, materiaId: matId || materias[0]?.id || '', materiaNombre: m?.nombre || 'Ingeniería',
+                unidad: uni, temaLibre: libre, estilo, ronda: 1, resumen: null, guardados: {},
+                historial: [{ rol: 'mesa', saludo: r.saludo || '', pregunta: r.pregunta || '', tema: r.tema_evaluado || '' }]
+            };
+            $('oralConfigBox').classList.add('oculto');
+            $('oralSesionBox').classList.remove('oculto');
+            $('oralInputWrap').classList.remove('oculto');
+            $('oralResumenFinal').classList.add('oculto');
+            st.classList.add('oculto');
+            renderizarMesaOral();
+            if (r.pregunta) hablarTexto(`${r.saludo || ''} ${r.pregunta}`, 'es');
+        } catch (err) {
+            st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`;
+        } finally {
+            btn.disabled = false;
+        }
+    };
+
+    window.enviarRespuestaOralIA = async function() {
+        const inp = $('oralInput'), txt = inp.value.trim();
+        if (!txt) return alert("Respondé con el micrófono o escribiendo antes de enviar.");
+        const st = $('oralEstado'), btn = $('btnEnviarOral');
+        inp.value = '';
+        oralSesion.historial.push({ rol: 'user', texto: txt });
+        renderizarMesaOral();
+
+        st.classList.remove('oculto'); st.innerText = "🤖 El tribunal está evaluando tu respuesta...";
+        btn.disabled = true;
+
+        try {
+            const transcripcion = oralSesion.historial.map(h => h.rol === 'user'
+                ? `Estudiante: ${h.texto}`
+                : `Tribunal (${h.tema || ''}): ${h.pregunta}`).join('\n');
+
+            const prompt = `Sos la mesa examinadora de un final oral universitario en Argentina (${oralSesion.materiaNombre} - ${oralSesion.unidad || oralSesion.temaLibre || 'Programa general'}).
+Estilo: ${oralSesion.estilo}. Ronda actual: ${oralSesion.ronda}.
+Transcripción hasta ahora:
+${transcripcion}
+
+Evaluá la última respuesta del estudiante con criterio real de final universitario:
+1. Calificá si fue "Sólida", "Parcial" o "Floja".
+2. Señalá en 2-3 líneas qué estuvo bien y qué imprecisión conceptual cometió.
+3. Listá los términos técnicos o hipótesis clave que le faltó mencionar (si corresponde).
+4. Formulá una REPREGUNTA incisiva sobre lo que respondió (o pasá a otro punto relacionado del programa si ya respondió muy bien).
+
+Devolvé SOLO JSON válido:
+{
+  "nivel_respuesta": "Sólida|Parcial|Floja",
+  "evaluacion": "Devolución directa y constructiva en 2-3 líneas",
+  "terminos_faltantes": ["término 1", "término 2"],
+  "pregunta": "Siguiente repregunta o pregunta del tribunal",
+  "tema_evaluado": "Subtema de esta nueva pregunta"
+}`;
+            const r = await llamarGeminiJSON(prompt);
+            oralSesion.ronda++;
+            oralSesion.historial.push({
+                rol: 'mesa',
+                nivel: r.nivel_respuesta || 'Parcial',
+                evaluacion: r.evaluacion || '',
+                faltantes: Array.isArray(r.terminos_faltantes) ? r.terminos_faltantes : [],
+                pregunta: r.pregunta || '',
+                tema: r.tema_evaluado || ''
+            });
+            st.classList.add('oculto');
+            renderizarMesaOral();
+            if (r.pregunta) hablarTexto(r.pregunta, 'es');
+        } catch (err) {
+            st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`;
+        } finally {
+            btn.disabled = false;
+        }
+    };
+
+    window.pedirDevolucionFinalOralIA = async function() {
+        const cantResp = oralSesion.historial.filter(h => h.rol === 'user').length;
+        if (cantResp === 0) return alert("Respondé al menos 1 pregunta antes de cerrar la mesa.");
+        const st = $('oralEstado'), btn = $('btnCerrarOral');
+        st.classList.remove('oculto'); st.innerText = "🤖 El tribunal está deliberando tu nota final...";
+        btn.disabled = true;
+
+        try {
+            const transcripcion = oralSesion.historial.map(h => h.rol === 'user'
+                ? `Estudiante: ${h.texto}`
+                : `Tribunal: ${h.pregunta}${h.evaluacion ? ` [Eval: ${h.evaluacion}]` : ''}`).join('\n');
+
+            const prompt = `Sos el tribunal de un final oral universitario en Argentina (${oralSesion.materiaNombre}).
+Transcripción completa del examen:
+${transcripcion}
+
+Deliberá y devolvé la calificación final (escala 1 a 10, se aprueba con 4 o más) con feedback accionable y los puntos flojos listos para estudiar como flashcards.
+Devolvé SOLO JSON válido:
+{
+  "nota_estimada": 7,
+  "condicion": "Aprobado con distinción|Aprobado|Raspando / A reforzar|Desaprobado",
+  "fortalezas": ["Fortaleza 1", "Fortaleza 2"],
+  "puntos_flojos": [
+    {"concepto": "Pregunta o tema donde flaqueó", "respuesta_correcta": "Cómo responderlo con rigor técnico en el final"}
+  ],
+  "consejo_final": "Consejo concreto en 1-2 líneas para el día del examen"
+}`;
+            const r = await llamarGeminiJSON(prompt);
+            oralSesion.resumen = r;
+            $('oralInputWrap').classList.add('oculto');
+            st.classList.add('oculto');
+            renderizarResumenOral();
+        } catch (err) {
+            st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`;
+        } finally {
+            btn.disabled = false;
+        }
+    };
+
+    function renderizarMesaOral() {
+        $('oralRondaBadge').innerText = `Pregunta ${oralSesion.ronda}`;
+        const box = $('oralChatBox');
+        box.innerHTML = oralSesion.historial.map(h => {
+            if (h.rol === 'user') return `<div class="chat-msg user">${esc(h.texto)}</div>`;
+            const pillCls = h.nivel === 'Sólida' ? 'bien' : (h.nivel === 'Floja' ? 'urgente' : 'pronto');
+            return `<div class="chat-msg ai">
+                ${h.evaluacion ? `<div class="oral-eval-box" style="margin-top:0; margin-bottom:8px;">
+                    <span class="pill ${pillCls}" style="margin-bottom:4px;">${esc(h.nivel || 'Evaluación')}</span>
+                    <div>${esc(h.evaluacion)}</div>
+                    ${h.faltantes?.length ? `<div style="margin-top:5px; color:var(--alerta);"><b>Faltó mencionar:</b> ${h.faltantes.map(f => esc(f)).join(' · ')}</div>` : ''}
+                </div>` : ''}
+                ${h.saludo ? `<div style="font-size:12px; color:var(--texto-sec); margin-bottom:5px;">${esc(h.saludo)}</div>` : ''}
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <strong>${esc(h.pregunta)}</strong>
+                    <button type="button" class="btn-icon voz" style="width:26px;height:26px;min-width:26px;font-size:11px;" data-say="${esc(h.pregunta)}" onclick="hablarDesdeEl(this,'es')">🔊</button>
+                </div>
+            </div>`;
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+        if (window.MathJax) MathJax.typesetPromise([box]).catch(() => {});
+    }
+
+    function renderizarResumenOral() {
+        const r = oralSesion.resumen, box = $('oralResumenFinal');
+        if (!r || !box) return;
+        const nota = parseInt(r.nota_estimada) || 0;
+        const pillCls = nota >= 7 ? 'bien' : (nota >= 4 ? 'pronto' : 'urgente');
+        const flojos = Array.isArray(r.puntos_flojos) ? r.puntos_flojos : [];
+        box.innerHTML = `<div class="oral-nota-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:17px;">🎓 Nota estimada: ${nota} / 10</strong>
+                <span class="pill ${pillCls}">${esc(r.condicion || '')}</span>
+            </div>
+            ${r.fortalezas?.length ? `<div style="font-size:12.5px; margin-bottom:8px;"><b style="color:var(--exito);">✅ Fortalezas:</b><ul style="margin:4px 0;padding-left:18px;color:var(--texto-sec);">${r.fortalezas.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
+            ${flojos.length ? `<div style="font-size:12.5px; margin-bottom:8px;"><b style="color:var(--alerta);">⚠️ Puntos flojos para reforzar:</b>${flojos.map((p, idx) => {
+                const g = !!oralSesion.guardados[idx];
+                return `<div class="unidad-row" style="margin-top:6px;">
+                    <strong style="font-size:12.5px; display:block;">${esc(p.concepto)}</strong>
+                    <span style="font-size:12px; color:var(--texto-sec); display:block; margin:4px 0 6px 0;">${esc(p.respuesta_correcta)}</span>
+                    <button type="button" class="btn-sm ${g ? 'ok' : 'ia'}" ${g ? 'disabled' : ''} onclick="guardarFlojoOralEnFlashcard(${idx})">${g ? '✅ Guardada en Flashcards' : '➕ Mandar a Flashcards'}</button>
+                </div>`;
+            }).join('')}</div>` : ''}
+            ${r.consejo_final ? `<p style="font-size:12.5px; margin:8px 0 0 0; color:var(--texto);">💡 <b>Consejo:</b> ${esc(r.consejo_final)}</p>` : ''}
+        </div>`;
+        box.classList.remove('oculto');
+        if (window.MathJax) MathJax.typesetPromise([box]).catch(() => {});
+    }
+
+    window.guardarFlojoOralEnFlashcard = function(idx) {
+        const p = oralSesion.resumen?.puntos_flojos?.[idx]; if (!p) return;
+        flashcards.push({ id: 'fc_' + Date.now(), materiaId: oralSesion.materiaId, pregunta: p.concepto, respuesta: p.respuesta_correcta, n: 0, ef: 2.5, intervalo: 1, fechaProximoRepaso: hoyISO() });
+        oralSesion.guardados[idx] = true;
+        guardarEnNube(); refrescarTodo(); renderizarResumenOral();
+        toast("🧠 Punto flojo enviado a Flashcards");
     };
 
     // =========================================================================
@@ -2502,7 +3050,6 @@ Devolvé SOLO JSON válido: {"clases":[{"dia":1,"inicio":"08:00","fin":"10:00","
         if (sub === 'practica' && !chatIdiomaHist.length) iniciarNuevaCharlaIdioma();
     };
 
-    // --- 2A. VOCABULARIO IA (CON SINÓNIMOS DESTACADOS + EDICIÓN + SM-2) ---
     window.buscarPalabraIdiomaIA = async function() {
         const pal = $('idiPalabra').value.trim(), ctx = $('idiContexto').value.trim();
         if (!pal) return alert("Escribí una palabra o expresión.");
@@ -2683,7 +3230,6 @@ Devolvé SOLO JSON válido:
         </details>`).join('');
     };
 
-    // --- 2B. READING CALIBRADO (GENERAR TEXTO O ANALIZAR TEXTO PEGADO) ---
     window.ejecutarReadingIA = async function(modo) {
         const tema = $('idiReadTema').value.trim(), pegado = $('idiReadPegar').value.trim();
         if (modo === 'analizar' && !pegado) return alert("Pegá un texto en el cuadro de arriba para analizarlo.");
@@ -2753,7 +3299,6 @@ Return ONLY valid JSON:
         toast("💾 Guardada en Vocabulario");
     };
 
-    // --- 2C. CÁPSULA DIARIA (CALIBRADA C1 vs A2 + GUARDAR ERRORES) ---
     window.generarCapsulaIdiomaIA = async function() {
         const tema = $('idiCapsulaTema').value.trim(), nv = nivelesIdioma[idiomaActivo] || 'B1', av = esNivelAvanzado(idiomaActivo);
         const st = $('idiCapsulaEstado'), box = $('idiCapsulaBox'), btn = $('btnGenCapsula');
@@ -2820,7 +3365,6 @@ Devolvé SOLO JSON:
         toast("💾 Guardada en Vocabulario SM-2");
     };
 
-    // --- 2D. SPEAKING / ROLEPLAY CALIBRADO (C1 OCULTA TRADUCCIÓN, A2 LA MUESTRA) ---
     window.iniciarNuevaCharlaIdioma = function() {
         const escn = $('idiEscenario')?.value || 'Charla cotidiana', av = esNivelAvanzado(idiomaActivo);
         const saludo = idiomaActivo === 'pt'
@@ -2888,28 +3432,47 @@ Devolvé SOLO JSON:
         } catch (err) { st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`; }
     };
 
+    // =========================================================================
+    // DICTADO POR VOZ UNIFICADO (IDIOMAS, LECTURA Y MESA ORAL)
+    // =========================================================================
     window.toggleDictadoVoz = function(destino) {
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) return alert("Tu navegador no soporta dictado por voz. Podés escribir directo.");
-        const btn = destino === 'lec' ? $('btnMicLec') : $('btnMicIdi');
         if (dictandoDestino && speechRec) { speechRec.stop(); return; }
+        const btn = destino === 'lec' ? $('btnMicLec') : (destino === 'oral' ? $('btnMicOral') : $('btnMicIdi'));
         speechRec = new SR();
-        speechRec.lang = destino === 'lec' ? 'es-AR' : (idiomaActivo === 'pt' ? 'pt-BR' : 'en-US');
+        speechRec.lang = (destino === 'lec' || destino === 'oral') ? 'es-AR' : (idiomaActivo === 'pt' ? 'pt-BR' : 'en-US');
         speechRec.interimResults = false;
-        speechRec.onstart = () => { dictandoDestino = destino; btn?.classList.add('mic-on'); toast("🎙️ Escuchando..."); };
-        speechRec.onend = () => { dictandoDestino = null; $('btnMicIdi')?.classList.remove('mic-on'); $('btnMicLec')?.classList.remove('mic-on'); };
-        speechRec.onerror = () => { dictandoDestino = null; $('btnMicIdi')?.classList.remove('mic-on'); $('btnMicLec')?.classList.remove('mic-on'); toast("No se pudo captar audio"); };
+        const limpiarBtns = () => {
+            dictandoDestino = null;
+            $('btnMicIdi')?.classList.remove('mic-on');
+            $('btnMicLec')?.classList.remove('mic-on');
+            $('btnMicOral')?.classList.remove('mic-on');
+            if ($('btnMicOral')) $('btnMicOral').innerText = '🎙️ Dictar respuesta';
+        };
+        speechRec.onstart = () => {
+            dictandoDestino = destino;
+            btn?.classList.add('mic-on');
+            if (destino === 'oral' && $('btnMicOral')) $('btnMicOral').innerText = '⏹ Detener dictado';
+            toast("🎙️ Escuchando...");
+        };
+        speechRec.onend = limpiarBtns;
+        speechRec.onerror = () => { limpiarBtns(); toast("No se pudo captar audio"); };
         speechRec.onresult = ev => {
-            const res = ev.results?.[0]?.[0]?.transcript || '';
+            const res = (ev.results?.[0]?.[0]?.transcript || '').trim();
             if (!res) return;
             if (destino === 'lec') { $('lecContexto').value = res; $('lecContexto').focus(); }
-            else { $('idiChatInput').value = res; $('idiChatInput').focus(); }
+            else if (destino === 'oral') {
+                const inp = $('oralInput');
+                inp.value = inp.value.trim() ? `${inp.value.trim()} ${res}` : res;
+                inp.focus();
+            } else { $('idiChatInput').value = res; $('idiChatInput').focus(); }
         };
         speechRec.start();
     };
 
     // =========================================================================
-    // MODO 3: APOYO DE LECTURA (ESPAÑOL + FOTO AL PÁRRAFO + SINÓNIMOS + INCORPORADA)
+    // MODO 3: APOYO DE LECTURA (ESPAÑOL + FOTO AL PÁRRAFO + SINÓNIMOS)
     // =========================================================================
     window.buscarPalabraLecturaIA = async function(file) {
         const pal = $('lecPalabra').value.trim(), libro = $('lecLibro').value.trim(), ctx = $('lecContexto').value.trim();
