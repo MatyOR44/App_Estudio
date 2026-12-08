@@ -229,7 +229,7 @@
         .radar-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
         .radar-scroll::-webkit-scrollbar { display: none; }
         .radar-card {
-            min-width: 155px; max-width: 185px; flex: 0 0 auto;
+            min-width: 155px; max-width: 190px; flex: 0 0 auto;
             background: var(--glass-soft); border: 1px solid var(--glass-border);
             border-top: 3px solid var(--primario); border-radius: 15px; padding: 12px;
             display: flex; flex-direction: column; justify-content: space-between;
@@ -237,7 +237,7 @@
         .radar-card strong { font-size: 13px; display: block; margin: 4px 0; line-height: 1.25; }
         .radar-card small { font-size: 11px; color: var(--texto-sec); }
 
-        /* ITEMS DE HOY Y LISTAS */
+        /* ITEMS DE HOY, ADELANTAR Y REPASO ESPACIADO DE TEMAS */
         .hoy-item {
             display: flex; align-items: flex-start; gap: 10px;
             background: var(--glass-soft); border: 1px solid var(--glass-border);
@@ -246,13 +246,35 @@
         }
         .hoy-item.hecho { opacity: 0.52; }
         .hoy-item.hecho .hoy-titulo { text-decoration: line-through; }
+        .hoy-item.atrasado { border-left-color: var(--alerta) !important; background: rgba(255,159,10,0.06); }
         .hoy-check {
             width: 22px; height: 22px; min-width: 22px; margin-top: 2px;
             accent-color: var(--exito); cursor: pointer;
         }
         .hoy-body { flex: 1; min-width: 0; }
-        .hoy-titulo { font-size: 13.5px; font-weight: 700; display: block; margin: 2px 0; }
-        .hoy-meta { font-size: 11px; color: var(--texto-sec); }
+        .hoy-titulo { font-size: 13.5px; font-weight: 700; display: block; margin: 2px 0; line-height: 1.3; }
+        .hoy-meta { font-size: 11px; color: var(--texto-sec); display: block; }
+        .hoy-subs-mini {
+            font-size: 11px; color: #C5C7D2; margin-top: 5px; padding-left: 14px;
+            margin-bottom: 0; line-height: 1.4;
+        }
+
+        .repaso-tema-card {
+            background: var(--glass-soft); border: 1px solid var(--glass-border);
+            border-left: 4px solid var(--exito); border-radius: 14px;
+            padding: 12px; margin-bottom: 10px;
+        }
+        .repaso-tema-btns {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px;
+        }
+        .btn-cal-tema {
+            padding: 8px 6px; border-radius: 10px; border: 1px solid var(--glass-border);
+            font-family: 'Inter', sans-serif; font-size: 11.5px; font-weight: 700;
+            cursor: pointer; color: #fff; background: rgba(255,255,255,0.07);
+        }
+        .btn-cal-tema.flojo { background: rgba(255,69,58,0.18); border-color: rgba(255,69,58,0.45); color: #FF8A82; }
+        .btn-cal-tema.medio { background: rgba(255,159,10,0.18); border-color: rgba(255,159,10,0.45); color: var(--alerta); }
+        .btn-cal-tema.solido { background: rgba(52,199,89,0.18); border-color: rgba(52,199,89,0.45); color: #8EF5A8; }
 
         /* POMODORO + RESUMEN SEMANAL */
         .pomo-box {
@@ -274,7 +296,7 @@
             font-size: 12px; margin-top: 7px;
         }
 
-        /* MATERIAS, UNIDADES Y NOTAS DE CURSADA */
+        /* MATERIAS, UNIDADES Y SUBUNIDADES (JERARQUÍA 2 NIVELES) */
         .mat-card {
             background: var(--glass-soft); border: 1px solid var(--glass-border);
             border-left: 5px solid var(--primario); border-radius: 16px;
@@ -304,13 +326,26 @@
         .btn-semaforo.en_proceso { border-color: rgba(255,159,10,0.5); color: var(--alerta); }
         .btn-semaforo.dominado { border-color: rgba(52,199,89,0.55); color: var(--exito); background: rgba(52,199,89,0.12); }
 
-        .chips-etapas { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+        .chips-etapas { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; align-items: center; }
         .chip-etapa {
             font-size: 10.5px; font-weight: 700; padding: 4px 8px; border-radius: 8px;
             border: 1px solid var(--glass-border); background: rgba(0,0,0,0.25);
             color: var(--texto-sec); cursor: pointer;
         }
         .chip-etapa.on { background: rgba(52,199,89,0.18); border-color: var(--exito); color: #8EF5A8; }
+
+        .subunidades-box {
+            margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--glass-border);
+        }
+        .subunidad-row {
+            display: flex; align-items: center; gap: 8px; padding: 5px 6px;
+            border-radius: 8px; font-size: 12px; color: var(--texto);
+        }
+        .subunidad-row:hover { background: rgba(255,255,255,0.03); }
+        .subunidad-row.hecha span { text-decoration: line-through; color: var(--texto-sec); }
+        .subunidad-row input[type="checkbox"] {
+            width: 17px; height: 17px; min-width: 17px; margin: 0; accent-color: var(--exito); cursor: pointer;
+        }
 
         /* SPRINT DE FINALES */
         .sprint-dia {
@@ -350,12 +385,8 @@
             border-left: 4px solid var(--cian); border-radius: 14px; padding: 12px 13px;
             margin-bottom: 10px; font-size: 13px; line-height: 1.52; overflow-x: auto;
         }
-        .tutor-step-card.user {
-            border-left-color: var(--primario); background: rgba(0,122,255,0.12);
-        }
-        .tutor-step-card.solucion {
-            border-left-color: var(--exito); background: rgba(52,199,89,0.09);
-        }
+        .tutor-step-card.user { border-left-color: var(--primario); background: rgba(0,122,255,0.12); }
+        .tutor-step-card.solucion { border-left-color: var(--exito); background: rgba(52,199,89,0.09); }
         .tutor-bloque {
             margin-top: 8px; padding: 8px 10px; border-radius: 10px;
             background: rgba(255,255,255,0.04); font-size: 12.5px;
@@ -391,6 +422,27 @@
             background: rgba(255,159,10,0.12); border: 1px solid rgba(255,159,10,0.4);
             border-radius: 10px; padding: 8px 10px; margin-top: 8px; font-size: 12px; color: #FFD27D;
         }
+
+        /* LISTA COMPACTA DE VOCABULARIO (1 LÍNEA CERRADA -> FICHA AL TOCAR) */
+        details.vocab-compact {
+            background: rgba(255,255,255,0.035);
+            border: 1px solid var(--glass-border);
+            border-radius: 11px;
+            padding: 8px 10px;
+            margin-top: 6px;
+        }
+        details.vocab-compact summary {
+            cursor: pointer; list-style: none;
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        }
+        details.vocab-compact summary::-webkit-details-marker { display: none; }
+        .vocab-linea {
+            flex: 1; min-width: 0; font-size: 13.5px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .vocab-linea strong { color: #fff; }
+        .vocab-linea span { color: var(--texto-sec); font-weight: 500; }
+
         .reading-passage {
             background: rgba(0,0,0,0.34); border: 1px solid var(--glass-border);
             border-left: 4px solid var(--cian); border-radius: 14px; padding: 14px;
@@ -513,23 +565,40 @@
             <div id="tab-hoy" class="tab-view active">
                 <div class="card">
                     <h2>
-                        <span>📡 Radar (Próximos 14 días)</span>
+                        <span>📡 Radar de Exámenes y Entregas</span>
                         <button type="button" class="btn-sm" onclick="abrirModalEntregable()">+ Fecha</button>
                     </h2>
                     <div id="radarLista" class="radar-scroll"></div>
                 </div>
 
+                <!-- FOCO DE HOY (ATRASOS + HOY + PRÓXIMOS BLOQUES PARA ADELANTAR) -->
                 <div class="card" style="border-top: 3px solid var(--primario);">
                     <h2>
                         <span>🎯 Foco de Hoy</span>
                         <span id="badgeProgresoHoy" class="pill info">0 / 0</span>
                     </h2>
-                    <p class="subtxt">Solo lo que toca hacer hoy (Sprints de Finales + entregas urgentes o unidades fijadas).</p>
+                    <p class="subtxt">Bloques de estudio pendientes, tareas de hoy y entregas urgentes. Si hoy no tenés bloques agendados, podés adelantar el próximo.</p>
                     <div id="colaHoyLista"></div>
+
+                    <div id="proximosSprintWrap" class="oculto" style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--glass-border);">
+                        <span class="label-mini" style="font-size:11px; color:var(--cian); font-weight:800; text-transform:uppercase; display:block; margin-bottom:8px;">⏭️ Próximos bloques en cola (podés adelantar)</span>
+                        <div id="proximosSprintLista"></div>
+                    </div>
+
                     <div id="avisoRepasosHoy" class="oculto" style="margin-top:10px; padding:10px 12px; border-radius:12px; background:rgba(94,92,230,0.14); border:1px solid rgba(94,92,230,0.4); display:flex; justify-content:space-between; align-items:center; gap:8px;">
                         <span id="txtAvisoRepasosHoy" style="font-size:12px; color:#C5C3FF; font-weight:700;"></span>
                         <button type="button" class="btn-sm ia" onclick="cambiarTab('tab-repaso', 3); cambiarSubRepaso('tarjetas')">Repasar →</button>
                     </div>
+                </div>
+
+                <!-- REPASO ESPACIADO DE TEMAS / UNIDADES (SM-2) -->
+                <div id="cardRepasoTemasHoy" class="card" style="border-top: 3px solid var(--exito);">
+                    <h2>
+                        <span>🔁 Repaso Espaciado de Temas</span>
+                        <span id="badgeRepasoTemasHoy" class="pill bien">0 hoy</span>
+                    </h2>
+                    <p class="subtxt">Cada unidad o bloque de subunidades que terminás entra acá automáticamente (SM-2 adaptado a la fecha de tu mesa) para que no llegues al final habiéndote olvidado lo primero que estudiaste.</p>
+                    <div id="listaRepasoTemasHoy"></div>
                 </div>
 
                 <div class="card">
@@ -574,7 +643,7 @@
                             <button type="button" class="btn-sm ok" onclick="abrirModalMateria()">+ Materia</button>
                         </div>
                     </h2>
-                    <p class="subtxt">Tocá una materia para ver sus notas de cursada, editar unidades, cambiar el semáforo (🔴→🟡→🟢) o fijar en <b>Hoy</b>.</p>
+                    <p class="subtxt">Jerarquía <b>Materia → Unidades → Subunidades</b>. Tocá una materia para ver sus unidades, desglosar subunidades o mandar temas al <b>Repaso Espaciado</b>.</p>
 
                     <div style="display:flex; gap:6px; margin-bottom:12px;">
                         <button type="button" id="fMat-todas" class="btn-sm ok" style="flex:1;" onclick="filtrarMaterias('todas')">Todas</button>
@@ -599,22 +668,37 @@
             <div id="tab-finales" class="tab-view">
                 <div class="card" style="border-top: 3px solid var(--alerta);">
                     <h2>🎓 Planificar Sprint de Examen Final</h2>
-                    <p class="subtxt">Organiza tus unidades no dominadas en 3 fases (<i>Barrido → Integración → Repaso Final</i>) y puede respetar automáticamente los días cargados de tu horario de cursada.</p>
+                    <p class="subtxt">Divide automáticamente tus unidades y <b>subunidades pendientes</b> según su extensión real entre la fecha de inicio y la mesa, y programa los repasos espaciados.</p>
 
                     <label class="lbl">Materia a rendir</label>
                     <select id="sprintMateriaSel"></select>
 
                     <div class="fila">
                         <div>
+                            <label class="lbl">Empezar a estudiar el</label>
+                            <input type="date" id="sprintFechaInicio">
+                        </div>
+                        <div>
                             <label class="lbl">Fecha de la Mesa</label>
                             <input type="date" id="sprintFechaMesa">
                         </div>
+                    </div>
+
+                    <div class="fila">
                         <div>
-                            <label class="lbl">Tope de bloques / día</label>
+                            <label class="lbl">Subunidades por bloque</label>
+                            <select id="sprintSubsBloque">
+                                <option value="2">2 subunidades (detalle)</option>
+                                <option value="3" selected>3 subunidades (estándar)</option>
+                                <option value="4">4 subunidades (rápido)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="lbl">Tope bloques / día</label>
                             <select id="sprintBloquesDia">
-                                <option value="1">1 bloque / día (liviano)</option>
-                                <option value="2" selected>2 bloques / día (normal)</option>
-                                <option value="3">3 bloques / día (intenso)</option>
+                                <option value="1">1 bloque / día</option>
+                                <option value="2" selected>2 bloques / día</option>
+                                <option value="3">3 bloques / día</option>
                             </select>
                         </div>
                     </div>
@@ -725,7 +809,7 @@
                     </div>
                 </div>
 
-                <!-- SUB-TAB 4.3: TUTOR SIN SPOILERS (FOTO + PASO A PASO) -->
+                <!-- SUB-TAB 4.3: TUTOR SIN SPOILERS -->
                 <div id="facu-sub-tutor" class="oculto">
                     <div class="card" style="border-top: 3px solid var(--cian);">
                         <h2>
@@ -739,7 +823,7 @@
                                 <select id="tutorMateriaSel" onchange="poblarUnidadesTutor()"></select>
                                 <select id="tutorUnidadSel"><option value="">-- Unidad (opcional) --</option></select>
                             </div>
-                            <textarea id="tutorEnunciado" rows="3" placeholder="Contá el ejercicio o dónde te trabaste (Ej: planteé mallas pero no me cierra el signo de la fuente dependiente)..."></textarea>
+                            <textarea id="tutorEnunciado" rows="3" placeholder="Contá el ejercicio o dónde te trabaste..."></textarea>
 
                             <input type="file" id="tutorFoto" accept="image/*" style="display:none" onchange="seleccionarFotoTutor(this.files[0], false)">
                             <div id="tutorFotoPreview" class="foto-chip oculto">
@@ -756,10 +840,9 @@
                         <div id="tutorEstado" class="oculto" style="margin-top:10px; font-size:12px; color:var(--cian); text-align:center;"></div>
                         <div id="tutorHiloBox" class="oculto" style="margin-top:12px;"></div>
 
-                        <!-- CONTROLES DE SEGUIMIENTO DEL TUTOR -->
                         <div id="tutorControlesWrap" class="oculto" style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--glass-border);">
                             <label class="lbl" style="margin-top:0;">Mostrá tu nuevo paso o pregunta</label>
-                            <textarea id="tutorReplyInput" rows="2" placeholder="Ej: despejé I1 = 2.4 A, ahora debería plantear el nodo B?"></textarea>
+                            <textarea id="tutorReplyInput" rows="2" placeholder="Ej: despejé I1 = 2.4 A, ¿ahora planteo el nodo B?"></textarea>
                             <input type="file" id="tutorReplyFoto" accept="image/*" style="display:none" onchange="seleccionarFotoTutor(this.files[0], true)">
                             <div id="tutorReplyFotoTag" class="foto-chip oculto">
                                 <span id="tutorReplyFotoNombre">📷 Foto del nuevo paso</span>
@@ -777,7 +860,7 @@
                     </div>
                 </div>
 
-                <!-- SUB-TAB 4.4: MESA EXAMINADORA ORAL (MICRÓFONO + REPREGUNTAS) -->
+                <!-- SUB-TAB 4.4: MESA EXAMINADORA ORAL -->
                 <div id="facu-sub-oral" class="oculto">
                     <div class="card" style="border-top: 3px solid var(--alerta);">
                         <h2>
@@ -898,7 +981,7 @@
 
                 <div class="card">
                     <h2>💾 Respaldo Completo y Cuenta</h2>
-                    <p class="subtxt">Incluye Facultad, Historial de horas, Vocabulario de Idiomas y Glosario de Lectura.</p>
+                    <p class="subtxt">Incluye Facultad, Historial de horas, Repasos SM-2, Vocabulario de Idiomas y Glosario de Lectura.</p>
                     <div class="fila" style="margin-bottom:10px;">
                         <button type="button" class="btn btn-sec" onclick="exportarBackup()">📥 Exportar JSON</button>
                         <button type="button" class="btn btn-sec" onclick="document.getElementById('inputImportar').click()">📤 Importar JSON</button>
@@ -961,7 +1044,8 @@
                         <span>🗂️ Mi Vocabulario Guardado</span>
                         <span id="idiContadorVocab" class="pill info">0</span>
                     </h2>
-                    <input type="text" id="idiBuscarLista" placeholder="🔍 Filtrar palabras, significados o sinónimos..." oninput="renderizarListaVocabIdioma()">
+                    <p class="subtxt">Vista compacta (palabra + traducción al español). Tocá cualquiera para desplegar significado, ejemplos y sinónimos.</p>
+                    <input type="text" id="idiBuscarLista" placeholder="🔍 Filtrar palabras, traducciones o sinónimos..." oninput="renderizarListaVocabIdioma()">
                     <div id="idiListaVocab"></div>
                 </div>
             </div>
@@ -1118,20 +1202,22 @@
     </div>
 </div>
 
-<!-- MODAL: CREAR / EDITAR UNIDAD -->
+<!-- MODAL: CREAR / EDITAR UNIDAD + SUBUNIDADES -->
 <div id="modalUnidad" class="modal-bg oculto">
     <div class="modal-card">
         <h3 id="tituloModalUnidad">➕ Unidad</h3>
         <input type="hidden" id="editUniMatId">
         <input type="hidden" id="editUniId">
-        <label class="lbl">Título de la unidad / tema</label>
+        <label class="lbl">Título de la unidad</label>
         <input type="text" id="uniTitulo" placeholder="Ej: Unidad 3: Circuitos de Corriente Alterna">
-        <label class="lbl">Dificultad / Extensión</label>
+        <label class="lbl">Dificultad base (si no cargás subunidades)</label>
         <select id="uniDificultad">
-            <option value="1">🟢 Nivel 1 (Corta / Accesible)</option>
+            <option value="1">🟢 Nivel 1 (Corta)</option>
             <option value="2" selected>🟡 Nivel 2 (Media)</option>
-            <option value="3">🔴 Nivel 3 (Larga / Difícil — 2 bloques en Sprint)</option>
+            <option value="3">🔴 Nivel 3 (Larga / Difícil)</option>
         </select>
+        <label class="lbl">Subunidades / Secciones (una por línea — opcional)</label>
+        <textarea id="uniSubunidades" rows="5" placeholder="3.1 Fasores e impedancia&#10;3.2 Potencia activa y reactiva&#10;3.3 Corrección del factor de potencia"></textarea>
         <div class="fila" style="margin-top:6px;">
             <button type="button" class="btn btn-exito" onclick="guardarUnidad()">💾 Guardar</button>
             <button type="button" class="btn btn-sec" onclick="cerrarModales()">Cancelar</button>
@@ -1227,7 +1313,9 @@
         <input type="hidden" id="editVocId">
         <label class="lbl">Palabra / Expresión</label>
         <input type="text" id="editVocPalabra">
-        <label class="lbl">Significado / Matiz</label>
+        <label class="lbl">Traducción corta al español (vista compacta)</label>
+        <input type="text" id="editVocTraduccionEs" placeholder="Ej: frenar / contener">
+        <label class="lbl">Significado completo / Matiz</label>
         <textarea id="editVocSignificado" rows="3"></textarea>
         <label class="lbl">Sinónimos (separados por coma)</label>
         <input type="text" id="editVocSinonimos">
@@ -1260,14 +1348,14 @@
     </div>
 </div>
 
-<!-- MODAL: IMPORTADOR DE PROGRAMA / CRONOGRAMA CON IA -->
+<!-- MODAL: IMPORTADOR DE PROGRAMA (UNIDADES + SUBUNIDADES + FECHAS) -->
 <div id="modalImportarIA" class="modal-bg oculto">
     <div class="modal-card">
         <h3 style="color:#C5C3FF;">✨ Importador de Programa (Gemini IA)</h3>
-        <p class="subtxt" style="margin-top:0;">Pegá el texto del programa o subí una foto/PDF. Gemini extrae unidades, dificultad y fechas clave.</p>
+        <p class="subtxt" style="margin-top:0;">Pegá el texto del programa o subí una foto/PDF. Gemini extrae <b>unidades con sus subunidades/secciones</b> y fechas clave automáticamente.</p>
         <label class="lbl">Destino</label>
         <select id="impMateriaSel"></select>
-        <textarea id="impTexto" rows="4" placeholder="Pegá acá las unidades del programa, fechas de parciales, TPs o laboratorios..."></textarea>
+        <textarea id="impTexto" rows="4" placeholder="Pegá acá el programa completo de la cátedra, unidades, subtemas y fechas de parciales/TPs..."></textarea>
         <input type="file" id="impFoto" accept="image/*,application/pdf" style="display:none" onchange="procesarImportadorIA(this.files[0])">
         <div class="fila" style="margin-bottom:10px;">
             <button type="button" class="btn btn-ia" onclick="procesarImportadorIA(null)">🤖 Analizar Texto</button>
@@ -1348,7 +1436,7 @@
     let modoAppActual = 'facu', tabActual = 'tab-hoy', subTabRepaso = 'tarjetas';
 
     // Datos persistentes en Firebase
-    let materias = [], entregables = [], sprints = [], flashcards = [], horarios = [];
+    let materias = [], entregables = [], sprints = [], repasosTemas = [], flashcards = [], horarios = [];
     let historialEstudio = [];
     let vocabIdiomas = [], glosarioLectura = [];
     let nivelesIdioma = { en: 'C1', pt: 'A2' };
@@ -1471,6 +1559,9 @@
         const btns = document.querySelectorAll('.nav-item');
         if (btns[idx]) btns[idx].classList.add('active');
         if (tabId === 'tab-ajuste') renderizarHorarios();
+        if (tabId === 'tab-finales' && $('sprintFechaInicio') && !$('sprintFechaInicio').value) {
+            $('sprintFechaInicio').value = hoyISO();
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -1526,7 +1617,8 @@
                 titulo: (t.unidad ? `${t.unidad} - ` : '') + (t.tema || 'Unidad'),
                 dificultad: t.esfuerzo || 2, estado: est,
                 teoria: !!(t.subtareas?.[0]?.completada), practica: !!(t.subtareas?.[1]?.completada),
-                repaso: !!(t.subtareas?.[2]?.completada), focoHoy: t.estado === 'en_progreso'
+                repaso: !!(t.subtareas?.[2]?.completada), focoHoy: t.estado === 'en_progreso',
+                subunidades: []
             });
         });
         materias = Object.values(mapaMat);
@@ -1539,7 +1631,7 @@
             return { id: 'fc_' + (r.id || Date.now()) + '_' + i, materiaId: m.id, pregunta: r.titulo || '', respuesta: r.respuesta || '', n: r.n || 0, ef: r.ef || 2.5, intervalo: r.intervalo || 1, fechaProximoRepaso: r.fechaProximoRepaso || hoyISO() };
         });
         horarios = (d.horarios || []).map((h, i) => ({ id: 'h_' + (h.id || Date.now()) + '_' + i, dia: h.dia, inicio: h.inicio, fin: h.fin, materia: h.materia || '', aula: '', color: colores[i % colores.length] }));
-        sprints = []; historialEstudio = []; vocabIdiomas = []; glosarioLectura = [];
+        sprints = []; repasosTemas = []; historialEstudio = []; vocabIdiomas = []; glosarioLectura = [];
         nivelesIdioma = { en: 'C1', pt: 'A2' };
         return true;
     }
@@ -1551,6 +1643,7 @@
             materias_v2: materias,
             entregables_v2: entregables,
             sprints_v2: sprints,
+            repasosTemas_v2: repasosTemas,
             flashcards_v2: flashcards,
             horarios_v2: horarios,
             historialEstudio_v2: historialEstudio.slice(-250),
@@ -1587,6 +1680,7 @@
                     materias = d.materias_v2 || [];
                     entregables = d.entregables_v2 || [];
                     sprints = d.sprints_v2 || [];
+                    repasosTemas = d.repasosTemas_v2 || [];
                     flashcards = d.flashcards_v2 || [];
                     horarios = d.horarios_v2 || [];
                     vocabIdiomas = d.vocabIdiomas_v2 || [];
@@ -1599,7 +1693,7 @@
                     } else historialEstudio = [];
                 }
             } else {
-                materias = []; entregables = []; sprints = []; flashcards = []; horarios = [];
+                materias = []; entregables = []; sprints = []; repasosTemas = []; flashcards = []; horarios = [];
                 historialEstudio = []; vocabIdiomas = []; glosarioLectura = [];
                 nivelesIdioma = { en: 'C1', pt: 'A2' };
                 guardarEnNube();
@@ -1612,6 +1706,7 @@
     function refrescarTodo() {
         poblarSelectsMaterias();
         renderizarHoy();
+        renderizarRepasoTemasHoy();
         renderizarResumenHoras();
         renderizarMaterias();
         renderizarEntregables();
@@ -1744,31 +1839,183 @@
     }
 
     // =========================================================================
-    // MODO 1 (FACU): HOY + POMODORO CON HISTORIAL SEMANAL POR MATERIA
+    // MODO 1 (FACU): RADAR ADAPTATIVO + FOCO CONTINUO + REPASO SM-2 DE TEMAS
     // =========================================================================
+    function fechaProximoExamenMateria(matId) {
+        const fechas = [];
+        sprints.filter(s => s.materiaId === matId && s.fechaMesa && diffDias(s.fechaMesa) > 0).forEach(s => fechas.push(s.fechaMesa));
+        entregables.filter(e => e.materiaId === matId && !e.completado && (e.tipo === 'Final' || e.tipo === 'Parcial') && e.fecha && diffDias(e.fecha) > 0).forEach(e => fechas.push(e.fecha));
+        fechas.sort();
+        return fechas[0] || null;
+    }
+
+    function registrarTemaEnRepasoSM2(matId, uniId, titulo, detalle = '', fechaMesaOpt = null) {
+        if (!titulo) return false;
+        const ya = repasosTemas.find(r => r.materiaId === matId && norm(r.titulo) === norm(titulo));
+        if (ya) return false;
+
+        let intervalo = 2;
+        const fechaEx = fechaMesaOpt || fechaProximoExamenMateria(matId);
+        if (fechaEx) {
+            const d = diffDias(fechaEx);
+            if (d <= 2) intervalo = 1;
+        }
+        repasosTemas.push({
+            id: 'rt_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+            materiaId: matId,
+            unidadId: uniId || '',
+            titulo: titulo.trim(),
+            detalle: String(detalle || '').trim(),
+            n: 0,
+            ef: 2.35,
+            intervalo,
+            fechaProximoRepaso: hoyISO(intervalo)
+        });
+        return true;
+    }
+
+    window.enviarUnidadARepasoSM2 = function(matId, uniId) {
+        const m = getMat(matId), u = m?.unidades?.find(x => x.id === uniId);
+        if (!u) return;
+        const det = (u.subunidades || []).map(s => s.titulo).slice(0, 6).join(' · ');
+        const ok = registrarTemaEnRepasoSM2(matId, uniId, u.titulo, det);
+        if (!ok) return toast("🔁 Esta unidad ya está en Repaso Espaciado");
+        if (u.estado === 'pendiente') u.estado = 'en_proceso';
+        guardarEnNube(); refrescarTodo();
+        toast("🔁 Agregada a Repaso Espaciado (vuelve en 2 días)");
+    };
+
+    window.calificarRepasoTema = function(id, calidad) {
+        const rt = repasosTemas.find(x => x.id === id); if (!rt) return;
+        if (calidad <= 2) {
+            rt.n = 0;
+            rt.intervalo = 2;
+        } else if (calidad === 3) {
+            rt.intervalo = rt.n === 0 ? 3 : Math.max(3, Math.round(rt.intervalo * 1.35));
+            rt.n++;
+        } else {
+            rt.intervalo = rt.n === 0 ? 4 : (rt.n === 1 ? 8 : Math.round(rt.intervalo * rt.ef));
+            rt.n++;
+        }
+        rt.ef = Math.max(1.3, rt.ef + (0.1 - (5 - calidad) * (0.08 + (5 - calidad) * 0.02)));
+
+        // Acota el intervalo para que siempre haya un repaso antes del examen de esa materia
+        const fechaEx = fechaProximoExamenMateria(rt.materiaId);
+        if (fechaEx) {
+            const dEx = diffDias(fechaEx);
+            if (dEx <= 2) rt.intervalo = 1;
+            else if (rt.intervalo >= dEx) rt.intervalo = Math.max(1, Math.floor(dEx * 0.6));
+        }
+
+        rt.fechaProximoRepaso = hoyISO(rt.intervalo);
+
+        // Refleja dominio real en la unidad si calificó Sólido
+        if (rt.unidadId) {
+            const u = getMat(rt.materiaId)?.unidades?.find(x => x.id === rt.unidadId);
+            if (u) {
+                u.repaso = true;
+                if (calidad >= 5 && u.estado !== 'dominado' && !(u.subunidades || []).some(s => !s.hecha)) {
+                    u.estado = 'dominado';
+                }
+            }
+        }
+        guardarEnNube(); refrescarTodo();
+        toast(`🔁 Próximo repaso en ${rt.intervalo} día(s) (${fmtFechaCorta(rt.fechaProximoRepaso)})`);
+    };
+
+    window.borrarRepasoTema = function(id) {
+        if (!confirm("¿Quitar este tema de la cola de Repaso Espaciado?")) return;
+        repasosTemas = repasosTemas.filter(x => x.id !== id);
+        guardarEnNube(); refrescarTodo();
+    };
+
+    window.practicarTemaRepaso = function(id, destino) {
+        const rt = repasosTemas.find(x => x.id === id); if (!rt) return;
+        window.cambiarTab('tab-repaso', 3);
+        window.cambiarSubRepaso(destino);
+        if (destino === 'quiz') {
+            if (rt.materiaId && $('quizMateriaSel')) { $('quizMateriaSel').value = rt.materiaId; poblarUnidadesQuiz(); }
+            if ($('quizTemaLibre')) $('quizTemaLibre').value = rt.titulo;
+        } else if (destino === 'oral') {
+            if (rt.materiaId && $('oralMateriaSel')) { $('oralMateriaSel').value = rt.materiaId; poblarUnidadesOral(); }
+            if ($('oralTemaLibre')) $('oralTemaLibre').value = rt.titulo;
+        }
+    };
+
+    function renderizarRepasoTemasHoy() {
+        const cont = $('listaRepasoTemasHoy'), badge = $('badgeRepasoTemasHoy'), hoy = hoyISO();
+        if (!cont) return;
+        const vencidos = repasosTemas
+            .filter(r => (r.fechaProximoRepaso || hoy) <= hoy)
+            .sort((a, b) => (a.fechaProximoRepaso || '').localeCompare(b.fechaProximoRepaso || ''));
+
+        badge.innerText = `${vencidos.length} hoy`;
+        if (!vencidos.length) {
+            const prox = [...repasosTemas]
+                .filter(r => r.fechaProximoRepaso > hoy)
+                .sort((a, b) => a.fechaProximoRepaso.localeCompare(b.fechaProximoRepaso))[0];
+            cont.innerHTML = prox
+                ? `<div class="vacio">¡Al día! Próximo repaso: <b>${esc(prox.titulo)}</b> el ${fmtFechaCorta(prox.fechaProximoRepaso)} (${repasosTemas.length} temas en seguimiento SM-2).</div>`
+                : `<div class="vacio">Aún no hay temas en Repaso Espaciado. Al completar un bloque del Sprint o marcar una unidad como estudiada entra sola acá.</div>`;
+            return;
+        }
+
+        cont.innerHTML = vencidos.map(rt => {
+            const m = getMat(rt.materiaId), col = m?.color || '#34C759';
+            const repNum = (rt.n || 0) + 1;
+            const fechaEx = fechaProximoExamenMateria(rt.materiaId);
+            const exStr = fechaEx ? ` · Mesa ${fmtFechaCorta(fechaEx)}` : '';
+            return `<div class="repaso-tema-card" style="border-left-color:${col};">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <div style="flex:1; min-width:0;">
+                        <span class="hoy-meta" style="color:${col}; font-weight:800;">${esc(m?.nombre || 'Materia')} · Repaso #${repNum}${exStr}</span>
+                        <span class="hoy-titulo">${esc(rt.titulo)}</span>
+                        ${rt.detalle ? `<span class="hoy-meta" style="margin-top:2px;">${esc(rt.detalle)}</span>` : ''}
+                    </div>
+                    <div style="display:flex; gap:4px;">
+                        <button type="button" class="btn-icon" title="Quiz rápido" onclick="practicarTemaRepaso('${rt.id}','quiz')">📝</button>
+                        <button type="button" class="btn-icon" title="Mesa oral" onclick="practicarTemaRepaso('${rt.id}','oral')">🎙️</button>
+                        <button type="button" class="btn-icon del" title="Quitar de SM-2" onclick="borrarRepasoTema('${rt.id}')">✖</button>
+                    </div>
+                </div>
+                <div class="repaso-tema-btns">
+                    <button type="button" class="btn-cal-tema flojo" onclick="calificarRepasoTema('${rt.id}',2)">🔴 Flojo (2d)</button>
+                    <button type="button" class="btn-cal-tema medio" onclick="calificarRepasoTema('${rt.id}',3)">🟡 Medio</button>
+                    <button type="button" class="btn-cal-tema solido" onclick="calificarRepasoTema('${rt.id}',5)">🟢 Sólido</button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
     function renderizarHoy() {
-        const radar = $('radarLista'), cola = $('colaHoyLista'), hoy = hoyISO();
+        const radar = $('radarLista'), cola = $('colaHoyLista');
+        const proxWrap = $('proximosSprintWrap'), proxLista = $('proximosSprintLista');
+        const hoy = hoyISO();
+
+        // 1. Radar adaptativo: incluye entregas pendientes y TODOS los Sprints futuros (aunque falten 60-90 días)
         const hitos = [];
         entregables.filter(e => !e.completado && e.fecha).forEach(e => {
             const d = diffDias(e.fecha);
-            if (d >= -1 && d <= 14) {
+            if (d >= -1) {
                 const m = getMat(e.materiaId);
                 hitos.push({ dias: d, fecha: e.fecha, tipo: e.tipo, titulo: e.titulo, materia: m?.nombre || 'Materia', color: m?.color || '#007AFF' });
             }
         });
         sprints.forEach(sp => {
             const d = diffDias(sp.fechaMesa);
-            if (d >= 0 && d <= 21) {
+            if (d >= 0) {
                 const m = getMat(sp.materiaId);
-                hitos.push({ dias: d, fecha: sp.fechaMesa, tipo: '🎓 Mesa Final', titulo: 'Examen Final', materia: m?.nombre || sp.materiaNombre, color: m?.color || '#FF9F0A' });
+                const tot = sp.tareas?.length || 0, ok = (sp.tareas || []).filter(t => t.hecho).length;
+                hitos.push({ dias: d, fecha: sp.fechaMesa, tipo: '🎓 Mesa Final', titulo: `Avance ${ok}/${tot}`, materia: m?.nombre || sp.materiaNombre, color: m?.color || '#FF9F0A' });
             }
         });
         hitos.sort((a, b) => a.dias - b.dias);
+        const hitosVisibles = hitos.slice(0, 10);
 
-        radar.innerHTML = !hitos.length
-            ? `<div class="vacio" style="width:100%;">Sin entregas ni exámenes en los próximos 14 días.</div>`
-            : hitos.map(h => {
-                const cls = h.dias <= 3 ? 'urgente' : (h.dias <= 7 ? 'pronto' : 'bien');
+        radar.innerHTML = !hitosVisibles.length
+            ? `<div class="vacio" style="width:100%;">Sin exámenes ni entregas cargadas todavía.</div>`
+            : hitosVisibles.map(h => {
+                const cls = h.dias <= 4 ? 'urgente' : (h.dias <= 14 ? 'pronto' : (h.dias <= 35 ? 'info' : 'bien'));
                 const txt = h.dias < 0 ? 'Venció ayer' : (h.dias === 0 ? '¡ES HOY!' : (h.dias === 1 ? 'Mañana' : `En ${h.dias} días`));
                 return `<div class="radar-card" style="border-top-color:${h.color};">
                     <div>
@@ -1780,38 +2027,83 @@
                 </div>`;
             }).join('');
 
+        // 2. Cola de Hoy: bloques atrasados + bloques de hoy + entregas <= 4d + unidades fijadas
         const itemsHoy = [];
         sprints.forEach(sp => {
             const m = getMat(sp.materiaId);
-            (sp.tareas || []).filter(t => t.fecha === hoy).forEach(t => {
-                itemsHoy.push({ tipo: 'sprint', sprintId: sp.id, tareaId: t.id, hecho: !!t.hecho, materia: m?.nombre || sp.materiaNombre, color: m?.color || '#FF9F0A', badge: `🎓 Sprint · ${t.fase}`, titulo: t.titulo, meta: `Mesa: ${fmtFechaCorta(sp.fechaMesa)}` });
+            (sp.tareas || []).forEach(t => {
+                const esAtrasado = !t.hecho && t.fecha < hoy;
+                const esHoy = t.fecha === hoy;
+                if (esAtrasado || esHoy) {
+                    itemsHoy.push({
+                        tipo: 'sprint', sprintId: sp.id, tareaId: t.id, hecho: !!t.hecho, atrasado: esAtrasado,
+                        materia: m?.nombre || sp.materiaNombre, color: m?.color || '#FF9F0A',
+                        badge: esAtrasado ? `⚠️ Atrasado (${fmtFechaCorta(t.fecha)}) · ${t.fase}` : `🎓 Hoy · ${t.fase}`,
+                        titulo: t.titulo, subtitulos: t.subtitulos || [],
+                        meta: `Mesa: ${fmtFechaCorta(sp.fechaMesa)}`
+                    });
+                }
             });
         });
         entregables.filter(e => !e.completado && e.fecha && diffDias(e.fecha) <= 4).forEach(e => {
             const m = getMat(e.materiaId), d = diffDias(e.fecha);
-            itemsHoy.push({ tipo: 'entregable', entId: e.id, hecho: false, materia: m?.nombre || 'Materia', color: m?.color || '#007AFF', badge: `📌 ${e.tipo}`, titulo: e.titulo, meta: d <= 0 ? '¡Vence hoy!' : `Vence en ${d} días (${fmtFechaCorta(e.fecha)})` });
+            itemsHoy.push({ tipo: 'entregable', entId: e.id, hecho: false, atrasado: d < 0, materia: m?.nombre || 'Materia', color: m?.color || '#007AFF', badge: `📌 ${e.tipo}`, titulo: e.titulo, subtitulos: [], meta: d <= 0 ? '¡Vence hoy!' : `Vence en ${d} días (${fmtFechaCorta(e.fecha)})` });
         });
         materias.filter(m => m.estado !== 'aprobada').forEach(m => {
             (m.unidades || []).filter(u => u.focoHoy && u.estado !== 'dominado').forEach(u => {
-                itemsHoy.push({ tipo: 'unidad', matId: m.id, uniId: u.id, hecho: false, materia: m.nombre, color: m.color, badge: '📘 Unidad fijada', titulo: u.titulo, meta: `Estado: ${u.estado === 'en_proceso' ? '🟡 En proceso' : '🔴 Sin ver'}` });
+                const subsPend = (u.subunidades || []).filter(s => !s.hecha).map(s => s.titulo).slice(0, 4);
+                itemsHoy.push({ tipo: 'unidad', matId: m.id, uniId: u.id, hecho: false, atrasado: false, materia: m.nombre, color: m.color, badge: '📘 Unidad fijada', titulo: u.titulo, subtitulos: subsPend, meta: `Estado: ${u.estado === 'en_proceso' ? '🟡 En proceso' : '🔴 Sin ver'}` });
             });
         });
 
         $('badgeProgresoHoy').innerText = `${itemsHoy.filter(x => x.hecho).length} / ${itemsHoy.length}`;
         cola.innerHTML = !itemsHoy.length
-            ? `<div class="vacio">Tu día está despejado. Fijá una unidad desde <b>📚 Materias</b> o creá un Sprint en <b>🎓 Finales</b>.</div>`
+            ? `<div class="vacio">No tenés bloques venciendo hoy. Podés adelantar el próximo bloque abajo o repasar temas pendientes.</div>`
             : itemsHoy.map(it => {
                 const accion = it.tipo === 'sprint' ? `toggleTareaSprint('${it.sprintId}','${it.tareaId}')` : (it.tipo === 'entregable' ? `completarEntregable('${it.entId}')` : `desfijarOCompletarUnidadHoy('${it.matId}','${it.uniId}')`);
-                return `<div class="hoy-item ${it.hecho ? 'hecho' : ''}" style="border-left-color:${it.color};">
+                const htmlSubs = it.subtitulos?.length ? `<ul class="hoy-subs-mini">${it.subtitulos.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '';
+                return `<div class="hoy-item ${it.hecho ? 'hecho' : ''} ${it.atrasado ? 'atrasado' : ''}" style="border-left-color:${it.color};">
                     <input type="checkbox" class="hoy-check" ${it.hecho ? 'checked' : ''} onchange="${accion}">
                     <div class="hoy-body">
                         <span class="hoy-meta" style="color:${it.color}; font-weight:800;">${esc(it.materia)} · ${esc(it.badge)}</span>
                         <span class="hoy-titulo">${esc(it.titulo)}</span>
-                        <span class="hoy-meta">${esc(it.meta)}</span>
+                        ${htmlSubs}
+                        <span class="hoy-meta" style="margin-top:4px;">${esc(it.meta)}</span>
                     </div>
                 </div>`;
             }).join('');
 
+        // 3. Próximos bloques en cola (1 por cada Sprint activo que ya arrancó o está próximo)
+        const proximos = [];
+        sprints.forEach(sp => {
+            const tieneAlgoHoy = (sp.tareas || []).some(t => !t.hecho && t.fecha <= hoy);
+            if (tieneAlgoHoy) return;
+            const sig = [...(sp.tareas || [])].filter(t => !t.hecho && t.fecha > hoy).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
+            if (sig) {
+                const m = getMat(sp.materiaId);
+                proximos.push({ spId: sp.id, tarea: sig, materia: m?.nombre || sp.materiaNombre, color: m?.color || '#FF9F0A', mesa: sp.fechaMesa });
+            }
+        });
+        proximos.sort((a, b) => a.tarea.fecha.localeCompare(b.tarea.fecha));
+
+        if (proximos.length) {
+            proxLista.innerHTML = proximos.map(p => {
+                const subs = p.tarea.subtitulos || [];
+                return `<div class="hoy-item" style="border-left-color:${p.color}; opacity:0.92;">
+                    <input type="checkbox" class="hoy-check" title="Marcar como adelantado hoy" onchange="toggleTareaSprint('${p.spId}','${p.tarea.id}')">
+                    <div class="hoy-body">
+                        <span class="hoy-meta" style="color:${p.color}; font-weight:800;">${esc(p.materia)} · ${fmtFechaDiaSemana(p.tarea.fecha)} (${esc(p.tarea.fase)})</span>
+                        <span class="hoy-titulo">${esc(p.tarea.titulo)}</span>
+                        ${subs.length ? `<ul class="hoy-subs-mini">${subs.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+            proxWrap.classList.remove('oculto');
+        } else {
+            proxWrap.classList.add('oculto');
+        }
+
+        // 4. Aviso de Flashcards vencidas
         const pendFc = flashcards.filter(f => (f.fechaProximoRepaso || hoy) <= hoy).length;
         const av = $('avisoRepasosHoy');
         if (pendFc > 0) {
@@ -1858,10 +2150,12 @@
         const u = getMat(matId)?.unidades?.find(x => x.id === uniId); if (!u) return;
         u.focoHoy = false;
         if (u.estado === 'pendiente') u.estado = 'en_proceso';
+        registrarTemaEnRepasoSM2(matId, uniId, u.titulo, (u.subunidades || []).map(s => s.titulo).slice(0, 5).join(' · '));
         guardarEnNube(); refrescarTodo();
-        toast("✅ Avanzaste en la unidad");
+        toast("✅ Avanzaste en la unidad (sumada a Repaso SM-2)");
     };
 
+    // --- POMODORO ---
     const MODOS_POMO = { '25': 25 * 60, '50': 50 * 60, '5': 5 * 60, '15': 15 * 60 };
     let pomoModo = '25', pomoTotal = 25 * 60, pomoRest = 25 * 60, pomoFin = 0, pomoInt = null, pomoActivo = false;
 
@@ -1906,19 +2200,16 @@
                     const matId = $('pomoMateriaSel')?.value || '';
                     const m = matId ? getMat(matId) : null;
                     historialEstudio.push({ fecha: hoyISO(), materiaId: matId, materiaNombre: m ? m.nombre : 'Estudio general', minutos: mins });
-                    guardarEnNube();
-                    renderizarResumenHoras();
+                    guardarEnNube(); renderizarResumenHoras();
                     toast(`🎉 +${mins} min registrados${m ? ` en ${m.nombre}` : ''}`);
-                } else {
-                    toast("⏰ ¡Fin de la pausa! A volver al foco");
-                }
+                } else toast("⏰ ¡Fin de la pausa! A volver al foco");
             }
         }, 500);
     };
     window.resetPomodoro = () => window.setModoPomo(pomoModo);
 
     // =========================================================================
-    // MODO 1 (FACU): MATERIAS, NOTAS, UNIDADES EDITABLES Y ENTREGABLES
+    // MODO 1 (FACU): MATERIAS, UNIDADES + SUBUNIDADES Y ENTREGABLES
     // =========================================================================
     window.filtrarMaterias = function(est) {
         filtroEstadoMat = est;
@@ -1948,35 +2239,75 @@
         materias = materias.filter(x => x.id !== id);
         entregables = entregables.filter(e => e.materiaId !== id);
         sprints = sprints.filter(s => s.materiaId !== id);
+        repasosTemas = repasosTemas.filter(r => r.materiaId !== id);
         if (materiaAbiertaId === id) materiaAbiertaId = null;
         guardarEnNube(); refrescarTodo(); toast("🗑️ Materia eliminada");
     };
     window.toggleAbrirMateria = id => { materiaAbiertaId = (materiaAbiertaId === id) ? null : id; renderizarMaterias(); };
+
+    function recalcularEstadoUnidadPorSubunidades(u) {
+        const subs = u.subunidades || [];
+        if (!subs.length) return;
+        const hechas = subs.filter(s => s.hecha).length;
+        if (hechas === 0) u.estado = 'pendiente';
+        else if (hechas === subs.length) { u.estado = 'dominado'; u.focoHoy = false; }
+        else u.estado = 'en_proceso';
+    }
 
     window.abrirModalUnidad = function(matId, uniId = '') {
         const m = getMat(matId); if (!m) return;
         const u = uniId ? (m.unidades || []).find(x => x.id === uniId) : null;
         $('editUniMatId').value = matId;
         $('editUniId').value = u ? u.id : '';
-        $('tituloModalUnidad').innerText = u ? '✏️ Editar Unidad' : `➕ Nueva Unidad (${m.nombre})`;
+        $('tituloModalUnidad').innerText = u ? '✏️ Editar Unidad y Subunidades' : `➕ Nueva Unidad (${m.nombre})`;
         $('uniTitulo').value = u ? u.titulo : `Unidad ${(m.unidades?.length || 0) + 1}: `;
         $('uniDificultad').value = String(u ? (u.dificultad || 2) : 2);
+        $('uniSubunidades').value = u && Array.isArray(u.subunidades) ? u.subunidades.map(s => s.titulo).join('\n') : '';
         $('modalUnidad').classList.remove('oculto');
         $('uniTitulo').focus();
     };
     window.guardarUnidad = function() {
         const matId = $('editUniMatId').value, uniId = $('editUniId').value;
         const tit = $('uniTitulo').value.trim(), dif = parseInt($('uniDificultad').value) || 2;
+        const lineasSub = $('uniSubunidades').value.split('\n').map(l => l.trim()).filter(Boolean);
         const m = getMat(matId); if (!m || !tit) return alert("Ingresá un título.");
         if (!m.unidades) m.unidades = [];
+
         if (uniId) {
             const u = m.unidades.find(x => x.id === uniId);
-            if (u) { u.titulo = tit; u.dificultad = dif; }
+            if (u) {
+                const prevSubs = u.subunidades || [];
+                u.titulo = tit;
+                u.dificultad = dif;
+                u.subunidades = lineasSub.map((txt, i) => {
+                    const prev = prevSubs.find(p => norm(p.titulo) === norm(txt));
+                    return prev ? { ...prev, titulo: txt } : { id: 'sub_' + Date.now() + '_' + i, titulo: txt, hecha: false };
+                });
+                recalcularEstadoUnidadPorSubunidades(u);
+            }
         } else {
-            m.unidades.push({ id: 'u_' + Date.now(), titulo: tit, dificultad: dif, estado: 'pendiente', teoria: false, practica: false, repaso: false, focoHoy: false });
+            m.unidades.push({
+                id: 'u_' + Date.now(), titulo: tit, dificultad: dif, estado: 'pendiente',
+                teoria: false, practica: false, repaso: false, focoHoy: false,
+                subunidades: lineasSub.map((txt, i) => ({ id: 'sub_' + Date.now() + '_' + i, titulo: txt, hecha: false }))
+            });
         }
         cerrarModales(); guardarEnNube(); refrescarTodo();
         toast(uniId ? "✏️ Unidad actualizada" : "➕ Unidad agregada");
+    };
+
+    window.toggleSubunidad = function(matId, uniId, subId) {
+        const m = getMat(matId), u = m?.unidades?.find(x => x.id === uniId);
+        const s = u?.subunidades?.find(x => x.id === subId);
+        if (!s) return;
+        s.hecha = !s.hecha;
+        const prevEst = u.estado;
+        recalcularEstadoUnidadPorSubunidades(u);
+        if (u.estado === 'dominado' && prevEst !== 'dominado') {
+            registrarTemaEnRepasoSM2(matId, uniId, u.titulo, (u.subunidades || []).map(x => x.titulo).slice(0, 6).join(' · '));
+            toast("🟢 Unidad completada → enviada a Repaso SM-2");
+        }
+        guardarEnNube(); refrescarTodo();
     };
 
     window.abrirModalNotasMateria = function(matId) {
@@ -1984,12 +2315,8 @@
         const n = m.notas || {};
         $('notasMatId').value = matId;
         $('tituloModalNotas').innerText = `📊 Notas · ${m.nombre}`;
-        $('notaP1').value = n.p1 || '';
-        $('notaP2').value = n.p2 || '';
-        $('notaRecup').value = n.recup || '';
-        $('notaTps').value = n.tps || '';
-        $('notaCondicion').value = n.condicion || '';
-        $('notaObs').value = n.obs || '';
+        $('notaP1').value = n.p1 || ''; $('notaP2').value = n.p2 || ''; $('notaRecup').value = n.recup || '';
+        $('notaTps').value = n.tps || ''; $('notaCondicion').value = n.condicion || ''; $('notaObs').value = n.obs || '';
         $('modalNotasMat').classList.remove('oculto');
     };
     window.guardarNotasMateria = function() {
@@ -1998,14 +2325,20 @@
             p1: $('notaP1').value.trim(), p2: $('notaP2').value.trim(), recup: $('notaRecup').value.trim(),
             tps: $('notaTps').value.trim(), condicion: $('notaCondicion').value, obs: $('notaObs').value.trim()
         };
-        cerrarModales(); guardarEnNube(); refrescarTodo();
-        toast("📊 Notas guardadas");
+        cerrarModales(); guardarEnNube(); refrescarTodo(); toast("📊 Notas guardadas");
     };
 
     window.ciclarSemaforoUnidad = function(matId, uniId) {
         const u = getMat(matId)?.unidades?.find(x => x.id === uniId); if (!u) return;
         u.estado = u.estado === 'pendiente' ? 'en_proceso' : (u.estado === 'en_proceso' ? 'dominado' : 'pendiente');
-        if (u.estado === 'dominado') u.focoHoy = false;
+        if (u.estado === 'dominado') {
+            u.focoHoy = false;
+            (u.subunidades || []).forEach(s => { s.hecha = true; });
+            const ag = registrarTemaEnRepasoSM2(matId, uniId, u.titulo, (u.subunidades || []).map(x => x.titulo).slice(0, 5).join(' · '));
+            if (ag) toast("🔁 Unidad sumada a Repaso Espaciado (2d)");
+        } else if (u.estado === 'pendiente') {
+            (u.subunidades || []).forEach(s => { s.hecha = false; });
+        }
         guardarEnNube(); refrescarTodo();
     };
     window.toggleChipUnidad = function(matId, uniId, campo) {
@@ -2018,8 +2351,28 @@
     window.borrarUnidad = function(matId, uniId) {
         const m = getMat(matId); if (!m || !confirm("¿Eliminar unidad?")) return;
         m.unidades = m.unidades.filter(u => u.id !== uniId);
+        repasosTemas = repasosTemas.filter(r => r.unidadId !== uniId);
         guardarEnNube(); refrescarTodo();
     };
+
+    function calcularProgresoMateria(m) {
+        const unis = m.unidades || [];
+        if (!unis.length) return { pct: 0, texto: '0 unidades' };
+        let totalItems = 0, hechosItems = 0;
+        unis.forEach(u => {
+            const subs = u.subunidades || [];
+            if (subs.length) {
+                totalItems += subs.length;
+                hechosItems += subs.filter(s => s.hecha).length;
+            } else {
+                totalItems += 1;
+                hechosItems += (u.estado === 'dominado' ? 1 : (u.estado === 'en_proceso' ? 0.4 : 0));
+            }
+        });
+        const totalSubs = unis.reduce((s, u) => s + (u.subunidades?.length || 0), 0);
+        const pct = totalItems ? Math.round((hechosItems / totalItems) * 100) : 0;
+        return { pct, texto: `${unis.length} unid.${totalSubs ? ` · ${totalSubs} sub.` : ''} · ${pct}%` };
+    }
 
     function renderizarMaterias() {
         const cont = $('listaMaterias');
@@ -2029,9 +2382,8 @@
         const etSem = { pendiente: '🔴 Sin ver', en_proceso: '🟡 En proceso', dominado: '🟢 Dominado' };
 
         cont.innerHTML = filtradas.map(m => {
-            const unis = m.unidades || [], dom = unis.filter(u => u.estado === 'dominado').length;
-            const pct = unis.length ? Math.round((dom / unis.length) * 100) : 0, abierta = materiaAbiertaId === m.id;
-            const n = m.notas || {};
+            const unis = m.unidades || [], prog = calcularProgresoMateria(m);
+            const abierta = materiaAbiertaId === m.id, n = m.notas || {};
             const hayNotas = n.p1 || n.p2 || n.recup || n.tps || n.condicion || n.obs;
 
             const htmlUnis = abierta ? `<div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--glass-border);">
@@ -2044,35 +2396,52 @@
                     <button type="button" class="btn-sm" onclick="abrirModalNotasMateria('${m.id}')">📊 Notas</button>
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
-                    <span style="font-size:11px; color:var(--texto-sec); font-weight:700;">UNIDADES (${dom}/${unis.length})</span>
+                    <span style="font-size:11px; color:var(--texto-sec); font-weight:700;">UNIDADES Y SUBUNIDADES</span>
                     <div style="display:flex; gap:5px;">
                         <button type="button" class="btn-sm ok" onclick="abrirModalUnidad('${m.id}')">+ Unidad</button>
                         <button type="button" class="btn-icon" onclick="abrirModalMateria('${m.id}')">✏️</button>
                         <button type="button" class="btn-icon del" onclick="eliminarMateria('${m.id}')">🗑️</button>
                     </div>
                 </div>
-                ${!unis.length ? `<div class="vacio">Sin unidades todavía.</div>` : unis.map(u => `<div class="unidad-row">
-                    <div class="unidad-top">
-                        <button type="button" class="btn-semaforo ${u.estado}" onclick="ciclarSemaforoUnidad('${m.id}','${u.id}')">${etSem[u.estado] || '🔴 Sin ver'}</button>
-                        <span style="flex:1; font-size:13px; font-weight:600;">${esc(u.titulo)} <small style="color:var(--texto-sec);">(N${u.dificultad || 2})</small></span>
-                        <button type="button" class="btn-icon" style="width:26px;height:26px;min-width:26px;" onclick="abrirModalUnidad('${m.id}','${u.id}')">✏️</button>
-                        <button type="button" class="btn-icon del" style="width:26px;height:26px;min-width:26px;" onclick="borrarUnidad('${m.id}','${u.id}')">✖</button>
-                    </div>
-                    <div class="chips-etapas">
-                        <button type="button" class="chip-etapa ${u.teoria ? 'on' : ''}" onclick="toggleChipUnidad('${m.id}','${u.id}','teoria')">📖 Teoría</button>
-                        <button type="button" class="chip-etapa ${u.practica ? 'on' : ''}" onclick="toggleChipUnidad('${m.id}','${u.id}','practica')">✏️ Práctica/TP</button>
-                        <button type="button" class="chip-etapa ${u.repaso ? 'on' : ''}" onclick="toggleChipUnidad('${m.id}','${u.id}','repaso')">🔁 Repaso</button>
-                        <button type="button" class="chip-etapa ${u.focoHoy ? 'on' : ''}" style="${u.focoHoy ? 'border-color:var(--primario);color:#70B5FF;background:rgba(0,122,255,0.2);' : ''}" onclick="toggleChipUnidad('${m.id}','${u.id}','focoHoy')">🎯 Hoy</button>
-                    </div>
-                </div>`).join('')}
+                ${!unis.length ? `<div class="vacio">Sin unidades todavía.</div>` : unis.map(u => {
+                    const subs = u.subunidades || [], subsOk = subs.filter(s => s.hecha).length;
+                    const enSM2 = repasosTemas.some(r => r.materiaId === m.id && (r.unidadId === u.id || norm(r.titulo) === norm(u.titulo)));
+                    const htmlSubs = subs.length ? `<details class="subunidades-box">
+                        <summary style="cursor:pointer; font-size:11.5px; font-weight:700; color:var(--cian); list-style:none;">
+                            ▾ Subunidades (${subsOk}/${subs.length} vistas)
+                        </summary>
+                        <div style="margin-top:5px;">
+                            ${subs.map(s => `<label class="subunidad-row ${s.hecha ? 'hecha' : ''}">
+                                <input type="checkbox" ${s.hecha ? 'checked' : ''} onchange="toggleSubunidad('${m.id}','${u.id}','${s.id}')">
+                                <span>${esc(s.titulo)}</span>
+                            </label>`).join('')}
+                        </div>
+                    </details>` : '';
+
+                    return `<div class="unidad-row">
+                        <div class="unidad-top">
+                            <button type="button" class="btn-semaforo ${u.estado}" onclick="ciclarSemaforoUnidad('${m.id}','${u.id}')">${etSem[u.estado] || '🔴 Sin ver'}</button>
+                            <span style="flex:1; font-size:13px; font-weight:600;">${esc(u.titulo)} <small style="color:var(--texto-sec);">${subs.length ? `(${subsOk}/${subs.length})` : `(N${u.dificultad || 2})`}</small></span>
+                            <button type="button" class="btn-icon" style="width:26px;height:26px;min-width:26px;" title="Editar unidad y subunidades" onclick="abrirModalUnidad('${m.id}','${u.id}')">✏️</button>
+                            <button type="button" class="btn-icon del" style="width:26px;height:26px;min-width:26px;" onclick="borrarUnidad('${m.id}','${u.id}')">✖</button>
+                        </div>
+                        <div class="chips-etapas">
+                            <button type="button" class="chip-etapa ${u.teoria ? 'on' : ''}" onclick="toggleChipUnidad('${m.id}','${u.id}','teoria')">📖 Teoría</button>
+                            <button type="button" class="chip-etapa ${u.practica ? 'on' : ''}" onclick="toggleChipUnidad('${m.id}','${u.id}','practica')">✏️ Práctica</button>
+                            <button type="button" class="chip-etapa ${enSM2 ? 'on' : ''}" onclick="enviarUnidadARepasoSM2('${m.id}','${u.id}')">${enSM2 ? '🔁 En SM-2 ✓' : '🔁 + Repaso SM-2'}</button>
+                            <button type="button" class="chip-etapa ${u.focoHoy ? 'on' : ''}" style="${u.focoHoy ? 'border-color:var(--primario);color:#70B5FF;background:rgba(0,122,255,0.2);' : ''}" onclick="toggleChipUnidad('${m.id}','${u.id}','focoHoy')">🎯 Hoy</button>
+                        </div>
+                        ${htmlSubs}
+                    </div>`;
+                }).join('')}
             </div>` : '';
 
             return `<div class="mat-card" style="border-left-color:${m.color};">
                 <div class="mat-head" onclick="toggleAbrirMateria('${m.id}')">
                     <div style="flex:1;">
                         <strong>${esc(m.nombre)} ${n.condicion ? `<span class="pill bien" style="font-size:9.5px;vertical-align:middle;">${esc(n.condicion)}</span>` : ''}</strong>
-                        <small>${etEst[m.estado] || '📘'} · ${unis.length} unidades · ${pct}% dominado</small>
-                        <div class="barra-bg" style="margin-top:6px;"><div class="barra-fill" style="width:${pct}%; background:${m.color};"></div></div>
+                        <small>${etEst[m.estado] || '📘'} · ${prog.texto}</small>
+                        <div class="barra-bg" style="margin-top:6px;"><div class="barra-fill" style="width:${prog.pct}%; background:${m.color};"></div></div>
                     </div>
                     <span style="font-size:16px; color:var(--texto-sec);">${abierta ? '▴' : '▾'}</span>
                 </div>${htmlUnis}
@@ -2125,6 +2494,7 @@
         }).join('');
     }
 
+    // --- IMPORTADOR IA DE PROGRAMAS (CON SUBUNIDADES) ---
     window.abrirModalImportarIA = () => {
         $('impTexto').value = ''; $('impEstado').classList.add('oculto'); $('impPreview').classList.add('oculto');
         previewImportacion = null; $('modalImportarIA').classList.remove('oculto');
@@ -2134,26 +2504,47 @@
         if (!txt && !file) return alert("Pegá el texto del programa o subí una foto/PDF.");
         const st = $('impEstado'), prev = $('impPreview');
         st.classList.remove('oculto'); prev.classList.add('oculto');
-        st.innerText = "🤖 Leyendo programa y extrayendo unidades y fechas...";
+        st.innerText = "🤖 Leyendo programa y extrayendo unidades + subunidades...";
         $('impFoto').value = '';
         try {
             const media = file ? await archivoABase64(file) : null;
             const prompt = `Sos asistente académico universitario en Argentina (ingeniería). Año de referencia: ${new Date().getFullYear()}.
 ${txt ? `Texto pegado:\n"""${txt}"""` : ''}
-Extraé el nombre de la materia, las unidades principales (agrupadas de forma práctica) con dificultad (1 fácil, 2 media, 3 larga/difícil), y fechas clave (Parcial, TP, Lab, TFI, Final) en formato YYYY-MM-DD.
+Extraé el nombre de la materia, las UNIDADES principales y DENTRO de cada unidad sus SUBUNIDADES / secciones concretas (entre 2 y 10 subunidades por unidad según la extensión real del programa, agrupando conceptos mínimos para que cada subunidad represente un tema estudiable claro).
+También extraé fechas clave (Parcial, TP, Lab, TFI, Final) en formato YYYY-MM-DD si aparecen.
 Devolvé SOLO JSON válido:
-{"materia_detectada":"texto","unidades":[{"titulo":"Unidad 1: ...","dificultad":2}],"entregables":[{"tipo":"Parcial|TP|Lab|TFI|Final","titulo":"Parcial 1","fecha":"YYYY-MM-DD"}]}`;
+{
+  "materia_detectada": "Nombre corto",
+  "unidades": [
+    {
+      "titulo": "Unidad 1: Nombre de la unidad",
+      "dificultad": 2,
+      "subunidades": ["1.1 Primer subtema", "1.2 Segundo subtema"]
+    }
+  ],
+  "entregables": [{"tipo":"Parcial|TP|Lab|TFI|Final","titulo":"Parcial 1","fecha":"YYYY-MM-DD"}]
+}`;
             const r = await llamarGeminiJSON(prompt, media);
             previewImportacion = {
                 materia_detectada: r.materia_detectada || '',
-                unidades: Array.isArray(r.unidades) ? r.unidades : [],
+                unidades: (Array.isArray(r.unidades) ? r.unidades : []).map(u => ({
+                    titulo: String(u.titulo || '').trim(),
+                    dificultad: Math.min(3, Math.max(1, parseInt(u.dificultad) || 2)),
+                    subunidades: (Array.isArray(u.subunidades) ? u.subunidades : []).map(s => String(s || '').trim()).filter(Boolean)
+                })).filter(u => u.titulo),
                 entregables: Array.isArray(r.entregables) ? r.entregables.filter(e => e.fecha && /^\d{4}-\d{2}-\d{2}$/.test(e.fecha)) : []
             };
+            const totSubs = previewImportacion.unidades.reduce((a, u) => a + u.subunidades.length, 0);
             st.classList.add('oculto');
-            prev.innerHTML = `<strong style="color:var(--exito); display:block; margin-bottom:6px;">✅ ${esc(previewImportacion.materia_detectada || 'Programa analizado')}</strong>
-                <div style="margin-bottom:6px;"><b>${previewImportacion.unidades.length} unidades:</b><ul style="margin:4px 0;padding-left:16px;color:var(--texto-sec);">${previewImportacion.unidades.map(u => `<li>${esc(u.titulo)} (N${u.dificultad || 2})</li>`).join('')}</ul></div>
+            prev.innerHTML = `<strong style="color:var(--exito); display:block; margin-bottom:6px;">✅ ${esc(previewImportacion.materia_detectada || 'Programa analizado')} (${previewImportacion.unidades.length} unid. · ${totSubs} subunidades)</strong>
+                <div style="max-height:220px; overflow-y:auto; margin-bottom:8px;">
+                    ${previewImportacion.unidades.map(u => `<div style="margin-bottom:6px;">
+                        <b>${esc(u.titulo)}</b> <small style="color:var(--cian);">(${u.subunidades.length} sub.)</small>
+                        ${u.subunidades.length ? `<ul style="margin:2px 0;padding-left:16px;color:var(--texto-sec);">${u.subunidades.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+                    </div>`).join('')}
+                </div>
                 ${previewImportacion.entregables.length ? `<div style="margin-bottom:8px;"><b>${previewImportacion.entregables.length} fechas:</b><ul style="margin:4px 0;padding-left:16px;color:var(--texto-sec);">${previewImportacion.entregables.map(e => `<li>${esc(e.tipo)}: ${esc(e.titulo)} (${fmtFechaCorta(e.fecha)})</li>`).join('')}</ul></div>` : ''}
-                <button type="button" class="btn btn-exito" style="padding:10px; font-size:13px;" onclick="confirmarImportacionIA()">✅ Importar todo</button>`;
+                <button type="button" class="btn btn-exito" style="padding:10px; font-size:13px;" onclick="confirmarImportacionIA()">✅ Importar unidades y subunidades</button>`;
             prev.classList.remove('oculto');
         } catch (err) { st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`; }
     };
@@ -2168,14 +2559,21 @@ Devolvé SOLO JSON válido:
             materias.push(n); matId = n.id;
         }
         const m = getMat(matId);
-        previewImportacion.unidades.forEach((u, i) => m.unidades.push({ id: 'u_' + Date.now() + '_' + i, titulo: u.titulo, dificultad: Math.min(3, Math.max(1, parseInt(u.dificultad) || 2)), estado: 'pendiente', teoria: false, practica: false, repaso: false, focoHoy: false }));
+        previewImportacion.unidades.forEach((u, i) => {
+            const baseId = Date.now() + '_' + i;
+            m.unidades.push({
+                id: 'u_' + baseId, titulo: u.titulo, dificultad: u.dificultad, estado: 'pendiente',
+                teoria: false, practica: false, repaso: false, focoHoy: false,
+                subunidades: (u.subunidades || []).map((s, j) => ({ id: `sub_${baseId}_${j}`, titulo: s, hecha: false }))
+            });
+        });
         previewImportacion.entregables.forEach((e, i) => entregables.push({ id: 'ent_' + Date.now() + '_' + i, materiaId: matId, tipo: e.tipo || 'Parcial', titulo: e.titulo || e.tipo, fecha: e.fecha, completado: false }));
         materiaAbiertaId = matId;
         cerrarModales(); guardarEnNube(); refrescarTodo(); toast(`✨ Importado en ${m.nombre}`);
     };
 
     // =========================================================================
-    // MODO 1 (FACU): SPRINTS INTELIGENTES + ACCESO RÁPIDO A MESA ORAL
+    // MODO 1 (FACU): SPRINTS CON FECHA DE INICIO, SUBUNIDADES Y REPASO SM-2
     // =========================================================================
     function horasCursadaPorDiaSemana() {
         const hDia = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
@@ -2211,12 +2609,13 @@ Devolvé SOLO JSON válido:
         });
         const totalCap = pesos.reduce((a, b) => a + b, 0) || 1;
         const fechasOut = [];
+        // Usa idx/length para que el primer bloque arranque exactamente el día de inicio (y no 4 días después)
         tareas.forEach((_, idx) => {
-            const target = ((idx + 0.5) / tareas.length) * totalCap;
+            const target = tareas.length === 1 ? 0 : (idx / tareas.length) * totalCap;
             let acum = 0, elegido = diasLista[diasLista.length - 1];
             for (let i = 0; i < diasLista.length; i++) {
                 acum += pesos[i];
-                if (target <= acum) { elegido = diasLista[i]; break; }
+                if (target < acum) { elegido = diasLista[i]; break; }
             }
             fechasOut.push(elegido);
         });
@@ -2224,27 +2623,53 @@ Devolvé SOLO JSON válido:
     }
 
     window.generarSprintFinal = function() {
-        const matId = $('sprintMateriaSel').value, fechaMesa = $('sprintFechaMesa').value;
-        const bloquesDia = parseInt($('sprintBloquesDia').value) || 2, diasRepaso = parseInt($('sprintDiasRepaso').value) || 2;
-        const incFinde = $('sprintIncluirFinde').value === 'si', usarHorario = $('sprintUsarHorario').value === 'si';
+        const matId = $('sprintMateriaSel').value;
+        const fechaInicio = $('sprintFechaInicio').value || hoyISO();
+        const fechaMesa = $('sprintFechaMesa').value;
+        const subsBloque = parseInt($('sprintSubsBloque').value) || 3;
+        const bloquesDia = parseInt($('sprintBloquesDia').value) || 2;
+        const diasRepaso = parseInt($('sprintDiasRepaso').value) || 2;
+        const incFinde = $('sprintIncluirFinde').value === 'si';
+        const usarHorario = $('sprintUsarHorario').value === 'si';
         const m = getMat(matId);
         if (!m) return alert("Seleccioná una materia primero.");
         if (!fechaMesa || diffDias(fechaMesa) <= 0) return alert("Elegí una fecha futura para la mesa.");
+        if (fechaInicio >= fechaMesa) return alert("La fecha de inicio debe ser anterior a la fecha de la mesa.");
 
-        const diasTot = obtenerDiasHabiles(hoyISO(), fechaMesa, incFinde);
+        const diasTot = obtenerDiasHabiles(fechaInicio, fechaMesa, incFinde);
         const unisPend = (m.unidades || []).filter(u => u.estado !== 'dominado');
         const cola = [];
+
         if (unisPend.length) {
             unisPend.forEach(u => {
-                if ((u.dificultad || 2) >= 3) {
-                    cola.push({ fase: '1. Barrido', titulo: `${u.titulo} (Parte 1: Base teórica)`, unidadId: u.id });
-                    cola.push({ fase: '1. Barrido', titulo: `${u.titulo} (Parte 2: Práctica y cierre)`, unidadId: u.id });
-                } else cola.push({ fase: '1. Barrido', titulo: u.titulo, unidadId: u.id });
+                const subsPend = (u.subunidades || []).filter(s => !s.hecha);
+                if (subsPend.length) {
+                    const totalChunks = Math.ceil(subsPend.length / subsBloque);
+                    for (let c = 0; c < totalChunks; c++) {
+                        const chunk = subsPend.slice(c * subsBloque, (c + 1) * subsBloque);
+                        cola.push({
+                            fase: '1. Barrido',
+                            titulo: totalChunks > 1 ? `${u.titulo} (Bloque ${c + 1}/${totalChunks})` : u.titulo,
+                            subtitulos: chunk.map(s => s.titulo),
+                            subIds: chunk.map(s => s.id),
+                            unidadId: u.id
+                        });
+                    }
+                } else if ((u.dificultad || 2) >= 3) {
+                    cola.push({ fase: '1. Barrido', titulo: `${u.titulo} (Parte 1: Base teórica)`, subtitulos: [], subIds: [], unidadId: u.id });
+                    cola.push({ fase: '1. Barrido', titulo: `${u.titulo} (Parte 2: Práctica y cierre)`, subtitulos: [], subIds: [], unidadId: u.id });
+                } else {
+                    cola.push({ fase: '1. Barrido', titulo: u.titulo, subtitulos: [], subIds: [], unidadId: u.id });
+                }
             });
-        } else cola.push({ fase: '1. Barrido', titulo: 'Revisión general del programa', unidadId: '' });
+        } else {
+            cola.push({ fase: '1. Barrido', titulo: 'Revisión general del programa', subtitulos: [], subIds: [], unidadId: '' });
+        }
 
-        const nInteg = Math.max(1, Math.min(3, Math.floor(diasTot.length / 4)));
-        for (let i = 1; i <= nInteg; i++) cola.push({ fase: '2. Integración', titulo: `Examen final viejo #${i} e integración`, unidadId: '' });
+        const nInteg = Math.max(1, Math.min(4, Math.floor(diasTot.length / 5)));
+        for (let i = 1; i <= nInteg; i++) {
+            cola.push({ fase: '2. Integración', titulo: `Examen final viejo #${i} e integración`, subtitulos: [], subIds: [], unidadId: '' });
+        }
 
         const dRep = Math.min(diasRepaso, Math.max(1, diasTot.length - 1));
         const diasEst = diasTot.slice(0, Math.max(1, diasTot.length - dRep));
@@ -2254,37 +2679,58 @@ Devolvé SOLO JSON válido:
         let alertaCarga = '';
         if (cola.length > totalCap) {
             const prom = (cola.length / diasEst.length).toFixed(1);
-            alertaCarga = `⚠️ Ritmo exigente: necesitás ~${prom} bloques/día (supera tu tope de ${bloquesDia}/día). Considerá marcar como dominadas unidades que ya sabés o sumar bloques.`;
+            alertaCarga = `⚠️ Ritmo exigente: necesitás ~${prom} bloques/día (supera tu tope de ${bloquesDia}/día). Podés adelantar la fecha de inicio o agrupar más subunidades por bloque.`;
         }
 
         const tareas = cola.map((t, idx) => ({
-            id: 'st_' + Date.now() + '_' + idx, fecha: fechasOut[idx], fase: t.fase, titulo: t.titulo, unidadId: t.unidadId, hecho: false
+            id: 'st_' + Date.now() + '_' + idx, fecha: fechasOut[idx], fase: t.fase,
+            titulo: t.titulo, subtitulos: t.subtitulos || [], subIds: t.subIds || [], unidadId: t.unidadId, hecho: false
         }));
         diasF3.forEach((f, idx) => tareas.push({
             id: 'st_r_' + Date.now() + '_' + idx, fecha: f, fase: '3. Repaso Final',
-            titulo: idx === diasF3.length - 1 ? 'Simulacro oral/escrito + repaso liviano de fórmulas' : `Repaso de puntos flojos (Día ${idx + 1})`,
-            unidadId: '', hecho: false
+            titulo: idx === diasF3.length - 1 ? 'Simulacro oral/escrito + repaso liviano de fórmulas' : `Repaso general de temas flojos (Día ${idx + 1})`,
+            subtitulos: [], subIds: [], unidadId: '', hecho: false
         }));
 
         m.estado = 'final';
         sprints = sprints.filter(s => s.materiaId !== matId);
-        sprints.unshift({ id: 'sp_' + Date.now(), materiaId: matId, materiaNombre: m.nombre, fechaMesa, bloquesDia, incluirFinde: incFinde, usarHorario, alertaCarga, tareas });
+        sprints.unshift({ id: 'sp_' + Date.now(), materiaId: matId, materiaNombre: m.nombre, fechaInicio, fechaMesa, bloquesDia, subsBloque, incluirFinde: incFinde, usarHorario, alertaCarga, tareas });
         guardarEnNube(); refrescarTodo();
-        toast(`🎓 Sprint armado (${tareas.length} bloques)`);
+        toast(`🎓 Sprint armado (${tareas.length} bloques desde ${fmtFechaCorta(fechaInicio)})`);
     };
 
     window.toggleTareaSprint = function(spId, tId) {
         const sp = sprints.find(s => s.id === spId), t = sp?.tareas?.find(x => x.id === tId); if (!t) return;
         t.hecho = !t.hecho;
-        if (t.hecho && t.unidadId) {
+
+        if (t.unidadId) {
             const u = getMat(sp.materiaId)?.unidades?.find(x => x.id === t.unidadId);
-            if (u) u.estado = sp.tareas.some(x => x.unidadId === t.unidadId && !x.hecho) ? 'en_proceso' : 'dominado';
+            if (u) {
+                if (Array.isArray(t.subIds) && t.subIds.length && Array.isArray(u.subunidades)) {
+                    t.subIds.forEach(sid => {
+                        const sub = u.subunidades.find(s => s.id === sid);
+                        if (sub) sub.hecha = t.hecho;
+                    });
+                    recalcularEstadoUnidadPorSubunidades(u);
+                } else if (t.hecho) {
+                    u.estado = sp.tareas.some(x => x.unidadId === t.unidadId && !x.hecho) ? 'en_proceso' : 'dominado';
+                }
+            }
         }
+
+        // Al marcar como completado un bloque de estudio, entra automáticamente al Repaso Espaciado SM-2
+        if (t.hecho && t.fase === '1. Barrido') {
+            const ag = registrarTemaEnRepasoSM2(sp.materiaId, t.unidadId, t.titulo, (t.subtitulos || []).join(' · '), sp.fechaMesa);
+            if (ag) toast("🔁 Bloque sumado al Repaso Espaciado SM-2");
+        }
+
         guardarEnNube(); refrescarTodo();
     };
+
     window.recalibrarSprint = function(spId) {
         const sp = sprints.find(s => s.id === spId); if (!sp) return;
-        const diasDisp = obtenerDiasHabiles(hoyISO(), sp.fechaMesa, sp.incluirFinde !== false);
+        const baseInicio = (sp.fechaInicio && sp.fechaInicio > hoyISO()) ? sp.fechaInicio : hoyISO();
+        const diasDisp = obtenerDiasHabiles(baseInicio, sp.fechaMesa, sp.incluirFinde !== false);
         const pend = sp.tareas.filter(t => !t.hecho);
         if (!pend.length) return toast("✅ Nada pendiente");
         const { fechasOut, totalCap } = repartirPonderadoPorHorario(pend, diasDisp, sp.usarHorario !== false, sp.bloquesDia || 2);
@@ -2296,10 +2742,7 @@ Devolvé SOLO JSON válido:
     window.practicarOralDesdeSprint = function(matId) {
         window.cambiarTab('tab-repaso', 3);
         window.cambiarSubRepaso('oral');
-        if (matId && $('oralMateriaSel')) {
-            $('oralMateriaSel').value = matId;
-            poblarUnidadesOral();
-        }
+        if (matId && $('oralMateriaSel')) { $('oralMateriaSel').value = matId; poblarUnidadesOral(); }
         toast("🎙️ Mesa Oral lista para esta materia");
     };
 
@@ -2312,9 +2755,11 @@ Devolvé SOLO JSON válido:
             const atras = sp.tareas.filter(t => !t.hecho && t.fecha < hoy).length;
             const porDia = {};
             sp.tareas.forEach(t => { if (!porDia[t.fecha]) porDia[t.fecha] = []; porDia[t.fecha].push(t); });
+            const inicioTxt = sp.fechaInicio ? `Inicio: <b>${fmtFechaCorta(sp.fechaInicio)}</b> · ` : '';
+
             return `<div class="card" style="border-left:4px solid ${col};">
-                <h2><span>🎓 ${esc(m?.nombre || sp.materiaNombre)}</span><span class="pill ${dMesa <= 3 ? 'urgente' : (dMesa <= 7 ? 'pronto' : 'bien')}">${dMesa <= 0 ? '¡Mesa hoy!' : `Faltan ${dMesa}d`}</span></h2>
-                <div style="font-size:12px; color:var(--texto-sec); margin-bottom:8px;">Mesa: <b>${fmtFechaCorta(sp.fechaMesa)}</b> · Avance: <b>${ok}/${tot} (${pct}%)</b></div>
+                <h2><span>🎓 ${esc(m?.nombre || sp.materiaNombre)}</span><span class="pill ${dMesa <= 3 ? 'urgente' : (dMesa <= 14 ? 'pronto' : 'bien')}">${dMesa <= 0 ? '¡Mesa hoy!' : `Faltan ${dMesa}d`}</span></h2>
+                <div style="font-size:12px; color:var(--texto-sec); margin-bottom:8px;">${inicioTxt}Mesa: <b>${fmtFechaCorta(sp.fechaMesa)}</b> · Avance: <b>${ok}/${tot} (${pct}%)</b></div>
                 <div class="barra-bg" style="margin-bottom:10px;"><div class="barra-fill" style="width:${pct}%; background:${col};"></div></div>
                 ${sp.alertaCarga ? `<div class="dict-alerta" style="margin-bottom:10px;">${esc(sp.alertaCarga)}</div>` : ''}
                 <div style="display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap;">
@@ -2328,7 +2773,10 @@ Devolvé SOLO JSON válido:
                         <div class="sprint-dia-head"><span>${esHoy ? '📍 HOY · ' : ''}${fmtFechaDiaSemana(f)}</span>${esAt ? '<span class="pill pronto">Atrasado</span>' : ''}</div>
                         ${porDia[f].map(t => `<label style="display:flex;align-items:flex-start;gap:8px;margin-top:6px;cursor:pointer;font-size:12.5px;${t.hecho ? 'opacity:0.5;text-decoration:line-through;' : ''}">
                             <input type="checkbox" class="hoy-check" style="width:18px;height:18px;min-width:18px;" ${t.hecho ? 'checked' : ''} onchange="toggleTareaSprint('${sp.id}','${t.id}')">
-                            <span><b style="color:var(--cian);">[${esc(t.fase)}]</b> ${esc(t.titulo)}</span>
+                            <span>
+                                <b style="color:var(--cian);">[${esc(t.fase)}]</b> ${esc(t.titulo)}
+                                ${t.subtitulos?.length ? `<ul class="hoy-subs-mini">${t.subtitulos.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+                            </span>
                         </label>`).join('')}
                     </div>`;
                 }).join('')}
@@ -2348,10 +2796,8 @@ Devolvé SOLO JSON válido:
     };
     window.abrirModalFlashcard = function(id) {
         const fc = flashcards.find(x => x.id === id); if (!fc) return;
-        $('editFcId').value = fc.id;
-        $('editFcMateriaSel').value = fc.materiaId || '';
-        $('editFcPregunta').value = fc.pregunta || '';
-        $('editFcRespuesta').value = fc.respuesta || '';
+        $('editFcId').value = fc.id; $('editFcMateriaSel').value = fc.materiaId || '';
+        $('editFcPregunta').value = fc.pregunta || ''; $('editFcRespuesta').value = fc.respuesta || '';
         $('modalFlashcard').classList.remove('oculto');
     };
     window.guardarEdicionFlashcard = function() {
@@ -2366,8 +2812,8 @@ Devolvé SOLO JSON válido:
         const fc = flashcards.find(x => x.id === id); if (!fc) return;
         if (cal < 3) { fc.n = 0; fc.intervalo = 1; } else { fc.intervalo = fc.n === 0 ? 1 : (fc.n === 1 ? 6 : Math.round(fc.intervalo * fc.ef)); fc.n++; }
         fc.ef = Math.max(1.3, fc.ef + (0.1 - (5 - cal) * (0.08 + (5 - cal) * 0.02)));
-        const prox = entregables.filter(e => e.materiaId === fc.materiaId && !e.completado && (e.tipo === 'Parcial' || e.tipo === 'Final') && diffDias(e.fecha) > 0).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
-        if (prox) { const d = diffDias(prox.fecha); if (d <= 3) fc.intervalo = 1; else if (fc.intervalo >= d) fc.intervalo = Math.max(1, Math.floor(d / 2)); }
+        const fechaEx = fechaProximoExamenMateria(fc.materiaId);
+        if (fechaEx) { const d = diffDias(fechaEx); if (d <= 3) fc.intervalo = 1; else if (fc.intervalo >= d) fc.intervalo = Math.max(1, Math.floor(d / 2)); }
         fc.fechaProximoRepaso = hoyISO(fc.intervalo);
         guardarEnNube(); refrescarTodo(); toast(`🧠 Próximo repaso en ${fc.intervalo}d`);
     };
@@ -2494,46 +2940,34 @@ Devolvé SOLO JSON válido:
     };
 
     // =========================================================================
-    // MODO 1 (FACU) — SUB-TAB 3: TUTOR SIN SPOILERS (FOTO + PASO A PASO)
+    // MODO 1 (FACU) — SUB-TAB 3: TUTOR SIN SPOILERS
     // =========================================================================
     window.poblarUnidadesTutor = function() {
         const m = getMat($('tutorMateriaSel')?.value), sel = $('tutorUnidadSel'); if (!sel) return;
         sel.innerHTML = '<option value="">-- Unidad (opcional) --</option>' + (m?.unidades || []).map(u => `<option value="${esc(u.titulo)}">${esc(u.titulo)}</option>`).join('');
     };
-
     window.seleccionarFotoTutor = async function(file, esReply) {
         if (!file) return;
         try {
             const media = await archivoABase64(file);
-            if (esReply) {
-                tutorSesion.fotoReply = media;
-                $('tutorReplyFotoNombre').innerText = `📷 ${media.nombre}`;
-                $('tutorReplyFotoTag').classList.remove('oculto');
-            } else {
-                tutorSesion.fotoInicial = media;
-                $('tutorFotoNombre').innerText = `📷 ${media.nombre}`;
-                $('tutorFotoPreview').classList.remove('oculto');
-            }
+            if (esReply) { tutorSesion.fotoReply = media; $('tutorReplyFotoNombre').innerText = `📷 ${media.nombre}`; $('tutorReplyFotoTag').classList.remove('oculto'); }
+            else { tutorSesion.fotoInicial = media; $('tutorFotoNombre').innerText = `📷 ${media.nombre}`; $('tutorFotoPreview').classList.remove('oculto'); }
             toast("📷 Foto lista para analizar");
         } catch (err) { alert(err.message); }
         $('tutorFoto').value = ''; $('tutorReplyFoto').value = '';
     };
-
     window.quitarFotoTutor = function(esReply) {
         if (esReply) { tutorSesion.fotoReply = null; $('tutorReplyFotoTag').classList.add('oculto'); }
         else { tutorSesion.fotoInicial = null; $('tutorFotoPreview').classList.add('oculto'); }
     };
-
     window.reiniciarTutorIA = function() {
         tutorSesion = { activa: false, materiaId: '', materiaNombre: '', unidad: '', historial: [], fotoInicial: null, fotoReply: null, guardados: {} };
         $('tutorEnunciado').value = ''; $('tutorReplyInput').value = '';
         $('tutorFotoPreview').classList.add('oculto'); $('tutorReplyFotoTag').classList.add('oculto');
-        $('tutorConfigBox').classList.remove('oculto');
-        $('tutorEstado').classList.add('oculto');
+        $('tutorConfigBox').classList.remove('oculto'); $('tutorEstado').classList.add('oculto');
         $('tutorHiloBox').classList.add('oculto'); $('tutorHiloBox').innerHTML = '';
         $('tutorControlesWrap').classList.add('oculto');
     };
-
     window.iniciarTutorIA = async function() {
         const txt = $('tutorEnunciado').value.trim(), media = tutorSesion.fotoInicial;
         if (!txt && !media) return alert("Escribí el problema o subí una foto del enunciado y tu intento.");
@@ -2541,289 +2975,126 @@ Devolvé SOLO JSON válido:
         const st = $('tutorEstado'), btn = $('btnIniciarTutor');
         st.classList.remove('oculto'); st.innerText = "🤖 Analizando tu planteo (sin spoilear el resultado)...";
         btn.disabled = true;
-
         try {
-            const prompt = `Sos tutor universitario de ingeniería en Argentina usando el método socrático SIN SPOILERS.
+            const prompt = `Sos tutor universitario de ingeniería en Argentina usando método socrático SIN SPOILERS.
 - Materia: ${m?.nombre || 'Ingeniería'}${uni ? ` (${uni})` : ''}
-- Enunciado / duda del estudiante: ${txt || '(Ver foto adjunta)'}
-${media ? '- Hay una foto adjunta con el ejercicio y/o el desarrollo del estudiante. Leela con mucha atención.' : ''}
-
-REGLAS ESTRICTAS:
-1. NUNCA des el resultado numérico o algebraico final ni resuelvas el ejercicio entero.
-2. Si el estudiante mostró un desarrollo, indicá primero qué planteó bien y dónde aparece el primer error de signo, unidad o concepto.
-3. Dá SOLO el próximo paso inmediato para destrabarlo (podés dar la fórmula base en LaTeX entre $...$ sin despejar el valor final).
-4. Cerrá con 1 pregunta guía corta para que él/ella haga ese paso.
-
-Devolvé SOLO JSON válido:
-{
-  "diagnostico": "Qué está bien y dónde está la traba o el error de planteo (2-3 líneas)",
-  "siguiente_paso": "Indicación concreta del próximo paso únicamente (sin resolver todo)",
-  "pregunta_guia": "Pregunta puntual para que responda ahora",
-  "concepto_clave": "Nombre del principio/fórmula clave",
-  "resumen_flashcard": "Explicación breve del principio clave para repasar a futuro (con LaTeX si aplica)"
-}`;
+- Enunciado / duda: ${txt || '(Ver foto adjunta)'}
+${media ? '- Hay una foto adjunta con el ejercicio y/o desarrollo del estudiante.' : ''}
+REGLAS: 1) NUNCA des el resultado final ni resuelvas el ejercicio entero. 2) Indicá qué está bien y el primer error de signo/unidad/planteo. 3) Dá SOLO el próximo paso inmediato (podés usar LaTeX entre $...$). 4) Cerrá con 1 pregunta guía corta.
+Devolvé SOLO JSON: {"diagnostico":"...","siguiente_paso":"...","pregunta_guia":"...","concepto_clave":"...","resumen_flashcard":"..."}`;
             const r = await llamarGeminiJSON(prompt, media);
-            tutorSesion.activa = true;
-            tutorSesion.materiaId = matId || materias[0]?.id || '';
-            tutorSesion.materiaNombre = m?.nombre || 'Ingeniería';
-            tutorSesion.unidad = uni;
-            tutorSesion.historial = [
-                { rol: 'user', texto: txt || '(Foto del ejercicio y desarrollo adjunta)', tuvoFoto: !!media },
-                { rol: 'tutor', modo: 'guia', ...r }
-            ];
+            tutorSesion.activa = true; tutorSesion.materiaId = matId || materias[0]?.id || '';
+            tutorSesion.materiaNombre = m?.nombre || 'Ingeniería'; tutorSesion.unidad = uni;
+            tutorSesion.historial = [{ rol: 'user', texto: txt || '(Foto del ejercicio adjunta)', tuvoFoto: !!media }, { rol: 'tutor', modo: 'guia', ...r }];
             tutorSesion.fotoInicial = null;
-            $('tutorConfigBox').classList.add('oculto');
-            $('tutorControlesWrap').classList.remove('oculto');
-            st.classList.add('oculto');
-            renderizarTutorHilo();
-        } catch (err) {
-            st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`;
-        } finally {
-            btn.disabled = false;
-        }
+            $('tutorConfigBox').classList.add('oculto'); $('tutorControlesWrap').classList.remove('oculto');
+            st.classList.add('oculto'); renderizarTutorHilo();
+        } catch (err) { st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`; }
+        finally { btn.disabled = false; }
     };
-
     window.enviarPasoTutorIA = async function(modo) {
         const inp = $('tutorReplyInput'), txt = inp.value.trim(), media = tutorSesion.fotoReply;
-        if (modo === 'avance' && !txt && !media) return alert("Escribí tu nuevo paso o subí una foto de tu cuaderno.");
-        if (modo === 'resolver' && !confirm("¿Seguro que querés ver la solución completa paso a paso?")) return;
-
-        const st = $('tutorEstado');
-        st.classList.remove('oculto');
-        st.innerText = modo === 'resolver' ? "🤖 Redactando solución completa..." : (modo === 'pista' ? "🤖 Preparando una pista más clara..." : "🤖 Revisando tu avance...");
-
-        const msgUser = modo === 'pista' ? '💡 Necesito una pista extra para este paso (sin dar la respuesta final).'
-            : (modo === 'resolver' ? '🔓 Me trabé del todo: mostrame la solución completa paso a paso.' : (txt || '(Foto del nuevo paso adjunta)'));
-
+        if (modo === 'avance' && !txt && !media) return alert("Escribí tu nuevo paso o subí una foto.");
+        if (modo === 'resolver' && !confirm("¿Ver la solución completa paso a paso?")) return;
+        const st = $('tutorEstado'); st.classList.remove('oculto');
+        st.innerText = modo === 'resolver' ? "🤖 Redactando solución completa..." : (modo === 'pista' ? "🤖 Preparando pista..." : "🤖 Revisando tu paso...");
+        const msgUser = modo === 'pista' ? '💡 Necesito una pista extra (sin respuesta final).' : (modo === 'resolver' ? '🔓 Mostrar solución completa paso a paso.' : (txt || '(Foto del nuevo paso)'));
         tutorSesion.historial.push({ rol: 'user', texto: msgUser, tuvoFoto: !!media });
         inp.value = ''; tutorSesion.fotoReply = null; $('tutorReplyFotoTag').classList.add('oculto');
         renderizarTutorHilo();
-
-        const resumenHilo = tutorSesion.historial.map(h => h.rol === 'user'
-            ? `Estudiante: ${h.texto}`
-            : `Tutor: ${h.diagnostico || ''} | Paso: ${h.siguiente_paso || h.solucion_pasos?.join(' ; ') || ''}`).join('\n');
-
+        const resumenHilo = tutorSesion.historial.map(h => h.rol === 'user' ? `Estudiante: ${h.texto}` : `Tutor: ${h.diagnostico || ''} | ${h.siguiente_paso || ''}`).join('\n');
         try {
             const prompt = modo === 'resolver'
-                ? `Sos tutor universitario de ingeniería (${tutorSesion.materiaNombre}).
-Historial del ejercicio:
-${resumenHilo}
-El estudiante pidió ver la solución completa. Resolvelo de forma clara, ordenada y con LaTeX entre $...$, explicando el porqué de cada paso y qué error evitar en parciales.
-Devolvé SOLO JSON válido:
-{"diagnostico":"Resumen del enfoque correcto","solucion_pasos":["Paso 1: ...","Paso 2: ...","Resultado final: ..."],"concepto_clave":"Concepto/fórmula principal","resumen_flashcard":"Regla o fórmula clave para recordar"}`
-                : `Sos tutor universitario de ingeniería (${tutorSesion.materiaNombre}) en modo SIN SPOILERS.
-Historial del ejercicio:
-${resumenHilo}
-${media ? 'Hay una foto nueva adjunta con el desarrollo actualizado del estudiante.' : ''}
-${modo === 'pista' ? 'Dá una pista un poco más concreta para destrabar el paso actual, PERO seguí sin revelar el resultado final.' : 'Evaluá el paso que acaba de mandar el estudiante. Si está correcto, confirmalo y guialo al siguiente paso (o felicitalo si ya llegó al resultado correcto). Si tiene un error, señalá exactamente dónde sin resolverlo por él.'}
-Usá LaTeX entre $...$ si hay ecuaciones.
-Devolvé SOLO JSON válido:
-{"diagnostico":"Evaluación del paso actual","siguiente_paso":"Próximo paso concreto o cierre si ya lo resolvió","pregunta_guia":"Pregunta corta de guía (o vacío si terminó)","concepto_clave":"Concepto clave","resumen_flashcard":"Nota breve para flashcard"}`;
-
+                ? `Sos tutor universitario de ingeniería (${tutorSesion.materiaNombre}). Historial:\n${resumenHilo}\nResolvelo completo y ordenado con LaTeX entre $...$.\nDevolvé SOLO JSON: {"diagnostico":"...","solucion_pasos":["Paso 1: ...","Resultado final: ..."],"concepto_clave":"...","resumen_flashcard":"..."}`
+                : `Sos tutor universitario de ingeniería (${tutorSesion.materiaNombre}) SIN SPOILERS. Historial:\n${resumenHilo}\n${media ? 'Hay foto nueva adjunta.' : ''}\n${modo === 'pista' ? 'Dá una pista más concreta sin dar el resultado final.' : 'Evaluá el paso enviado sin resolver el resto por el estudiante.'} Usá LaTeX entre $...$.\nDevolvé SOLO JSON: {"diagnostico":"...","siguiente_paso":"...","pregunta_guia":"...","concepto_clave":"...","resumen_flashcard":"..."}`;
             const r = await llamarGeminiJSON(prompt, media);
             tutorSesion.historial.push({ rol: 'tutor', modo, ...r });
-            st.classList.add('oculto');
-            renderizarTutorHilo();
-        } catch (err) {
-            st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`;
-        }
+            st.classList.add('oculto'); renderizarTutorHilo();
+        } catch (err) { st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`; }
     };
-
     function renderizarTutorHilo() {
         const box = $('tutorHiloBox');
         box.innerHTML = tutorSesion.historial.map((h, idx) => {
-            if (h.rol === 'user') {
-                return `<div class="tutor-step-card user">
-                    <span style="font-size:10.5px; font-weight:800; color:#70B5FF; text-transform:uppercase;">👤 Tu intento ${h.tuvoFoto ? '· 📷 con foto' : ''}</span>
-                    <div style="margin-top:4px;">${esc(h.texto)}</div>
-                </div>`;
-            }
-            const esSol = h.modo === 'resolver' || Array.isArray(h.solucion_pasos);
-            const guard = !!tutorSesion.guardados[idx];
+            if (h.rol === 'user') return `<div class="tutor-step-card user"><span style="font-size:10.5px;font-weight:800;color:#70B5FF;text-transform:uppercase;">👤 Tu intento ${h.tuvoFoto ? '· 📷 con foto' : ''}</span><div style="margin-top:4px;">${esc(h.texto)}</div></div>`;
+            const esSol = h.modo === 'resolver' || Array.isArray(h.solucion_pasos), guard = !!tutorSesion.guardados[idx];
             return `<div class="tutor-step-card ${esSol ? 'solucion' : ''}">
-                <span style="font-size:10.5px; font-weight:800; color:${esSol ? 'var(--exito)' : 'var(--cian)'}; text-transform:uppercase;">
-                    ${esSol ? '🔓 Solución Paso a Paso' : '🧑‍🏫 Guía del Tutor (Sin Spoilers)'}
-                </span>
+                <span style="font-size:10.5px;font-weight:800;color:${esSol ? 'var(--exito)' : 'var(--cian)'};text-transform:uppercase;">${esSol ? '🔓 Solución Paso a Paso' : '🧑‍🏫 Guía del Tutor (Sin Spoilers)'}</span>
                 ${h.diagnostico ? `<div style="margin-top:6px;"><b>🔎 Análisis:</b> ${esc(h.diagnostico)}</div>` : ''}
                 ${h.siguiente_paso ? `<div class="tutor-bloque"><b>👉 Próximo paso:</b> ${esc(h.siguiente_paso)}</div>` : ''}
                 ${h.pregunta_guia ? `<div class="tutor-bloque" style="border-left:3px solid var(--alerta);"><b>❓ Para pensar:</b> ${esc(h.pregunta_guia)}</div>` : ''}
-                ${Array.isArray(h.solucion_pasos) ? `<ol style="margin:8px 0 4px 0; padding-left:18px;">${h.solucion_pasos.map(p => `<li style="margin-bottom:5px;">${esc(p)}</li>`).join('')}</ol>` : ''}
-                ${h.concepto_clave ? `<div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                    <span class="pill info">📌 ${esc(h.concepto_clave)}</span>
-                    ${h.resumen_flashcard ? `<button type="button" class="btn-sm ${guard ? 'ok' : 'ia'}" ${guard ? 'disabled' : ''} onclick="guardarConceptoTutorEnFlashcard(${idx})">${guard ? '✅ En Flashcards' : '➕ Guardar concepto'}</button>` : ''}
-                </div>` : ''}
+                ${Array.isArray(h.solucion_pasos) ? `<ol style="margin:8px 0 4px 0;padding-left:18px;">${h.solucion_pasos.map(p => `<li style="margin-bottom:5px;">${esc(p)}</li>`).join('')}</ol>` : ''}
+                ${h.concepto_clave ? `<div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span class="pill info">📌 ${esc(h.concepto_clave)}</span>${h.resumen_flashcard ? `<button type="button" class="btn-sm ${guard ? 'ok' : 'ia'}" ${guard ? 'disabled' : ''} onclick="guardarConceptoTutorEnFlashcard(${idx})">${guard ? '✅ En Flashcards' : '➕ Guardar concepto'}</button>` : ''}</div>` : ''}
             </div>`;
         }).join('');
         box.classList.remove('oculto');
         if (window.MathJax) MathJax.typesetPromise([box]).catch(() => {});
     }
-
     window.guardarConceptoTutorEnFlashcard = function(idx) {
         const h = tutorSesion.historial[idx]; if (!h) return;
-        flashcards.push({
-            id: 'fc_' + Date.now(), materiaId: tutorSesion.materiaId,
-            pregunta: `${h.concepto_clave} (${tutorSesion.materiaNombre})`,
-            respuesta: h.resumen_flashcard || h.diagnostico || '',
-            n: 0, ef: 2.5, intervalo: 1, fechaProximoRepaso: hoyISO()
-        });
-        tutorSesion.guardados[idx] = true;
-        guardarEnNube(); refrescarTodo(); renderizarTutorHilo();
+        flashcards.push({ id: 'fc_' + Date.now(), materiaId: tutorSesion.materiaId, pregunta: `${h.concepto_clave} (${tutorSesion.materiaNombre})`, respuesta: h.resumen_flashcard || h.diagnostico || '', n: 0, ef: 2.5, intervalo: 1, fechaProximoRepaso: hoyISO() });
+        tutorSesion.guardados[idx] = true; guardarEnNube(); refrescarTodo(); renderizarTutorHilo();
         toast("🧠 Concepto guardado en Flashcards");
     };
 
     // =========================================================================
-    // MODO 1 (FACU) — SUB-TAB 4: MESA EXAMINADORA ORAL (VOZ + REPREGUNTAS)
+    // MODO 1 (FACU) — SUB-TAB 4: MESA EXAMINADORA ORAL
     // =========================================================================
     window.poblarUnidadesOral = function() {
         const m = getMat($('oralMateriaSel')?.value), sel = $('oralUnidadSel'); if (!sel) return;
         sel.innerHTML = '<option value="">-- Toda la materia --</option>' + (m?.unidades || []).map(u => `<option value="${esc(u.titulo)}">${esc(u.titulo)}</option>`).join('');
     };
-
     window.reiniciarMesaOral = function() {
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         oralSesion = { activa: false, materiaId: '', materiaNombre: '', unidad: '', temaLibre: '', estilo: '', ronda: 0, historial: [], resumen: null, guardados: {} };
-        $('oralConfigBox').classList.remove('oculto');
-        $('oralSesionBox').classList.add('oculto');
-        $('oralInputWrap').classList.remove('oculto');
-        $('oralResumenFinal').classList.add('oculto'); $('oralResumenFinal').innerHTML = '';
-        $('oralEstado').classList.add('oculto');
-        $('oralInput').value = '';
+        $('oralConfigBox').classList.remove('oculto'); $('oralSesionBox').classList.add('oculto');
+        $('oralInputWrap').classList.remove('oculto'); $('oralResumenFinal').classList.add('oculto'); $('oralResumenFinal').innerHTML = '';
+        $('oralEstado').classList.add('oculto'); $('oralInput').value = '';
     };
-
     window.iniciarMesaOralIA = async function() {
-        const matId = $('oralMateriaSel').value, m = getMat(matId);
-        const uni = $('oralUnidadSel').value, libre = $('oralTemaLibre').value.trim(), estilo = $('oralEstilo').value;
-        if (!m && !libre) return alert("Elegí una materia o escribí un tema para rendir.");
-
+        const matId = $('oralMateriaSel').value, m = getMat(matId), uni = $('oralUnidadSel').value, libre = $('oralTemaLibre').value.trim(), estilo = $('oralEstilo').value;
+        if (!m && !libre) return alert("Elegí una materia o escribí un tema.");
         const st = $('oralEstado'), btn = $('btnIniciarOral');
-        st.classList.remove('oculto'); st.innerText = "🤖 El tribunal está preparando tu primera pregunta...";
-        btn.disabled = true;
-
+        st.classList.remove('oculto'); st.innerText = "🤖 El tribunal está preparando tu primera pregunta..."; btn.disabled = true;
         try {
             const listaUnis = (m?.unidades || []).map(u => u.titulo).slice(0, 12).join(' | ');
-            const prompt = `Sos una mesa examinadora de examen final oral universitario en Argentina (ingeniería).
-- Materia: ${m?.nombre || 'Ingeniería'}
-- Unidad / Foco: ${uni || libre || 'Programa general'}
-${listaUnis ? `- Programa de la materia: ${listaUnis}` : ''}
-- Estilo de la mesa: ${estilo}
-
-Presentate en 1 frase realista y hacé la PRIMERA pregunta conceptual/técnica de examen final oral (clara, abierta, que invite a explicar fundamento y criterio, no choice).
-Devolvé SOLO JSON válido:
-{"saludo":"Buenas tardes, arrancamos con...","pregunta":"Pregunta clara del tribunal","tema_evaluado":"Nombre corto del subtema"}`;
+            const prompt = `Sos mesa examinadora de examen final oral universitario en Argentina (ingeniería).\nMateria: ${m?.nombre || 'Ingeniería'}\nUnidad/Foco: ${uni || libre || 'Programa general'}\n${listaUnis ? `Programa: ${listaUnis}` : ''}\nEstilo: ${estilo}\nPresentate en 1 frase y hacé la PRIMERA pregunta conceptual/técnica abierta.\nDevolvé SOLO JSON: {"saludo":"...","pregunta":"...","tema_evaluado":"..."}`;
             const r = await llamarGeminiJSON(prompt);
-            oralSesion = {
-                activa: true, materiaId: matId || materias[0]?.id || '', materiaNombre: m?.nombre || 'Ingeniería',
-                unidad: uni, temaLibre: libre, estilo, ronda: 1, resumen: null, guardados: {},
-                historial: [{ rol: 'mesa', saludo: r.saludo || '', pregunta: r.pregunta || '', tema: r.tema_evaluado || '' }]
-            };
-            $('oralConfigBox').classList.add('oculto');
-            $('oralSesionBox').classList.remove('oculto');
-            $('oralInputWrap').classList.remove('oculto');
-            $('oralResumenFinal').classList.add('oculto');
-            st.classList.add('oculto');
-            renderizarMesaOral();
+            oralSesion = { activa: true, materiaId: matId || materias[0]?.id || '', materiaNombre: m?.nombre || 'Ingeniería', unidad: uni, temaLibre: libre, estilo, ronda: 1, resumen: null, guardados: {}, historial: [{ rol: 'mesa', saludo: r.saludo || '', pregunta: r.pregunta || '', tema: r.tema_evaluado || '' }] };
+            $('oralConfigBox').classList.add('oculto'); $('oralSesionBox').classList.remove('oculto');
+            $('oralInputWrap').classList.remove('oculto'); $('oralResumenFinal').classList.add('oculto');
+            st.classList.add('oculto'); renderizarMesaOral();
             if (r.pregunta) hablarTexto(`${r.saludo || ''} ${r.pregunta}`, 'es');
-        } catch (err) {
-            st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`;
-        } finally {
-            btn.disabled = false;
-        }
+        } catch (err) { st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`; }
+        finally { btn.disabled = false; }
     };
-
     window.enviarRespuestaOralIA = async function() {
-        const inp = $('oralInput'), txt = inp.value.trim();
-        if (!txt) return alert("Respondé con el micrófono o escribiendo antes de enviar.");
+        const inp = $('oralInput'), txt = inp.value.trim(); if (!txt) return alert("Respondé con micrófono o escribiendo.");
         const st = $('oralEstado'), btn = $('btnEnviarOral');
-        inp.value = '';
-        oralSesion.historial.push({ rol: 'user', texto: txt });
-        renderizarMesaOral();
-
-        st.classList.remove('oculto'); st.innerText = "🤖 El tribunal está evaluando tu respuesta...";
-        btn.disabled = true;
-
+        inp.value = ''; oralSesion.historial.push({ rol: 'user', texto: txt }); renderizarMesaOral();
+        st.classList.remove('oculto'); st.innerText = "🤖 Evaluando tu respuesta..."; btn.disabled = true;
         try {
-            const transcripcion = oralSesion.historial.map(h => h.rol === 'user'
-                ? `Estudiante: ${h.texto}`
-                : `Tribunal (${h.tema || ''}): ${h.pregunta}`).join('\n');
-
-            const prompt = `Sos la mesa examinadora de un final oral universitario en Argentina (${oralSesion.materiaNombre} - ${oralSesion.unidad || oralSesion.temaLibre || 'Programa general'}).
-Estilo: ${oralSesion.estilo}. Ronda actual: ${oralSesion.ronda}.
-Transcripción hasta ahora:
-${transcripcion}
-
-Evaluá la última respuesta del estudiante con criterio real de final universitario:
-1. Calificá si fue "Sólida", "Parcial" o "Floja".
-2. Señalá en 2-3 líneas qué estuvo bien y qué imprecisión conceptual cometió.
-3. Listá los términos técnicos o hipótesis clave que le faltó mencionar (si corresponde).
-4. Formulá una REPREGUNTA incisiva sobre lo que respondió (o pasá a otro punto relacionado del programa si ya respondió muy bien).
-
-Devolvé SOLO JSON válido:
-{
-  "nivel_respuesta": "Sólida|Parcial|Floja",
-  "evaluacion": "Devolución directa y constructiva en 2-3 líneas",
-  "terminos_faltantes": ["término 1", "término 2"],
-  "pregunta": "Siguiente repregunta o pregunta del tribunal",
-  "tema_evaluado": "Subtema de esta nueva pregunta"
-}`;
+            const trans = oralSesion.historial.map(h => h.rol === 'user' ? `Estudiante: ${h.texto}` : `Tribunal: ${h.pregunta}`).join('\n');
+            const prompt = `Sos mesa examinadora de final oral (${oralSesion.materiaNombre}). Estilo: ${oralSesion.estilo}. Ronda: ${oralSesion.ronda}.\nTranscripción:\n${trans}\nEvaluá la última respuesta (Sólida|Parcial|Floja), señalá precisión/errores, listá términos faltantes y hacé una repregunta.\nDevolvé SOLO JSON: {"nivel_respuesta":"Sólida|Parcial|Floja","evaluacion":"...","terminos_faltantes":["t1"],"pregunta":"...","tema_evaluado":"..."}`;
             const r = await llamarGeminiJSON(prompt);
             oralSesion.ronda++;
-            oralSesion.historial.push({
-                rol: 'mesa',
-                nivel: r.nivel_respuesta || 'Parcial',
-                evaluacion: r.evaluacion || '',
-                faltantes: Array.isArray(r.terminos_faltantes) ? r.terminos_faltantes : [],
-                pregunta: r.pregunta || '',
-                tema: r.tema_evaluado || ''
-            });
-            st.classList.add('oculto');
-            renderizarMesaOral();
+            oralSesion.historial.push({ rol: 'mesa', nivel: r.nivel_respuesta || 'Parcial', evaluacion: r.evaluacion || '', faltantes: Array.isArray(r.terminos_faltantes) ? r.terminos_faltantes : [], pregunta: r.pregunta || '', tema: r.tema_evaluado || '' });
+            st.classList.add('oculto'); renderizarMesaOral();
             if (r.pregunta) hablarTexto(r.pregunta, 'es');
-        } catch (err) {
-            st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`;
-        } finally {
-            btn.disabled = false;
-        }
+        } catch (err) { st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`; }
+        finally { btn.disabled = false; }
     };
-
     window.pedirDevolucionFinalOralIA = async function() {
-        const cantResp = oralSesion.historial.filter(h => h.rol === 'user').length;
-        if (cantResp === 0) return alert("Respondé al menos 1 pregunta antes de cerrar la mesa.");
+        if (!oralSesion.historial.some(h => h.rol === 'user')) return alert("Respondé al menos 1 pregunta.");
         const st = $('oralEstado'), btn = $('btnCerrarOral');
-        st.classList.remove('oculto'); st.innerText = "🤖 El tribunal está deliberando tu nota final...";
-        btn.disabled = true;
-
+        st.classList.remove('oculto'); st.innerText = "🤖 Deliberando calificación final..."; btn.disabled = true;
         try {
-            const transcripcion = oralSesion.historial.map(h => h.rol === 'user'
-                ? `Estudiante: ${h.texto}`
-                : `Tribunal: ${h.pregunta}${h.evaluacion ? ` [Eval: ${h.evaluacion}]` : ''}`).join('\n');
-
-            const prompt = `Sos el tribunal de un final oral universitario en Argentina (${oralSesion.materiaNombre}).
-Transcripción completa del examen:
-${transcripcion}
-
-Deliberá y devolvé la calificación final (escala 1 a 10, se aprueba con 4 o más) con feedback accionable y los puntos flojos listos para estudiar como flashcards.
-Devolvé SOLO JSON válido:
-{
-  "nota_estimada": 7,
-  "condicion": "Aprobado con distinción|Aprobado|Raspando / A reforzar|Desaprobado",
-  "fortalezas": ["Fortaleza 1", "Fortaleza 2"],
-  "puntos_flojos": [
-    {"concepto": "Pregunta o tema donde flaqueó", "respuesta_correcta": "Cómo responderlo con rigor técnico en el final"}
-  ],
-  "consejo_final": "Consejo concreto en 1-2 líneas para el día del examen"
-}`;
-            const r = await llamarGeminiJSON(prompt);
-            oralSesion.resumen = r;
-            $('oralInputWrap').classList.add('oculto');
-            st.classList.add('oculto');
-            renderizarResumenOral();
-        } catch (err) {
-            st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`;
-        } finally {
-            btn.disabled = false;
-        }
+            const trans = oralSesion.historial.map(h => h.rol === 'user' ? `Estudiante: ${h.texto}` : `Tribunal: ${h.pregunta}${h.evaluacion ? ` [Eval: ${h.evaluacion}]` : ''}`).join('\n');
+            const prompt = `Sos tribunal de final oral (${oralSesion.materiaNombre}). Transcripción:\n${trans}\nCalificá del 1 al 10 y devolvé SOLO JSON:\n{"nota_estimada":7,"condicion":"Aprobado con distinción|Aprobado|Raspando / A reforzar|Desaprobado","fortalezas":["..."],"puntos_flojos":[{"concepto":"...","respuesta_correcta":"..."}],"consejo_final":"..."}`;
+            oralSesion.resumen = await llamarGeminiJSON(prompt);
+            $('oralInputWrap').classList.add('oculto'); st.classList.add('oculto'); renderizarResumenOral();
+        } catch (err) { st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`; }
+        finally { btn.disabled = false; }
     };
-
     function renderizarMesaOral() {
         $('oralRondaBadge').innerText = `Pregunta ${oralSesion.ronda}`;
         const box = $('oralChatBox');
@@ -2831,53 +3102,34 @@ Devolvé SOLO JSON válido:
             if (h.rol === 'user') return `<div class="chat-msg user">${esc(h.texto)}</div>`;
             const pillCls = h.nivel === 'Sólida' ? 'bien' : (h.nivel === 'Floja' ? 'urgente' : 'pronto');
             return `<div class="chat-msg ai">
-                ${h.evaluacion ? `<div class="oral-eval-box" style="margin-top:0; margin-bottom:8px;">
-                    <span class="pill ${pillCls}" style="margin-bottom:4px;">${esc(h.nivel || 'Evaluación')}</span>
-                    <div>${esc(h.evaluacion)}</div>
-                    ${h.faltantes?.length ? `<div style="margin-top:5px; color:var(--alerta);"><b>Faltó mencionar:</b> ${h.faltantes.map(f => esc(f)).join(' · ')}</div>` : ''}
-                </div>` : ''}
-                ${h.saludo ? `<div style="font-size:12px; color:var(--texto-sec); margin-bottom:5px;">${esc(h.saludo)}</div>` : ''}
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-                    <strong>${esc(h.pregunta)}</strong>
-                    <button type="button" class="btn-icon voz" style="width:26px;height:26px;min-width:26px;font-size:11px;" data-say="${esc(h.pregunta)}" onclick="hablarDesdeEl(this,'es')">🔊</button>
-                </div>
+                ${h.evaluacion ? `<div class="oral-eval-box" style="margin-top:0;margin-bottom:8px;"><span class="pill ${pillCls}" style="margin-bottom:4px;">${esc(h.nivel || 'Evaluación')}</span><div>${esc(h.evaluacion)}</div>${h.faltantes?.length ? `<div style="margin-top:5px;color:var(--alerta);"><b>Faltó mencionar:</b> ${h.faltantes.map(f => esc(f)).join(' · ')}</div>` : ''}</div>` : ''}
+                ${h.saludo ? `<div style="font-size:12px;color:var(--texto-sec);margin-bottom:5px;">${esc(h.saludo)}</div>` : ''}
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><strong>${esc(h.pregunta)}</strong><button type="button" class="btn-icon voz" style="width:26px;height:26px;min-width:26px;font-size:11px;" data-say="${esc(h.pregunta)}" onclick="hablarDesdeEl(this,'es')">🔊</button></div>
             </div>`;
         }).join('');
         box.scrollTop = box.scrollHeight;
         if (window.MathJax) MathJax.typesetPromise([box]).catch(() => {});
     }
-
     function renderizarResumenOral() {
-        const r = oralSesion.resumen, box = $('oralResumenFinal');
-        if (!r || !box) return;
-        const nota = parseInt(r.nota_estimada) || 0;
-        const pillCls = nota >= 7 ? 'bien' : (nota >= 4 ? 'pronto' : 'urgente');
+        const r = oralSesion.resumen, box = $('oralResumenFinal'); if (!r || !box) return;
+        const nota = parseInt(r.nota_estimada) || 0, pillCls = nota >= 7 ? 'bien' : (nota >= 4 ? 'pronto' : 'urgente');
         const flojos = Array.isArray(r.puntos_flojos) ? r.puntos_flojos : [];
         box.innerHTML = `<div class="oral-nota-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <strong style="font-size:17px;">🎓 Nota estimada: ${nota} / 10</strong>
-                <span class="pill ${pillCls}">${esc(r.condicion || '')}</span>
-            </div>
-            ${r.fortalezas?.length ? `<div style="font-size:12.5px; margin-bottom:8px;"><b style="color:var(--exito);">✅ Fortalezas:</b><ul style="margin:4px 0;padding-left:18px;color:var(--texto-sec);">${r.fortalezas.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
-            ${flojos.length ? `<div style="font-size:12.5px; margin-bottom:8px;"><b style="color:var(--alerta);">⚠️ Puntos flojos para reforzar:</b>${flojos.map((p, idx) => {
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:17px;">🎓 Nota estimada: ${nota} / 10</strong><span class="pill ${pillCls}">${esc(r.condicion || '')}</span></div>
+            ${r.fortalezas?.length ? `<div style="font-size:12.5px;margin-bottom:8px;"><b style="color:var(--exito);">✅ Fortalezas:</b><ul style="margin:4px 0;padding-left:18px;color:var(--texto-sec);">${r.fortalezas.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
+            ${flojos.length ? `<div style="font-size:12.5px;margin-bottom:8px;"><b style="color:var(--alerta);">⚠️ Puntos flojos:</b>${flojos.map((p, idx) => {
                 const g = !!oralSesion.guardados[idx];
-                return `<div class="unidad-row" style="margin-top:6px;">
-                    <strong style="font-size:12.5px; display:block;">${esc(p.concepto)}</strong>
-                    <span style="font-size:12px; color:var(--texto-sec); display:block; margin:4px 0 6px 0;">${esc(p.respuesta_correcta)}</span>
-                    <button type="button" class="btn-sm ${g ? 'ok' : 'ia'}" ${g ? 'disabled' : ''} onclick="guardarFlojoOralEnFlashcard(${idx})">${g ? '✅ Guardada en Flashcards' : '➕ Mandar a Flashcards'}</button>
-                </div>`;
+                return `<div class="unidad-row" style="margin-top:6px;"><strong style="font-size:12.5px;display:block;">${esc(p.concepto)}</strong><span style="font-size:12px;color:var(--texto-sec);display:block;margin:4px 0 6px 0;">${esc(p.respuesta_correcta)}</span><button type="button" class="btn-sm ${g ? 'ok' : 'ia'}" ${g ? 'disabled' : ''} onclick="guardarFlojoOralEnFlashcard(${idx})">${g ? '✅ En Flashcards' : '➕ Mandar a Flashcards'}</button></div>`;
             }).join('')}</div>` : ''}
-            ${r.consejo_final ? `<p style="font-size:12.5px; margin:8px 0 0 0; color:var(--texto);">💡 <b>Consejo:</b> ${esc(r.consejo_final)}</p>` : ''}
+            ${r.consejo_final ? `<p style="font-size:12.5px;margin:8px 0 0 0;">💡 <b>Consejo:</b> ${esc(r.consejo_final)}</p>` : ''}
         </div>`;
         box.classList.remove('oculto');
         if (window.MathJax) MathJax.typesetPromise([box]).catch(() => {});
     }
-
     window.guardarFlojoOralEnFlashcard = function(idx) {
         const p = oralSesion.resumen?.puntos_flojos?.[idx]; if (!p) return;
         flashcards.push({ id: 'fc_' + Date.now(), materiaId: oralSesion.materiaId, pregunta: p.concepto, respuesta: p.respuesta_correcta, n: 0, ef: 2.5, intervalo: 1, fechaProximoRepaso: hoyISO() });
-        oralSesion.guardados[idx] = true;
-        guardarEnNube(); refrescarTodo(); renderizarResumenOral();
+        oralSesion.guardados[idx] = true; guardarEnNube(); refrescarTodo(); renderizarResumenOral();
         toast("🧠 Punto flojo enviado a Flashcards");
     };
 
@@ -2929,10 +3181,7 @@ Devolvé SOLO JSON válido:
         $('horIaFoto').value = ''; $('horIaPdf').value = '';
         try {
             const media = file ? await archivoABase64(file) : null;
-            const prompt = `Sos asistente que extrae horarios universitarios de cursada (Lunes=1, Martes=2, Miércoles=3, Jueves=4, Viernes=5).
-${txt ? `Texto o aclaración:\n"""${txt}"""` : ''}
-Identificá cada bloque horario en formato 24h ("HH:MM", ej "08:00" a "10:30"). Creá un objeto separado por día.
-Devolvé SOLO JSON válido: {"clases":[{"dia":1,"inicio":"08:00","fin":"10:00","materia":"Nombre corto","aula":"Aula o vacío"}]}`;
+            const prompt = `Sos asistente que extrae horarios universitarios de cursada (Lunes=1, Martes=2, Miércoles=3, Jueves=4, Viernes=5).\n${txt ? `Texto o aclaración:\n"""${txt}"""` : ''}\nIdentificá cada bloque horario en formato 24h ("HH:MM"). Creá un objeto separado por día.\nDevolvé SOLO JSON: {"clases":[{"dia":1,"inicio":"08:00","fin":"10:00","materia":"Nombre corto","aula":"Aula o vacío"}]}`;
             const r = await llamarGeminiJSON(prompt, media);
             const okTime = s => /^\d{2}:\d{2}$/.test(String(s || '').trim());
             previewHorariosIA = (Array.isArray(r.clases) ? r.clases : [])
@@ -2974,7 +3223,7 @@ Devolvé SOLO JSON válido: {"clases":[{"dia":1,"inicio":"08:00","fin":"10:00","
     };
 
     // =========================================================================
-    // MODO 2: IDIOMAS CALIBRADO (INGLÉS C1 MONOLINGÜE / PORTUGUÉS A2 GUIADO)
+    // MODO 2: IDIOMAS CALIBRADO + VOCABULARIO COMPACTO (1 LÍNEA -> FICHA)
     // =========================================================================
     const nombreIdioma = cod => cod === 'pt' ? 'Portugués de Brasil' : 'Inglés';
 
@@ -2984,16 +3233,14 @@ Devolvé SOLO JSON válido: {"clases":[{"dia":1,"inicio":"08:00","fin":"10:00","
         $('idiBtn-en')?.classList.toggle('ia', idiomaActivo === 'en');
         $('idiBtn-pt')?.classList.toggle('ia', idiomaActivo === 'pt');
         if ($('idiNivel')) $('idiNivel').value = nv;
-
-        const badge = $('idiBadgeModo');
-        if (badge) {
-            badge.innerText = av
+        if ($('idiBadgeModo')) {
+            $('idiBadgeModo').innerText = av
                 ? `🎯 Modo Avanzado (${nv}) · Inmersión monolingüe, matices, collocations y naturalidad`
                 : `🌱 Modo Base (${nv}) · Guía en español, audio pausado y alerta anti-portuñol`;
         }
         if ($('idiVocabSubtxt')) {
             $('idiVocabSubtxt').innerText = av
-                ? `Explicación monolingüe con matices (${nv}), ejemplos reales, sinónimos diferenciados y collocations.`
+                ? `Explicación monolingüe con matices (${nv}), ejemplos reales, sinónimos diferenciados y traducción corta al español.`
                 : `Significado claro en español, guía fonética, 3 ejemplos traducidos, sinónimos y alertas de falsos amigos.`;
         }
         if ($('idiCapsulaSubtxt')) {
@@ -3001,46 +3248,26 @@ Devolvé SOLO JSON válido: {"clases":[{"dia":1,"inicio":"08:00","fin":"10:00","
                 ? `Ejercicios ${nv}: rewriting B2→C1, collocations, registro y matices. Guardá tus errores al SM-2 en 1 toque.`
                 : `Ejercicios ${nv}: listening pausado, preposiciones, traducción activa y anti-portuñol.`;
         }
-
         const selEsc = $('idiEscenario');
         if (selEsc) {
             const listaEsc = av
-                ? [
-                    'Debate técnico: defender pros y contras (trade-offs)',
-                    'Entrevista laboral exigente / liderazgo de proyecto',
-                    'Negociación y manejo de objeciones con un cliente',
-                    'Charla informal con expresiones idiomáticas y humor sutil'
-                  ]
-                : [
-                    'Charla cotidiana: presentarte y contar tu semana',
-                    'Viaje: restaurante, hotel y pedir direcciones',
-                    'Compras y resolver un imprevisto simple',
-                    'Hablar de estudio, deportes y hobbies'
-                  ];
+                ? ['Debate técnico: defender pros y contras (trade-offs)', 'Entrevista laboral exigente / liderazgo de proyecto', 'Negociación y manejo de objeciones con un cliente', 'Charla informal con expresiones idiomáticas y humor sutil']
+                : ['Charla cotidiana: presentarte y contar tu semana', 'Viaje: restaurante, hotel y pedir direcciones', 'Compras y resolver un imprevisto simple', 'Hablar de estudio, deportes y hobbies'];
             selEsc.innerHTML = listaEsc.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
         }
     }
 
     window.seleccionarIdioma = function(cod) {
         idiomaActivo = cod;
-        $('idiResultadoBox').classList.add('oculto');
-        $('idiReadBox').classList.add('oculto');
-        $('idiCapsulaBox').classList.add('oculto');
+        $('idiResultadoBox').classList.add('oculto'); $('idiReadBox').classList.add('oculto'); $('idiCapsulaBox').classList.add('oculto');
         ultimoResultadoIdioma = null; readingActual = null; capsulaActual = null;
-        actualizarUIIdiomaActivo();
-        renderizarRepasoVocabIdioma();
-        renderizarListaVocabIdioma();
-        iniciarNuevaCharlaIdioma();
+        actualizarUIIdiomaActivo(); renderizarRepasoVocabIdioma(); renderizarListaVocabIdioma(); iniciarNuevaCharlaIdioma();
     };
-
     window.cambiarNivelIdioma = function() {
         nivelesIdioma[idiomaActivo] = $('idiNivel').value;
-        actualizarUIIdiomaActivo();
-        iniciarNuevaCharlaIdioma();
-        guardarEnNube();
-        toast(`🎯 ${nombreIdioma(idiomaActivo)} configurado en ${nivelesIdioma[idiomaActivo]}`);
+        actualizarUIIdiomaActivo(); iniciarNuevaCharlaIdioma(); guardarEnNube();
+        toast(`🎯 ${nombreIdioma(idiomaActivo)} en ${nivelesIdioma[idiomaActivo]}`);
     };
-
     window.cambiarSubIdioma = function(sub) {
         subTabIdioma = sub;
         ['vocab', 'reading', 'capsula', 'practica'].forEach(k => {
@@ -3061,44 +3288,14 @@ Devolvé SOLO JSON válido: {"clases":[{"dia":1,"inicio":"08:00","fin":"10:00","
             const prompt = av
                 ? `You are a ${nombreIdioma(idiomaActivo)} linguistic coach for an advanced ${nv} learner (native Spanish speaker).
 Analyze: "${pal}". ${ctx ? `Context: "${ctx}".` : ''}
-Use monolingual explanations in ${nombreIdioma(idiomaActivo)} focusing on precision, register, collocations, and nuance vs synonyms.
+Use monolingual explanations in ${nombreIdioma(idiomaActivo)} focusing on precision, register, collocations, and nuance vs synonyms. ALWAYS include "traduccion_corta" (1 to 3 words in Spanish for a compact list).
 Return ONLY valid JSON:
-{
-  "palabra": "Corrected word/expression",
-  "tipo": "Part of speech / Phrasal verb / Idiom",
-  "pronunciacion": "IPA or clear stress guide",
-  "significado": "Precise monolingual definition + subtle nuance (2 sentences max)",
-  "traduccion_corta": "1-3 word Spanish equivalent (kept subtle)",
-  "registro": "Formal / Neutral / Colloquial / Academic / Business",
-  "ejemplos": [
-    {"frase": "Natural C1 sentence 1", "traduccion": "Short nuance note or Spanish gloss"},
-    {"frase": "Natural C1 sentence 2", "traduccion": "..."},
-    {"frase": "Natural C1 sentence 3", "traduccion": "..."}
-  ],
-  "sinonimos": ["synonym 1", "synonym 2", "synonym 3", "synonym 4"],
-  "nota_sinonimos": "1 short sentence explaining the nuance difference with those synonyms or key collocations",
-  "falso_amigo": "Common trap or misuse even at C1, or empty string"
-}`
+{"palabra":"...","traduccion_corta":"1-3 palabras en español","tipo":"...","pronunciacion":"...","significado":"Precise monolingual definition (2 sentences max)","registro":"...","ejemplos":[{"frase":"...","traduccion":"Short nuance note or Spanish gloss"},{"frase":"...","traduccion":"..."},{"frase":"...","traduccion":"..."}],"sinonimos":["s1","s2","s3","s4"],"nota_sinonimos":"...","falso_amigo":""}`
                 : `Sos profesor de ${nombreIdioma(idiomaActivo)} para hispanohablantes de Argentina (nivel ${nv}).
-Analizá esta palabra o expresión: "${pal}". ${ctx ? `Contexto: "${ctx}".` : ''}
-Explicá en español claro, con foco en evitar portuñol/errores típicos e incluí 3 o 4 sinónimos útiles en ${nombreIdioma(idiomaActivo)}.
-Devolvé SOLO JSON válido:
-{
-  "palabra": "Palabra o expresión correcta en ${nombreIdioma(idiomaActivo)}",
-  "tipo": "Sustantivo / Verbo / Expresión cotidiana",
-  "pronunciacion": "Guía fonética simple para un argentino",
-  "significado": "Significado y uso claro en español (2 líneas máx.)",
-  "traduccion_corta": "",
-  "registro": "Cotidiano / Formal / Coloquial",
-  "ejemplos": [
-    {"frase": "Oración práctica 1", "traduccion": "Traducción natural al español"},
-    {"frase": "Oración práctica 2", "traduccion": "..."},
-    {"frase": "Oración práctica 3", "traduccion": "..."}
-  ],
-  "sinonimos": ["sinónimo 1", "sinónimo 2", "sinónimo 3"],
-  "nota_sinonimos": "Breve aclaración de cuándo conviene usar alguno de esos sinónimos",
-  "falso_amigo": "Alerta de falso amigo o portuñol si aplica, o vacío"
-}`;
+Analizá: "${pal}". ${ctx ? `Contexto: "${ctx}".` : ''}
+Incluí siempre "traduccion_corta" (1 a 3 palabras en español para vista compacta), explicación clara, 3 ejemplos con traducción, 3-4 sinónimos y alerta de portuñol si aplica.
+Devolvé SOLO JSON:
+{"palabra":"...","traduccion_corta":"1-3 palabras en español","tipo":"...","pronunciacion":"...","significado":"Explicación clara en español (2 líneas máx.)","registro":"...","ejemplos":[{"frase":"...","traduccion":"..."},{"frase":"...","traduccion":"..."},{"frase":"...","traduccion":"..."}],"sinonimos":["s1","s2","s3"],"nota_sinonimos":"...","falso_amigo":""}`;
             const r = await llamarGeminiJSON(prompt);
             const sinArr = normalizarSinonimosLista(r.sinonimos);
             ultimoResultadoIdioma = { ...r, sinonimos: sinArr, idioma: idiomaActivo, nivel: nv };
@@ -3112,8 +3309,8 @@ Devolvé SOLO JSON válido:
                     </div>
                     <button type="button" class="btn-icon voz" data-say="${esc(r.palabra || pal)}" onclick="hablarDesdeEl(this,'${idiomaActivo}')">🔊</button>
                 </div>
-                <p style="font-size:13.5px; margin:10px 0 4px 0; line-height:1.48;">${esc(r.significado || '')}</p>
-                ${r.traduccion_corta ? `<div style="font-size:11.5px; color:var(--texto-sec); margin-bottom:8px;">🇪🇸 ${esc(r.traduccion_corta)}</div>` : ''}
+                ${r.traduccion_corta ? `<div style="font-size:12.5px; color:var(--exito); font-weight:700; margin-top:8px;">🇪🇸 ${esc(r.traduccion_corta)}</div>` : ''}
+                <p style="font-size:13.5px; margin:6px 0 8px 0; line-height:1.48;">${esc(r.significado || '')}</p>
                 ${(r.ejemplos || []).map(ej => `<div class="dict-ej">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
                         <strong style="color:#fff;">${esc(ej.frase)}</strong>
@@ -3134,7 +3331,9 @@ Devolvé SOLO JSON válido:
         if (vocabIdiomas.some(v => v.idioma === obj.idioma && norm(v.palabra) === norm(obj.palabra))) return false;
         vocabIdiomas.unshift({
             id: 'v_' + Date.now() + '_' + Math.floor(Math.random() * 999),
-            idioma: obj.idioma, palabra: obj.palabra, tipo: obj.tipo || '', pronunciacion: obj.pronunciacion || '',
+            idioma: obj.idioma, palabra: obj.palabra,
+            traduccionEs: String(obj.traduccion_corta || obj.traduccionEs || '').trim(),
+            tipo: obj.tipo || '', pronunciacion: obj.pronunciacion || '',
             significado: obj.significado || '', registro: obj.registro || '',
             ejemplos: Array.isArray(obj.ejemplos) ? obj.ejemplos : [],
             sinonimos: normalizarSinonimosLista(obj.sinonimos).join(', '),
@@ -3158,6 +3357,7 @@ Devolvé SOLO JSON válido:
         const v = vocabIdiomas.find(x => x.id === id); if (!v) return;
         $('editVocId').value = v.id;
         $('editVocPalabra').value = v.palabra || '';
+        $('editVocTraduccionEs').value = v.traduccionEs || '';
         $('editVocSignificado').value = v.significado || '';
         $('editVocSinonimos').value = normalizarSinonimosLista(v.sinonimos).join(', ');
         $('editVocFalsoAmigo').value = v.falsoAmigo || '';
@@ -3166,8 +3366,11 @@ Devolvé SOLO JSON válido:
     window.guardarEdicionVocab = function() {
         const v = vocabIdiomas.find(x => x.id === $('editVocId').value); if (!v) return;
         const p = $('editVocPalabra').value.trim(); if (!p) return alert("Ingresá la palabra.");
-        v.palabra = p; v.significado = $('editVocSignificado').value.trim();
-        v.sinonimos = $('editVocSinonimos').value.trim(); v.falsoAmigo = $('editVocFalsoAmigo').value.trim();
+        v.palabra = p;
+        v.traduccionEs = $('editVocTraduccionEs').value.trim();
+        v.significado = $('editVocSignificado').value.trim();
+        v.sinonimos = $('editVocSinonimos').value.trim();
+        v.falsoAmigo = $('editVocFalsoAmigo').value.trim();
         cerrarModales(); guardarEnNube(); renderizarRepasoVocabIdioma(); renderizarListaVocabIdioma();
         toast("✏️ Vocabulario actualizado");
     };
@@ -3194,7 +3397,7 @@ Devolvé SOLO JSON válido:
                 <button type="button" class="btn-icon voz" data-say="${esc(v.palabra)}" onclick="hablarDesdeEl(this,'${v.idioma}')">🔊</button>
             </div>
             <button type="button" id="vv-${v.id}" class="btn btn-sec" style="padding:10px;font-size:13px;" onclick="revelarVocabRepaso('${v.id}')">👁️ Ver significado, ejemplo y sinónimos</button>
-            <div id="vr-${v.id}" class="flashcard-resp oculto"><b>${esc(v.significado)}</b>${ej0 ? `\n\n💬 ${esc(ej0.frase)}${ej0.traduccion ? `\n→ ${esc(ej0.traduccion)}` : ''}` : ''}${sins.length ? `\n\n🔗 Sinónimos: ${esc(sins.join(' · '))}` : ''}</div>
+            <div id="vr-${v.id}" class="flashcard-resp oculto">${v.traduccionEs ? `🇪🇸 <b>${esc(v.traduccionEs)}</b>\n` : ''}${esc(v.significado)}${ej0 ? `\n\n💬 ${esc(ej0.frase)}${ej0.traduccion ? `\n→ ${esc(ej0.traduccion)}` : ''}` : ''}${sins.length ? `\n\n🔗 Sinónimos: ${esc(sins.join(' · '))}` : ''}</div>
             <div id="vb-${v.id}" class="fila oculto">
                 <button type="button" class="btn" style="padding:10px;font-size:12px;background:var(--peligro);box-shadow:none;" onclick="calificarVocabIdioma('${v.id}',2)">Otra vez</button>
                 <button type="button" class="btn btn-alerta" style="padding:10px;font-size:12px;" onclick="calificarVocabIdioma('${v.id}',4)">Bien</button>
@@ -3203,31 +3406,38 @@ Devolvé SOLO JSON válido:
         </div>`;
     }
 
+    // VISTA COMPACTA (1 LÍNEA: PALABRA — TRADUCCIÓN ESPAÑOL + 🔊)
     window.renderizarListaVocabIdioma = function() {
         const cont = $('idiListaVocab'), q = norm($('idiBuscarLista')?.value || ''); if (!cont) return;
         const delIdioma = vocabIdiomas.filter(v => v.idioma === idiomaActivo);
         $('idiContadorVocab').innerText = delIdioma.length;
-        const filt = delIdioma.filter(v => !q || norm(v.palabra).includes(q) || norm(v.significado).includes(q) || norm(normalizarSinonimosLista(v.sinonimos).join(' ')).includes(q));
+        const filt = delIdioma.filter(v => !q || norm(v.palabra).includes(q) || norm(v.traduccionEs).includes(q) || norm(v.significado).includes(q) || norm(normalizarSinonimosLista(v.sinonimos).join(' ')).includes(q));
         if (!filt.length) { cont.innerHTML = `<div class="vacio">Aún no guardaste palabras de ${nombreIdioma(idiomaActivo)}.</div>`; return; }
-        cont.innerHTML = filt.map(v => `<details class="unidad-row" style="margin-top:8px;">
-            <summary style="cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px;">
-                <div style="flex:1; min-width:0;">
-                    <strong style="font-size:14px; color:#fff;">${esc(v.palabra)}</strong>
-                    <span style="display:block; font-size:11.5px; color:var(--texto-sec); margin-top:2px;">${esc(v.significado)}</span>
+
+        cont.innerHTML = filt.map(v => {
+            const tradLinea = v.traduccionEs
+                ? v.traduccionEs
+                : (v.significado && v.significado.length > 42 ? v.significado.slice(0, 42) + '…' : (v.significado || ''));
+            return `<details class="vocab-compact">
+                <summary>
+                    <div class="vocab-linea">
+                        <strong>${esc(v.palabra)}</strong>${tradLinea ? ` <span>— ${esc(tradLinea)}</span>` : ''}
+                    </div>
+                    <button type="button" class="btn-icon voz" style="width:26px;height:26px;min-width:26px;font-size:11px;" data-say="${esc(v.palabra)}" onclick="event.stopPropagation();hablarDesdeEl(this,'${v.idioma}')">🔊</button>
+                </summary>
+                <div style="margin-top:9px; padding-top:9px; border-top:1px dashed var(--glass-border);">
+                    ${v.pronunciacion || v.registro || v.tipo ? `<div style="font-size:11px; color:var(--cian); margin-bottom:5px;">${esc(v.tipo || '')}${v.pronunciacion ? ` · /${esc(v.pronunciacion)}/` : ''}${v.registro ? ` · ${esc(v.registro)}` : ''}</div>` : ''}
+                    ${v.significado ? `<div style="font-size:12.5px; color:var(--texto); line-height:1.45; margin-bottom:6px;">${esc(v.significado)}</div>` : ''}
+                    ${(v.ejemplos || []).map(ej => `<div class="dict-ej"><strong>${esc(ej.frase)}</strong>${ej.traduccion ? `<br><span style="color:var(--texto-sec);font-size:11px;">${esc(ej.traduccion)}</span>` : ''}</div>`).join('')}
+                    ${renderSinonimosHtml(v.sinonimos, v.notaSinonimos)}
+                    ${v.falsoAmigo ? `<div class="dict-alerta">⚠️ ${esc(v.falsoAmigo)}</div>` : ''}
+                    <div style="display:flex; gap:6px; justify-content:flex-end; margin-top:10px;">
+                        <button type="button" class="btn-sm" onclick="abrirModalEditVocab('${v.id}')">✏️ Editar</button>
+                        <button type="button" class="btn-sm del" onclick="borrarVocabIdioma('${v.id}')">🗑️ Borrar</button>
+                    </div>
                 </div>
-                <div style="display:flex; gap:4px;" onclick="event.stopPropagation()">
-                    <button type="button" class="btn-icon voz" data-say="${esc(v.palabra)}" onclick="hablarDesdeEl(this,'${v.idioma}')">🔊</button>
-                    <button type="button" class="btn-icon" onclick="abrirModalEditVocab('${v.id}')">✏️</button>
-                    <button type="button" class="btn-icon del" onclick="borrarVocabIdioma('${v.id}')">🗑️</button>
-                </div>
-            </summary>
-            <div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--glass-border);">
-                ${v.pronunciacion ? `<div style="font-size:11px; color:var(--cian); margin-bottom:4px;">/${esc(v.pronunciacion)}/ · ${esc(v.registro || '')}</div>` : ''}
-                ${(v.ejemplos || []).map(ej => `<div class="dict-ej"><strong>${esc(ej.frase)}</strong>${ej.traduccion ? `<br><span style="color:var(--texto-sec);font-size:11px;">${esc(ej.traduccion)}</span>` : ''}</div>`).join('')}
-                ${renderSinonimosHtml(v.sinonimos, v.notaSinonimos)}
-                ${v.falsoAmigo ? `<div class="dict-alerta">⚠️ ${esc(v.falsoAmigo)}</div>` : ''}
-            </div>
-        </details>`).join('');
+            </details>`;
+        }).join('');
     };
 
     window.ejecutarReadingIA = async function(modo) {
@@ -3239,61 +3449,35 @@ Devolvé SOLO JSON válido:
         st.innerText = modo === 'analizar' ? "🤖 Analizando texto y extrayendo expresiones..." : `🤖 Redactando texto de Reading (${nv})...`;
         try {
             const prompt = modo === 'analizar'
-                ? `You are a ${nombreIdioma(idiomaActivo)} coach (${nv}). Analyze this user-provided text:
-"""${pegado}"""
-Create 3 comprehension questions (4 options each; ${av ? 'focus on inference, tone, and subtle meaning in the target language' : 'direct comprehension, explanations in Spanish'}) and extract 4 high-value expressions/words from the text with meaning and synonyms.
-Return ONLY valid JSON:
-{"titulo":"Short title","texto":"","preguntas":[{"enunciado":"...","opciones":["A","B","C","D"],"correcta":0,"explicacion":"..."}],"vocabulario":[{"palabra":"...","significado":"...","sinonimos":["s1","s2"],"ejemplo":"..."}]}`
-                : `You are a ${nombreIdioma(idiomaActivo)} teacher (${nv}). Write an engaging reading passage (${av ? '160-210 words, rich C1 style, nuance, collocations, realistic opinion/tech/culture tone' : '90-120 words, clear A2/B1 everyday vocabulary'}) about: "${tema || (av ? 'technology, work or modern society' : 'daily life, travel or culture')}".
-Include 3 comprehension questions (4 options each; ${av ? 'monolingual questions testing inference/tone/paraphrasing' : 'clear questions with explanations in Spanish'}) and 4 key expressions from the passage with meaning and synonyms.
-Return ONLY valid JSON:
-{"titulo":"Title","texto":"Full passage","preguntas":[{"enunciado":"...","opciones":["A","B","C","D"],"correcta":0,"explicacion":"..."}],"vocabulario":[{"palabra":"...","significado":"...","sinonimos":["s1","s2"],"ejemplo":"..."}]}`;
+                ? `You are a ${nombreIdioma(idiomaActivo)} coach (${nv}). Analyze this text:\n"""${pegado}"""\nCreate 3 comprehension questions (4 options each; ${av ? 'inference/tone in target language' : 'direct comprehension, explanations in Spanish'}) and extract 4 key expressions with "traduccion_corta" (1-3 Spanish words), "significado", "sinonimos", and "ejemplo".\nReturn ONLY JSON: {"titulo":"...","texto":"","preguntas":[{"enunciado":"...","opciones":["A","B","C","D"],"correcta":0,"explicacion":"..."}],"vocabulario":[{"palabra":"...","traduccion_corta":"...","significado":"...","sinonimos":["s1","s2"],"ejemplo":"..."}]}`
+                : `You are a ${nombreIdioma(idiomaActivo)} teacher (${nv}). Write an engaging reading passage (${av ? '160-210 words, rich C1 style' : '90-120 words, clear A2/B1'}) about: "${tema || (av ? 'technology, work or modern society' : 'daily life, travel or culture')}".\nInclude 3 comprehension questions (4 options each) and 4 key expressions with "traduccion_corta" (1-3 Spanish words), "significado", "sinonimos", and "ejemplo".\nReturn ONLY JSON: {"titulo":"...","texto":"...","preguntas":[{"enunciado":"...","opciones":["A","B","C","D"],"correcta":0,"explicacion":"..."}],"vocabulario":[{"palabra":"...","traduccion_corta":"...","significado":"...","sinonimos":["s1","s2"],"ejemplo":"..."}]}`;
             const r = await llamarGeminiJSON(prompt);
-            readingActual = {
-                idioma: idiomaActivo, titulo: r.titulo || 'Reading',
-                texto: modo === 'analizar' ? pegado : (r.texto || ''),
-                preguntas: Array.isArray(r.preguntas) ? r.preguntas.slice(0, 3) : [],
-                vocabulario: Array.isArray(r.vocabulario) ? r.vocabulario : [],
-                resp: {}, guardadas: {}
-            };
-            st.classList.add('oculto');
-            renderizarReadingIdioma();
+            readingActual = { idioma: idiomaActivo, titulo: r.titulo || 'Reading', texto: modo === 'analizar' ? pegado : (r.texto || ''), preguntas: Array.isArray(r.preguntas) ? r.preguntas.slice(0, 3) : [], vocabulario: Array.isArray(r.vocabulario) ? r.vocabulario : [], resp: {}, guardadas: {} };
+            st.classList.add('oculto'); renderizarReadingIdioma();
         } catch (err) { st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`; }
     };
-
     function renderizarReadingIdioma() {
         const box = $('idiReadBox'); if (!readingActual) return;
         const r = readingActual;
-        box.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <strong style="font-size:14.5px; color:var(--cian);">${esc(r.titulo)}</strong>
-                <button type="button" class="btn-sm ia" data-say="${esc(r.texto)}" onclick="hablarDesdeEl(this,'${r.idioma}')">🔊 Escuchar texto</button>
-            </div>
+        box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:14.5px;color:var(--cian);">${esc(r.titulo)}</strong><button type="button" class="btn-sm ia" data-say="${esc(r.texto)}" onclick="hablarDesdeEl(this,'${r.idioma}')">🔊 Escuchar</button></div>
             <div class="reading-passage">${esc(r.texto)}</div>
-            ${r.preguntas.length ? `<strong style="font-size:12px; color:var(--texto-sec); display:block; margin-bottom:6px;">COMPRENSIÓN LECTORA:</strong>` + r.preguntas.map((p, idx) => {
+            ${r.preguntas.map((p, idx) => {
                 const eleg = r.resp[idx], ya = eleg !== undefined;
                 return `<div class="unidad-row" style="margin-bottom:8px;"><strong style="font-size:13px;display:block;margin-bottom:5px;">${idx + 1}. ${esc(p.enunciado)}</strong>${p.opciones.map((op, j) => {
                     const cls = ya ? (j === p.correcta ? 'ok' : (j === eleg ? 'err' : '')) : '';
                     return `<button type="button" class="quiz-opt ${cls}" ${ya ? 'disabled' : ''} onclick="responderReading(${idx},${j})">${esc(op)}</button>`;
                 }).join('')}${ya ? `<p style="font-size:11.5px;color:var(--texto-sec);margin:7px 0 0 0;">💡 ${esc(p.explicacion)}</p>` : ''}</div>`;
-            }).join('') : ''}
-            ${r.vocabulario.length ? `<strong style="font-size:12px; color:var(--exito); display:block; margin:12px 0 6px 0;">✨ EXPRESIONES CLAVE DEL TEXTO:</strong>` + r.vocabulario.map((v, idx) => {
+            }).join('')}
+            ${r.vocabulario.length ? `<strong style="font-size:12px;color:var(--exito);display:block;margin:12px 0 6px 0;">✨ EXPRESIONES CLAVE:</strong>` + r.vocabulario.map((v, idx) => {
                 const g = !!r.guardadas[idx];
-                return `<div class="unidad-row" style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-                    <div style="flex:1;">
-                        <strong style="font-size:13px; color:#fff;">${esc(v.palabra)}</strong>
-                        <span style="display:block; font-size:11.5px; color:var(--texto-sec); margin-top:2px;">${esc(v.significado)}</span>
-                        ${normalizarSinonimosLista(v.sinonimos).length ? `<div style="margin-top:3px;">${normalizarSinonimosLista(v.sinonimos).map(s => `<span class="sin-chip">${esc(s)}</span>`).join('')}</div>` : ''}
-                    </div>
-                    <button type="button" class="btn-sm ${g ? 'ok' : 'ia'}" ${g ? 'disabled' : ''} onclick="guardarExpresionReading(${idx})">${g ? '✓' : '💾'}</button>
-                </div>`;
+                return `<div class="unidad-row" style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div style="flex:1;"><strong style="font-size:13px;color:#fff;">${esc(v.palabra)}</strong>${v.traduccion_corta ? ` <span style="font-size:11.5px;color:var(--exito);">— ${esc(v.traduccion_corta)}</span>` : ''}<span style="display:block;font-size:11.5px;color:var(--texto-sec);margin-top:2px;">${esc(v.significado)}</span>${normalizarSinonimosLista(v.sinonimos).length ? `<div style="margin-top:3px;">${normalizarSinonimosLista(v.sinonimos).map(s => `<span class="sin-chip">${esc(s)}</span>`).join('')}</div>` : ''}</div><button type="button" class="btn-sm ${g ? 'ok' : 'ia'}" ${g ? 'disabled' : ''} onclick="guardarExpresionReading(${idx})">${g ? '✓' : '💾'}</button></div>`;
             }).join('') : ''}`;
         box.classList.remove('oculto');
     }
     window.responderReading = (i, o) => { if (readingActual) { readingActual.resp[i] = o; renderizarReadingIdioma(); } };
     window.guardarExpresionReading = function(idx) {
         const v = readingActual?.vocabulario?.[idx]; if (!v) return;
-        agregarPalabraAVocab({ idioma: readingActual.idioma, palabra: v.palabra, tipo: 'Reading', significado: v.significado, sinonimos: v.sinonimos, ejemplos: v.ejemplo ? [{ frase: v.ejemplo, traduccion: '' }] : [] });
+        agregarPalabraAVocab({ idioma: readingActual.idioma, palabra: v.palabra, traduccion_corta: v.traduccion_corta || '', tipo: 'Reading', significado: v.significado, sinonimos: v.sinonimos, ejemplos: v.ejemplo ? [{ frase: v.ejemplo, traduccion: '' }] : [] });
         readingActual.guardadas[idx] = true;
         guardarEnNube(); renderizarRepasoVocabIdioma(); renderizarListaVocabIdioma(); renderizarReadingIdioma();
         toast("💾 Guardada en Vocabulario");
@@ -3306,28 +3490,8 @@ Return ONLY valid JSON:
         st.innerText = `🤖 Armando cápsula ${nv} de ${nombreIdioma(idiomaActivo)}...`;
         try {
             const prompt = av
-                ? `You are an elite ${nombreIdioma(idiomaActivo)} coach for a ${nv} learner.
-Create 5 challenging multiple-choice exercises (4 options each), ALL monolingual in ${nombreIdioma(idiomaActivo)}:
-1) Upgrade B1/B2 to C1 (choose the most natural executive/native phrasing).
-2) Precise Collocation (verb+noun or adverb+adjective).
-3) Register Shifting (formal vs idiomatic nuance).
-4) Subtle Nuance / Near-Synonym distinction.
-5) Advanced Phrasal Verb or Idiom in context (include short "audio_texto").
-${tema ? `Topic: "${tema}".` : ''}
-Include "clave_vocab" (the target word/expression to save if missed) and "sinonimos" (array of 2-3 synonyms).
-Return ONLY valid JSON:
-{"ejercicios":[{"tipo":"Upgrade C1|Collocation|Register|Nuance|Idiom","audio_texto":"","enunciado":"...","opciones":["A","B","C","D"],"correcta":0,"explicacion":"Concise explanation in target language","clave_vocab":"expression","sinonimos":["s1","s2"]}]}`
-                : `Sos profesor de ${nombreIdioma(idiomaActivo)} para hispanohablantes de Argentina (nivel ${nv}).
-Armá 5 ejercicios cortos opción múltiple (4 opciones):
-1) Listening (con "audio_texto" corto en ${nombreIdioma(idiomaActivo)} y pregunta).
-2) Gramática esencial / preposiciones (en portugués: em/no/na, para/por, verbos base).
-3) Traducción activa desde español.
-4) Detectar error típico / portuñol / falso amigo.
-5) Expresión cotidiana útil.
-${tema ? `Tema: "${tema}".` : ''}
-Incluí "clave_vocab" (la palabra/expresión clave) y "sinonimos" (array de 2-3 sinónimos en el idioma).
-Devolvé SOLO JSON:
-{"ejercicios":[{"tipo":"Listening|Gramática|Traducción|Anti-Portuñol|Expresión","audio_texto":"","enunciado":"...","opciones":["A","B","C","D"],"correcta":0,"explicacion":"1-2 líneas en español","clave_vocab":"expresión","sinonimos":["s1","s2"]}]}`;
+                ? `You are an elite ${nombreIdioma(idiomaActivo)} coach (${nv}). Create 5 multiple-choice exercises (4 options each), monolingual: 1) Upgrade B2->C1, 2) Collocation, 3) Register, 4) Near-Synonym nuance, 5) Advanced Idiom/Phrasal Verb (with short "audio_texto"). ${tema ? `Topic: "${tema}".` : ''} Include "clave_vocab", "traduccion_corta" (1-3 Spanish words), and "sinonimos".\nReturn ONLY JSON: {"ejercicios":[{"tipo":"Upgrade C1|Collocation|Register|Nuance|Idiom","audio_texto":"","enunciado":"...","opciones":["A","B","C","D"],"correcta":0,"explicacion":"...","clave_vocab":"...","traduccion_corta":"...","sinonimos":["s1","s2"]}]}`
+                : `Sos profesor de ${nombreIdioma(idiomaActivo)} (${nv}). Armá 5 ejercicios opción múltiple (4 opciones): 1) Listening (con "audio_texto"), 2) Preposiciones/Gramática, 3) Traducción activa, 4) Anti-Portuñol/falso amigo, 5) Expresión cotidiana. ${tema ? `Tema: "${tema}".` : ''} Incluí "clave_vocab", "traduccion_corta" (1-3 palabras en español) y "sinonimos".\nDevolvé SOLO JSON: {"ejercicios":[{"tipo":"Listening|Gramática|Traducción|Anti-Portuñol|Expresión","audio_texto":"","enunciado":"...","opciones":["A","B","C","D"],"correcta":0,"explicacion":"...","clave_vocab":"...","traduccion_corta":"...","sinonimos":["s1","s2"]}]}`;
             const r = await llamarGeminiJSON(prompt);
             if (!r?.ejercicios?.length) throw new Error("No se generó la cápsula.");
             capsulaActual = { idioma: idiomaActivo, ejercicios: r.ejercicios.slice(0, 5), resp: {}, guardadas: {} };
@@ -3341,25 +3505,17 @@ Devolvé SOLO JSON:
         box.innerHTML = `<div style="margin-bottom:10px;"><span class="pill ia">Aciertos: ${ok} / ${capsulaActual.ejercicios.length}</span></div>` +
             capsulaActual.ejercicios.map((e, idx) => {
                 const eleg = capsulaActual.resp[idx], ya = eleg !== undefined, g = !!capsulaActual.guardadas[idx];
-                return `<div class="unidad-row" style="margin-bottom:10px;">
-                    <span class="pill info" style="margin-bottom:6px;">${idx + 1}. ${esc(e.tipo || 'Práctica')}</span>
-                    ${e.audio_texto ? `<div style="margin:6px 0;"><button type="button" class="btn-sm ia" data-say="${esc(e.audio_texto)}" onclick="hablarDesdeEl(this,'${capsulaActual.idioma}')">🔊 Escuchar audio</button></div>` : ''}
-                    <strong style="font-size:13px; display:block; margin-bottom:6px;">${esc(e.enunciado)}</strong>
-                    ${e.opciones.map((op, j) => {
-                        const cls = ya ? (j === e.correcta ? 'ok' : (j === eleg ? 'err' : '')) : '';
-                        return `<button type="button" class="quiz-opt ${cls}" ${ya ? 'disabled' : ''} onclick="responderCapsula(${idx},${j})">${esc(op)}</button>`;
-                    }).join('')}
-                    ${ya ? `<p style="font-size:11.5px;color:var(--texto-sec);margin:8px 0 6px 0;">💡 ${esc(e.explicacion)}</p>
-                    <button type="button" class="btn-sm ${g ? 'ok' : 'ia'}" ${g ? 'disabled' : ''} onclick="guardarErrorCapsulaEnVocab(${idx})">${g ? '✅ Guardada en Vocabulario' : '➕ Guardar en Vocabulario'}</button>` : ''}
-                </div>`;
+                return `<div class="unidad-row" style="margin-bottom:10px;"><span class="pill info" style="margin-bottom:6px;">${idx + 1}. ${esc(e.tipo || 'Práctica')}</span>${e.audio_texto ? `<div style="margin:6px 0;"><button type="button" class="btn-sm ia" data-say="${esc(e.audio_texto)}" onclick="hablarDesdeEl(this,'${capsulaActual.idioma}')">🔊 Escuchar audio</button></div>` : ''}<strong style="font-size:13px;display:block;margin-bottom:6px;">${esc(e.enunciado)}</strong>${e.opciones.map((op, j) => {
+                    const cls = ya ? (j === e.correcta ? 'ok' : (j === eleg ? 'err' : '')) : '';
+                    return `<button type="button" class="quiz-opt ${cls}" ${ya ? 'disabled' : ''} onclick="responderCapsula(${idx},${j})">${esc(op)}</button>`;
+                }).join('')}${ya ? `<p style="font-size:11.5px;color:var(--texto-sec);margin:8px 0 6px 0;">💡 ${esc(e.explicacion)}</p><button type="button" class="btn-sm ${g ? 'ok' : 'ia'}" ${g ? 'disabled' : ''} onclick="guardarErrorCapsulaEnVocab(${idx})">${g ? '✅ Guardada en Vocabulario' : '➕ Guardar en Vocabulario'}</button>` : ''}</div>`;
             }).join('');
         box.classList.remove('oculto');
     }
     window.responderCapsula = (i, o) => { if (capsulaActual) { capsulaActual.resp[i] = o; renderizarCapsulaIdioma(); } };
     window.guardarErrorCapsulaEnVocab = function(idx) {
         const e = capsulaActual?.ejercicios?.[idx]; if (!e) return;
-        const pal = e.clave_vocab || e.opciones[e.correcta] || 'Expresión';
-        agregarPalabraAVocab({ idioma: capsulaActual.idioma, palabra: pal, tipo: e.tipo || 'Cápsula', significado: e.explicacion || '', sinonimos: e.sinonimos || [], ejemplos: [{ frase: e.opciones[e.correcta] || '', traduccion: '' }] });
+        agregarPalabraAVocab({ idioma: capsulaActual.idioma, palabra: e.clave_vocab || e.opciones[e.correcta] || 'Expresión', traduccion_corta: e.traduccion_corta || '', tipo: e.tipo || 'Cápsula', significado: e.explicacion || '', sinonimos: e.sinonimos || [], ejemplos: [{ frase: e.opciones[e.correcta] || '', traduccion: '' }] });
         capsulaActual.guardadas[idx] = true;
         guardarEnNube(); renderizarRepasoVocabIdioma(); renderizarListaVocabIdioma(); renderizarCapsulaIdioma();
         toast("💾 Guardada en Vocabulario SM-2");
@@ -3374,57 +3530,32 @@ Devolvé SOLO JSON:
         chatIdiomaHist = [{ rol: 'ai', texto: saludo, trad, ocultarTrad: av }];
         renderizarChatIdioma();
     };
-
     function renderizarChatIdioma() {
         const box = $('idiChatBox'); if (!box) return;
         box.innerHTML = chatIdiomaHist.map((m, i) => {
             if (m.rol === 'user') return `<div class="chat-msg user">${esc(m.texto)}</div>`;
-            const htmlTrad = m.trad
-                ? (m.ocultarTrad
-                    ? `<div style="margin-top:5px;"><button type="button" class="btn-sm" style="font-size:10.5px;padding:3px 7px;" onclick="this.classList.add('oculto');document.getElementById('ctrad-${i}').classList.remove('oculto')">👁️ Ver traducción</button><div id="ctrad-${i}" class="oculto" style="font-size:11px;color:var(--texto-sec);margin-top:4px;">🇪🇸 ${esc(m.trad)}</div></div>`
-                    : `<div style="font-size:11px; color:var(--texto-sec); margin-top:4px;">🇪🇸 ${esc(m.trad)}</div>`)
-                : '';
-            return `<div class="chat-msg ai">
-                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-                    <span>${esc(m.texto)}</span>
-                    <button type="button" class="btn-icon voz" style="width:26px;height:26px;min-width:26px;font-size:11px;" data-say="${esc(m.texto)}" onclick="hablarDesdeEl(this,'${idiomaActivo}')">🔊</button>
-                </div>
-                ${htmlTrad}
-                ${m.correccion ? `<div class="chat-corr">✏️ <b>Feedback:</b> ${esc(m.correccion)}${m.natural ? `<br>✨ <b>Upgrade nativo:</b> ${esc(m.natural)}` : ''}</div>` : ''}
-                ${m.expresion?.frase ? `<div style="margin-top:7px;"><button type="button" class="btn-sm ok" onclick="guardarExpresionChat(${i})">💾 Guardar "${esc(m.expresion.frase)}"</button></div>` : ''}
-            </div>`;
+            const htmlTrad = m.trad ? (m.ocultarTrad ? `<div style="margin-top:5px;"><button type="button" class="btn-sm" style="font-size:10.5px;padding:3px 7px;" onclick="this.classList.add('oculto');document.getElementById('ctrad-${i}').classList.remove('oculto')">👁️ Ver traducción</button><div id="ctrad-${i}" class="oculto" style="font-size:11px;color:var(--texto-sec);margin-top:4px;">🇪🇸 ${esc(m.trad)}</div></div>` : `<div style="font-size:11px;color:var(--texto-sec);margin-top:4px;">🇪🇸 ${esc(m.trad)}</div>`) : '';
+            return `<div class="chat-msg ai"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><span>${esc(m.texto)}</span><button type="button" class="btn-icon voz" style="width:26px;height:26px;min-width:26px;font-size:11px;" data-say="${esc(m.texto)}" onclick="hablarDesdeEl(this,'${idiomaActivo}')">🔊</button></div>${htmlTrad}${m.correccion ? `<div class="chat-corr">✏️ <b>Feedback:</b> ${esc(m.correccion)}${m.natural ? `<br>✨ <b>Upgrade nativo:</b> ${esc(m.natural)}` : ''}</div>` : ''}${m.expresion?.frase ? `<div style="margin-top:7px;"><button type="button" class="btn-sm ok" onclick="guardarExpresionChat(${i})">💾 Guardar "${esc(m.expresion.frase)}"</button></div>` : ''}</div>`;
         }).join('');
         box.scrollTop = box.scrollHeight;
     }
-
     window.guardarExpresionChat = function(idx) {
         const exp = chatIdiomaHist[idx]?.expresion; if (!exp?.frase) return;
-        const ok = agregarPalabraAVocab({ idioma: idiomaActivo, palabra: exp.frase, tipo: 'Speaking', significado: exp.significado || '', sinonimos: exp.sinonimos || [] });
+        const ok = agregarPalabraAVocab({ idioma: idiomaActivo, palabra: exp.frase, traduccion_corta: exp.traduccion_corta || '', tipo: 'Speaking', significado: exp.significado || '', sinonimos: exp.sinonimos || [] });
         if (!ok) return toast("Ya la tenés guardada");
         guardarEnNube(); renderizarRepasoVocabIdioma(); renderizarListaVocabIdioma();
         toast("💾 Expresión sumada al vocabulario");
     };
-
     window.enviarMensajeIdioma = async function() {
         const inp = $('idiChatInput'), txt = inp.value.trim(); if (!txt) return;
-        inp.value = '';
-        chatIdiomaHist.push({ rol: 'user', texto: txt });
-        renderizarChatIdioma();
+        inp.value = ''; chatIdiomaHist.push({ rol: 'user', texto: txt }); renderizarChatIdioma();
         const nv = nivelesIdioma[idiomaActivo] || 'B1', av = esNivelAvanzado(idiomaActivo);
         const st = $('idiChatEstado'); st.classList.remove('oculto'); st.innerText = "🤖 Respondiendo y evaluando...";
         try {
             const histTxt = chatIdiomaHist.slice(-8).map(m => `${m.rol === 'user' ? 'Learner' : 'Coach'}: ${m.texto}`).join('\n');
             const prompt = av
-                ? `You are a sharp native ${nombreIdioma(idiomaActivo)} speaking partner for a ${nv} learner. Scenario: "${$('idiEscenario').value}".
-Recent chat:\n${histTxt}
-Reply naturally (2-3 sentences + a thoughtful follow-up question). Give concise feedback in ${nombreIdioma(idiomaActivo)} focusing on naturalness, lexical precision, and upgrading B2 phrasing to C1.
-Return ONLY valid JSON:
-{"respuesta_nativa":"...","traduccion_es":"Spanish translation","correccion":"Precision/grammar feedback in target language (or empty if flawless)","version_natural":"How a native C1 speaker would phrase the learner's last message","expresion_util":{"frase":"1 high-level expression from your reply","significado":"short explanation","sinonimos":["s1","s2"]}}`
-                : `Sos tutor nativo amable de ${nombreIdioma(idiomaActivo)} para hispanohablantes (nivel ${nv}). Escenario: "${$('idiEscenario').value}".
-Chat reciente:\n${histTxt}
-Respondé natural y claro (2 frases + 1 pregunta simple). Corregí en español si hubo errores (en portugués marcá el portuñol o falsos amigos).
-Devolvé SOLO JSON:
-{"respuesta_nativa":"...","traduccion_es":"Traducción al español","correccion":"Corrección breve en español o vacío","version_natural":"Versión más natural en el idioma o vacío","expresion_util":{"frase":"1 expresión útil","significado":"significado en español","sinonimos":["s1","s2"]}}`;
+                ? `You are a sharp native ${nombreIdioma(idiomaActivo)} speaking partner (${nv}). Scenario: "${$('idiEscenario').value}".\nChat:\n${histTxt}\nReply naturally (2-3 sentences + follow-up question) and give concise precision feedback in target language.\nReturn ONLY JSON: {"respuesta_nativa":"...","traduccion_es":"...","correccion":"...","version_natural":"...","expresion_util":{"frase":"...","traduccion_corta":"1-3 Spanish words","significado":"...","sinonimos":["s1","s2"]}}`
+                : `Sos tutor nativo amable de ${nombreIdioma(idiomaActivo)} (${nv}). Escenario: "${$('idiEscenario').value}".\nChat:\n${histTxt}\nRespondé natural (2 frases + 1 pregunta) y corregí en español (señalá portuñol si aparece).\nDevolvé SOLO JSON: {"respuesta_nativa":"...","traduccion_es":"...","correccion":"...","version_natural":"...","expresion_util":{"frase":"...","traduccion_corta":"1-3 palabras en español","significado":"...","sinonimos":["s1","s2"]}}`;
             const r = await llamarGeminiJSON(prompt);
             chatIdiomaHist.push({ rol: 'ai', texto: r.respuesta_nativa || '', trad: r.traduccion_es || '', ocultarTrad: av, correccion: r.correccion || '', natural: r.version_natural || '', expresion: r.expresion_util || null });
             st.classList.add('oculto'); renderizarChatIdioma();
@@ -3445,60 +3576,34 @@ Devolvé SOLO JSON:
         speechRec.interimResults = false;
         const limpiarBtns = () => {
             dictandoDestino = null;
-            $('btnMicIdi')?.classList.remove('mic-on');
-            $('btnMicLec')?.classList.remove('mic-on');
-            $('btnMicOral')?.classList.remove('mic-on');
+            $('btnMicIdi')?.classList.remove('mic-on'); $('btnMicLec')?.classList.remove('mic-on'); $('btnMicOral')?.classList.remove('mic-on');
             if ($('btnMicOral')) $('btnMicOral').innerText = '🎙️ Dictar respuesta';
         };
-        speechRec.onstart = () => {
-            dictandoDestino = destino;
-            btn?.classList.add('mic-on');
-            if (destino === 'oral' && $('btnMicOral')) $('btnMicOral').innerText = '⏹ Detener dictado';
-            toast("🎙️ Escuchando...");
-        };
+        speechRec.onstart = () => { dictandoDestino = destino; btn?.classList.add('mic-on'); if (destino === 'oral' && $('btnMicOral')) $('btnMicOral').innerText = '⏹ Detener dictado'; toast("🎙️ Escuchando..."); };
         speechRec.onend = limpiarBtns;
         speechRec.onerror = () => { limpiarBtns(); toast("No se pudo captar audio"); };
         speechRec.onresult = ev => {
-            const res = (ev.results?.[0]?.[0]?.transcript || '').trim();
-            if (!res) return;
+            const res = (ev.results?.[0]?.[0]?.transcript || '').trim(); if (!res) return;
             if (destino === 'lec') { $('lecContexto').value = res; $('lecContexto').focus(); }
-            else if (destino === 'oral') {
-                const inp = $('oralInput');
-                inp.value = inp.value.trim() ? `${inp.value.trim()} ${res}` : res;
-                inp.focus();
-            } else { $('idiChatInput').value = res; $('idiChatInput').focus(); }
+            else if (destino === 'oral') { const inp = $('oralInput'); inp.value = inp.value.trim() ? `${inp.value.trim()} ${res}` : res; inp.focus(); }
+            else { $('idiChatInput').value = res; $('idiChatInput').focus(); }
         };
         speechRec.start();
     };
 
     // =========================================================================
-    // MODO 3: APOYO DE LECTURA (ESPAÑOL + FOTO AL PÁRRAFO + SINÓNIMOS)
+    // MODO 3: APOYO DE LECTURA (ESPAÑOL + FOTO + SINÓNIMOS + INCORPORADA)
     // =========================================================================
     window.buscarPalabraLecturaIA = async function(file) {
         const pal = $('lecPalabra').value.trim(), libro = $('lecLibro').value.trim(), ctx = $('lecContexto').value.trim();
         if (!pal && !file) return alert("Escribí la palabra desconocida (o sacá foto al párrafo).");
         const st = $('lecEstadoBusq'), box = $('lecResultadoBox'), btn = $('btnBuscarLec');
         st.classList.remove('oculto'); box.classList.add('oculto'); btn.disabled = true;
-        st.innerText = file ? "🤖 Leyendo foto del párrafo y definiendo..." : `🤖 Buscando significado y sinónimos de "${pal}"...`;
+        st.innerText = file ? "🤖 Leyendo foto del párrafo..." : `🤖 Buscando significado y sinónimos de "${pal}"...`;
         $('lecFotoParrafo').value = '';
         try {
             const media = file ? await archivoABase64(file) : null;
-            const prompt = `Sos lexicógrafo y asistente de lectura en español (Argentina).
-El usuario está leyendo${libro ? ` el libro "${libro}"` : ' un libro'}.
-${pal ? `Palabra consultada: "${pal}".` : 'No escribió una palabra específica: detectá la palabra culta, poco común o subrayada más llamativa del párrafo en la foto y definila.'}
-${ctx ? `Oración donde apareció: "${ctx}".` : ''}
-${media ? 'Usá la imagen adjunta como contexto exacto del párrafo del libro.' : ''}
-Explicá su significado de forma clara y directa (priorizando el sentido en el contexto), dá 2 o 3 ejemplos cotidianos e incluí 3 a 5 sinónimos precisos.
-Devolvé SOLO JSON válido:
-{
-  "palabra": "Palabra en forma base/correcta",
-  "categoria": "Adjetivo / Sustantivo / Verbo / Adverbio",
-  "registro": "Culto / Literario / Coloquial / Arcaico",
-  "definicion": "Definición clara en 1-2 frases",
-  "ejemplos": ["Ejemplo 1", "Ejemplo 2", "Ejemplo 3"],
-  "sinonimos": ["sinónimo 1", "sinónimo 2", "sinónimo 3", "sinónimo 4"],
-  "nota_sinonimos": "Breve matiz si alguno varía levemente (o vacío)"
-}`;
+            const prompt = `Sos lexicógrafo en español (Argentina). El usuario lee${libro ? ` "${libro}"` : ' un libro'}. ${pal ? `Palabra: "${pal}".` : 'Detectá la palabra culta o poco común más llamativa del párrafo en la foto.'} ${ctx ? `Oración: "${ctx}".` : ''} ${media ? 'Usá la imagen como contexto.' : ''} Explicá el significado, dá 2-3 ejemplos claros y 3-5 sinónimos precisos.\nDevolvé SOLO JSON: {"palabra":"...","categoria":"...","registro":"...","definicion":"...","ejemplos":["..."],"sinonimos":["s1","s2","s3"],"nota_sinonimos":""}`;
             const r = await llamarGeminiJSON(prompt, media);
             const sinArr = normalizarSinonimosLista(r.sinonimos);
             ultimoResultadoLectura = { ...r, sinonimos: sinArr, libro: libro || 'General' };
@@ -3519,32 +3624,21 @@ Devolvé SOLO JSON válido:
         } catch (err) { st.innerHTML = `<span style="color:var(--peligro);">❌ ${esc(err.message)}</span>`; }
         finally { btn.disabled = false; }
     };
-
     window.guardarResultadoLectura = function() {
         if (!ultimoResultadoLectura) return;
         const r = ultimoResultadoLectura;
         if (glosarioLectura.some(g => norm(g.palabra) === norm(r.palabra))) return toast("⚠️ Ya está en tu glosario");
-        glosarioLectura.unshift({
-            id: 'lec_' + Date.now(), palabra: r.palabra, libro: r.libro || 'General',
-            categoria: r.categoria || '', registro: r.registro || '', definicion: r.definicion || '',
-            ejemplos: Array.isArray(r.ejemplos) ? r.ejemplos : [],
-            sinonimos: normalizarSinonimosLista(r.sinonimos).join(', '),
-            notaSinonimos: r.nota_sinonimos || '', incorporada: false, fecha: hoyISO()
-        });
+        glosarioLectura.unshift({ id: 'lec_' + Date.now(), palabra: r.palabra, libro: r.libro || 'General', categoria: r.categoria || '', registro: r.registro || '', definicion: r.definicion || '', ejemplos: Array.isArray(r.ejemplos) ? r.ejemplos : [], sinonimos: normalizarSinonimosLista(r.sinonimos).join(', '), notaSinonimos: r.nota_sinonimos || '', incorporada: false, fecha: hoyISO() });
         $('lecPalabra').value = ''; $('lecContexto').value = '';
         $('lecResultadoBox').classList.add('oculto'); ultimoResultadoLectura = null;
         guardarEnNube(); renderizarGlosarioLectura();
         if (!palabraAzarLectura) abrirRepasoAzarLectura();
         toast("📖 Guardada en tu glosario");
     };
-
     window.abrirModalEditLectura = function(id) {
         const g = glosarioLectura.find(x => x.id === id); if (!g) return;
-        $('editLecId').value = g.id;
-        $('editLecPalabra').value = g.palabra || '';
-        $('editLecLibro').value = g.libro || '';
-        $('editLecDefinicion').value = g.definicion || '';
-        $('editLecSinonimos').value = normalizarSinonimosLista(g.sinonimos).join(', ');
+        $('editLecId').value = g.id; $('editLecPalabra').value = g.palabra || ''; $('editLecLibro').value = g.libro || '';
+        $('editLecDefinicion').value = g.definicion || ''; $('editLecSinonimos').value = normalizarSinonimosLista(g.sinonimos).join(', ');
         $('modalEditLectura').classList.remove('oculto');
     };
     window.guardarEdicionLectura = function() {
@@ -3552,10 +3646,8 @@ Devolvé SOLO JSON válido:
         const p = $('editLecPalabra').value.trim(); if (!p) return alert("Ingresá la palabra.");
         g.palabra = p; g.libro = $('editLecLibro').value.trim() || 'General';
         g.definicion = $('editLecDefinicion').value.trim(); g.sinonimos = $('editLecSinonimos').value.trim();
-        cerrarModales(); guardarEnNube(); renderizarGlosarioLectura();
-        toast("✏️ Glosario actualizado");
+        cerrarModales(); guardarEnNube(); renderizarGlosarioLectura(); toast("✏️ Glosario actualizado");
     };
-
     window.toggleIncorporadaLectura = function(id) {
         const g = glosarioLectura.find(x => x.id === id); if (!g) return;
         g.incorporada = !g.incorporada;
@@ -3563,46 +3655,32 @@ Devolvé SOLO JSON válido:
         if (palabraAzarLectura?.id === id && g.incorporada) abrirRepasoAzarLectura();
         toast(g.incorporada ? "✅ Marcada como incorporada" : "Marcada por repasar");
     };
-
     window.borrarPalabraLectura = id => {
-        if (!confirm("¿Borrar esta palabra del glosario?")) return;
+        if (!confirm("¿Borrar esta palabra?")) return;
         glosarioLectura = glosarioLectura.filter(x => x.id !== id);
         if (palabraAzarLectura?.id === id) palabraAzarLectura = null;
         guardarEnNube(); renderizarGlosarioLectura(); abrirRepasoAzarLectura();
     };
-
     window.abrirRepasoAzarLectura = function() {
         const box = $('lecRepasoBox'), st = $('lecRepasoStats'); if (!box) return;
-        const fLib = $('lecFiltroLibro')?.value || '';
-        const base = glosarioLectura.filter(g => !fLib || (g.libro || 'General') === fLib);
+        const fLib = $('lecFiltroLibro')?.value || '', base = glosarioLectura.filter(g => !fLib || (g.libro || 'General') === fLib);
         const nuevas = base.filter(g => !g.incorporada);
         if (st) st.innerText = base.length ? `Por incorporar: ${nuevas.length} · Incorporadas: ${base.length - nuevas.length}` : '';
-
         const pool = nuevas.length ? nuevas : base;
-        if (!pool.length) {
-            palabraAzarLectura = null;
-            box.innerHTML = `<div class="vacio">Guardá palabras arriba para repasarlas al azar.</div>`;
-            return;
-        }
+        if (!pool.length) { palabraAzarLectura = null; box.innerHTML = `<div class="vacio">Guardá palabras arriba para repasarlas al azar.</div>`; return; }
         const cand = pool.length > 1 && palabraAzarLectura ? pool.filter(x => x.id !== palabraAzarLectura.id) : pool;
-        const p = cand[Math.floor(Math.random() * cand.length)];
-        palabraAzarLectura = p;
+        const p = cand[Math.floor(Math.random() * cand.length)]; palabraAzarLectura = p;
         const sins = normalizarSinonimosLista(p.sinonimos);
         box.innerHTML = `<div class="flashcard-box" style="margin-bottom:0; border-left-color:var(--alerta);">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:11px; color:var(--alerta); font-weight:800;">📖 ${esc(p.libro || 'General')}</span>
-                <button type="button" class="btn-sm ${p.incorporada ? 'ok' : ''}" onclick="toggleIncorporadaLectura('${p.id}')">${p.incorporada ? '✅ Incorporada' : 'Marcar incorporada'}</button>
-            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;"><span style="font-size:11px; color:var(--alerta); font-weight:800;">📖 ${esc(p.libro || 'General')}</span><button type="button" class="btn-sm ${p.incorporada ? 'ok' : ''}" onclick="toggleIncorporadaLectura('${p.id}')">${p.incorporada ? '✅ Incorporada' : 'Marcar incorporada'}</button></div>
             <strong style="font-size:17px; display:block; margin:4px 0 10px 0;">${esc(p.palabra)}</strong>
             <button type="button" class="btn btn-sec" style="padding:9px; font-size:12.5px;" onclick="this.classList.add('oculto');document.getElementById('defRevLec').classList.remove('oculto')">👁️ Ver definición y sinónimos</button>
             <div id="defRevLec" class="flashcard-resp oculto">${esc(p.definicion)}${p.ejemplos?.[0] ? `\n\n💬 ${esc(p.ejemplos[0])}` : ''}${sins.length ? `\n\n🔗 Sinónimos: ${esc(sins.join(' · '))}` : ''}</div>
         </div>`;
     };
-
     window.renderizarGlosarioLectura = function() {
         const cont = $('lecListaGlosario'), selLib = $('lecFiltroLibro'), dl = $('dlLibros'); if (!cont) return;
         $('lecContador').innerText = glosarioLectura.length;
-
         const librosUnicos = [...new Set(glosarioLectura.map(g => g.libro || 'General'))].sort((a, b) => a.localeCompare(b));
         if (dl) dl.innerHTML = librosUnicos.map(l => `<option value="${esc(l)}">`).join('');
         if (selLib) {
@@ -3610,7 +3688,6 @@ Devolvé SOLO JSON válido:
             selLib.innerHTML = '<option value="">Todos los libros</option>' + librosUnicos.map(l => `<option value="${esc(l)}">📖 ${esc(l)}</option>`).join('');
             if (prev && librosUnicos.includes(prev)) selLib.value = prev;
         }
-
         const fLib = selLib?.value || '', fEst = $('lecFiltroEstado')?.value || 'todas', q = norm($('lecBuscarLista')?.value || '');
         const filt = glosarioLectura.filter(g => {
             if (fLib && (g.libro || 'General') !== fLib) return false;
@@ -3620,7 +3697,6 @@ Devolvé SOLO JSON válido:
             return true;
         });
         if (!filt.length) { cont.innerHTML = `<div class="vacio">Sin palabras en esta vista.</div>`; return; }
-
         cont.innerHTML = filt.map(g => `<details class="unidad-row" style="margin-top:8px; ${g.incorporada ? 'opacity:0.75;' : ''}">
             <summary style="cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px;">
                 <div style="flex:1; min-width:0;">
@@ -3646,7 +3722,7 @@ Devolvé SOLO JSON válido:
     // =========================================================================
     window.exportarBackup = () => {
         const a = document.createElement('a');
-        a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ materias, entregables, sprints, flashcards, horarios, historialEstudio, vocabIdiomas, glosarioLectura, nivelesIdioma }, null, 2));
+        a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ materias, entregables, sprints, repasosTemas, flashcards, horarios, historialEstudio, vocabIdiomas, glosarioLectura, nivelesIdioma }, null, 2));
         a.download = `estudio_pro_backup_${hoyISO()}.json`;
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
     };
@@ -3658,9 +3734,9 @@ Devolvé SOLO JSON válido:
                 const d = JSON.parse(e.target.result);
                 if (!confirm("¿Sobrescribir tus datos en la nube con este backup?")) return;
                 materias = d.materias || []; entregables = d.entregables || []; sprints = d.sprints || [];
-                flashcards = d.flashcards || []; horarios = d.horarios || []; historialEstudio = d.historialEstudio || [];
-                vocabIdiomas = d.vocabIdiomas || []; glosarioLectura = d.glosarioLectura || [];
-                nivelesIdioma = { en: 'C1', pt: 'A2', ...(d.nivelesIdioma || {}) };
+                repasosTemas = d.repasosTemas || []; flashcards = d.flashcards || []; horarios = d.horarios || [];
+                historialEstudio = d.historialEstudio || []; vocabIdiomas = d.vocabIdiomas || [];
+                glosarioLectura = d.glosarioLectura || []; nivelesIdioma = { en: 'C1', pt: 'A2', ...(d.nivelesIdioma || {}) };
                 guardarEnNube(); refrescarTodo(); toast("📤 Backup restaurado");
             } catch { alert("Archivo JSON inválido."); }
         };
@@ -3673,7 +3749,12 @@ Devolvé SOLO JSON válido:
         try { window.history.pushState({ estudioGuard: true }, ""); escudoListo = true; } catch {}
     }
     document.addEventListener('pointerdown', () => activarEscudo(false), { once: true, passive: true });
-    window.addEventListener('load', () => { activarEscudo(false); cargarConfigIA(); actualizarUIIdiomaActivo(); });
+    window.addEventListener('load', () => {
+        activarEscudo(false);
+        cargarConfigIA();
+        actualizarUIIdiomaActivo();
+        if ($('sprintFechaInicio') && !$('sprintFechaInicio').value) $('sprintFechaInicio').value = hoyISO();
+    });
 
     window.addEventListener('popstate', () => {
         if (saliendo) return;
