@@ -1442,7 +1442,7 @@
     let nivelesIdioma = { en: 'C1', pt: 'A2' };
 
     // Estados temporales de UI
-    let filtroEstadoMat = 'todas', materiaAbiertaId = null;
+    let filtroEstadoMat = 'todas', materiaAbiertaId = null, sprintAbiertoId = null;
     let previewImportacion = null, previewHorariosIA = [], quizActual = null;
     let tutorSesion = { activa: false, materiaId: '', materiaNombre: '', unidad: '', historial: [], fotoInicial: null, fotoReply: null, guardados: {} };
     let oralSesion = { activa: false, materiaId: '', materiaNombre: '', unidad: '', temaLibre: '', estilo: '', ronda: 0, historial: [], resumen: null, guardados: {} };
@@ -2648,7 +2648,7 @@ Devolvé SOLO JSON válido:
                     for (let c = 0; c < totalChunks; c++) {
                         const chunk = subsPend.slice(c * subsBloque, (c + 1) * subsBloque);
                         cola.push({
-                            fase: '1. Barrido',
+                            fase: '1. Estudio',
                             titulo: totalChunks > 1 ? `${u.titulo} (Bloque ${c + 1}/${totalChunks})` : u.titulo,
                             subtitulos: chunk.map(s => s.titulo),
                             subIds: chunk.map(s => s.id),
@@ -2656,14 +2656,14 @@ Devolvé SOLO JSON válido:
                         });
                     }
                 } else if ((u.dificultad || 2) >= 3) {
-                    cola.push({ fase: '1. Barrido', titulo: `${u.titulo} (Parte 1: Base teórica)`, subtitulos: [], subIds: [], unidadId: u.id });
-                    cola.push({ fase: '1. Barrido', titulo: `${u.titulo} (Parte 2: Práctica y cierre)`, subtitulos: [], subIds: [], unidadId: u.id });
+                    cola.push({ fase: '1. Estudio', titulo: `${u.titulo} (Parte 1: Base teórica)`, subtitulos: [], subIds: [], unidadId: u.id });
+                    cola.push({ fase: '1. Estudio', titulo: `${u.titulo} (Parte 2: Práctica y cierre)`, subtitulos: [], subIds: [], unidadId: u.id });
                 } else {
-                    cola.push({ fase: '1. Barrido', titulo: u.titulo, subtitulos: [], subIds: [], unidadId: u.id });
+                    cola.push({ fase: '1. Estudio', titulo: u.titulo, subtitulos: [], subIds: [], unidadId: u.id });
                 }
             });
         } else {
-            cola.push({ fase: '1. Barrido', titulo: 'Revisión general del programa', subtitulos: [], subIds: [], unidadId: '' });
+            cola.push({ fase: '1. Estudio', titulo: 'Revisión general del programa', subtitulos: [], subIds: [], unidadId: '' });
         }
 
         const nInteg = Math.max(1, Math.min(4, Math.floor(diasTot.length / 5)));
@@ -2695,6 +2695,7 @@ Devolvé SOLO JSON válido:
         m.estado = 'final';
         sprints = sprints.filter(s => s.materiaId !== matId);
         sprints.unshift({ id: 'sp_' + Date.now(), materiaId: matId, materiaNombre: m.nombre, fechaInicio, fechaMesa, bloquesDia, subsBloque, incluirFinde: incFinde, usarHorario, alertaCarga, tareas });
+        sprintAbiertoId = sprints[0].id;
         guardarEnNube(); refrescarTodo();
         toast(`🎓 Sprint armado (${tareas.length} bloques desde ${fmtFechaCorta(fechaInicio)})`);
     };
@@ -2719,7 +2720,7 @@ Devolvé SOLO JSON válido:
         }
 
         // Al marcar como completado un bloque de estudio, entra automáticamente al Repaso Espaciado SM-2
-        if (t.hecho && t.fase === '1. Barrido') {
+        if (t.hecho && t.fase === '1. Estudio') {
             const ag = registrarTemaEnRepasoSM2(sp.materiaId, t.unidadId, t.titulo, (t.subtitulos || []).join(' · '), sp.fechaMesa);
             if (ag) toast("🔁 Bloque sumado al Repaso Espaciado SM-2");
         }
@@ -2746,40 +2747,67 @@ Devolvé SOLO JSON válido:
         toast("🎙️ Mesa Oral lista para esta materia");
     };
 
+    window.toggleAbrirSprint = id => {
+        sprintAbiertoId = (sprintAbiertoId === id) ? null : id;
+        renderizarSprints();
+    };
+
     function renderizarSprints() {
         const cont = $('contenedorSprintsActivos'), hoy = hoyISO();
         if (!sprints.length) { cont.innerHTML = `<div class="vacio">Sin Sprints de Final activos. Configurá uno arriba.</div>`; return; }
+
         cont.innerHTML = sprints.map(sp => {
             const m = getMat(sp.materiaId), col = m?.color || '#FF9F0A', dMesa = diffDias(sp.fechaMesa);
             const tot = sp.tareas.length, ok = sp.tareas.filter(t => t.hecho).length, pct = tot ? Math.round((ok / tot) * 100) : 0;
             const atras = sp.tareas.filter(t => !t.hecho && t.fecha < hoy).length;
-            const porDia = {};
-            sp.tareas.forEach(t => { if (!porDia[t.fecha]) porDia[t.fecha] = []; porDia[t.fecha].push(t); });
+            const abierto = sprintAbiertoId === sp.id;
             const inicioTxt = sp.fechaInicio ? `Inicio: <b>${fmtFechaCorta(sp.fechaInicio)}</b> · ` : '';
 
-            return `<div class="card" style="border-left:4px solid ${col};">
-                <h2><span>🎓 ${esc(m?.nombre || sp.materiaNombre)}</span><span class="pill ${dMesa <= 3 ? 'urgente' : (dMesa <= 14 ? 'pronto' : 'bien')}">${dMesa <= 0 ? '¡Mesa hoy!' : `Faltan ${dMesa}d`}</span></h2>
-                <div style="font-size:12px; color:var(--texto-sec); margin-bottom:8px;">${inicioTxt}Mesa: <b>${fmtFechaCorta(sp.fechaMesa)}</b> · Avance: <b>${ok}/${tot} (${pct}%)</b></div>
-                <div class="barra-bg" style="margin-bottom:10px;"><div class="barra-fill" style="width:${pct}%; background:${col};"></div></div>
-                ${sp.alertaCarga ? `<div class="dict-alerta" style="margin-bottom:10px;">${esc(sp.alertaCarga)}</div>` : ''}
-                <div style="display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap;">
-                    <button type="button" class="btn-sm ${atras ? 'ia' : ''}" style="flex:1;" onclick="recalibrarSprint('${sp.id}')">🔄 Recalibrar ${atras ? `(${atras})` : ''}</button>
-                    <button type="button" class="btn-sm alerta" onclick="practicarOralDesdeSprint('${sp.materiaId}')">🎙️ Practicar Oral</button>
-                    <button type="button" class="btn-sm del" onclick="borrarSprint('${sp.id}')">🗑️</button>
+            let htmlDetalle = '';
+            if (abierto) {
+                const porDia = {};
+                sp.tareas.forEach(t => { if (!porDia[t.fecha]) porDia[t.fecha] = []; porDia[t.fecha].push(t); });
+
+                htmlDetalle = `
+                <div style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--glass-border);">
+                    ${sp.alertaCarga ? `<div class="dict-alerta" style="margin-bottom:10px;">${esc(sp.alertaCarga)}</div>` : ''}
+                    <div style="display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap;">
+                        <button type="button" class="btn-sm ${atras ? 'ia' : ''}" style="flex:1;" onclick="recalibrarSprint('${sp.id}')">🔄 Recalibrar ${atras ? `(${atras})` : ''}</button>
+                        <button type="button" class="btn-sm alerta" onclick="practicarOralDesdeSprint('${sp.materiaId}')">🎙️ Practicar Oral</button>
+                        <button type="button" class="btn-sm del" onclick="borrarSprint('${sp.id}')">🗑️</button>
+                    </div>
+                    ${Object.keys(porDia).sort().map(f => {
+                        const esHoy = f === hoy, esAt = f < hoy && porDia[f].some(x => !x.hecho);
+                        return `<div class="sprint-dia ${esHoy ? 'hoy' : (esAt ? 'atrasado' : '')}">
+                            <div class="sprint-dia-head"><span>${esHoy ? '📍 HOY · ' : ''}${fmtFechaDiaSemana(f)}</span>${esAt ? '<span class="pill pronto">Atrasado</span>' : ''}</div>
+                            ${porDia[f].map(t => `<label style="display:flex;align-items:flex-start;gap:8px;margin-top:6px;cursor:pointer;font-size:12.5px;${t.hecho ? 'opacity:0.5;text-decoration:line-through;' : ''}">
+                                <input type="checkbox" class="hoy-check" style="width:18px;height:18px;min-width:18px;" ${t.hecho ? 'checked' : ''} onchange="toggleTareaSprint('${sp.id}','${t.id}')">
+                                <span>
+                                    <b style="color:var(--cian);">[${esc(t.fase)}]</b> ${esc(t.titulo)}
+                                    ${t.subtitulos?.length ? `<ul class="hoy-subs-mini">${t.subtitulos.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+                                </span>
+                            </label>`).join('')}
+                        </div>`;
+                    }).join('')}
+                </div>`;
+            }
+
+            return `<div class="card" style="padding:14px 16px; margin-bottom:12px; border-left:4px solid ${col};">
+                <div class="mat-head" onclick="toggleAbrirSprint('${sp.id}')">
+                    <div style="flex:1; min-width:0;">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                            <strong style="font-size:15px;">🎓 ${esc(m?.nombre || sp.materiaNombre)}</strong>
+                            <div style="display:flex; gap:5px; align-items:center;">
+                                ${atras ? `<span class="pill pronto">⚠️ ${atras} atras.</span>` : ''}
+                                <span class="pill ${dMesa <= 3 ? 'urgente' : (dMesa <= 14 ? 'pronto' : 'bien')}">${dMesa <= 0 ? '¡Mesa hoy!' : `Faltan ${dMesa}d`}</span>
+                            </div>
+                        </div>
+                        <small>${inicioTxt}Mesa: <b>${fmtFechaCorta(sp.fechaMesa)}</b> · Avance: <b>${ok}/${tot} (${pct}%)</b></small>
+                        <div class="barra-bg" style="margin-top:7px;"><div class="barra-fill" style="width:${pct}%; background:${col};"></div></div>
+                    </div>
+                    <span style="font-size:16px; color:var(--texto-sec); margin-left:4px;">${abierto ? '▴' : '▾'}</span>
                 </div>
-                ${Object.keys(porDia).sort().map(f => {
-                    const esHoy = f === hoy, esAt = f < hoy && porDia[f].some(x => !x.hecho);
-                    return `<div class="sprint-dia ${esHoy ? 'hoy' : (esAt ? 'atrasado' : '')}">
-                        <div class="sprint-dia-head"><span>${esHoy ? '📍 HOY · ' : ''}${fmtFechaDiaSemana(f)}</span>${esAt ? '<span class="pill pronto">Atrasado</span>' : ''}</div>
-                        ${porDia[f].map(t => `<label style="display:flex;align-items:flex-start;gap:8px;margin-top:6px;cursor:pointer;font-size:12.5px;${t.hecho ? 'opacity:0.5;text-decoration:line-through;' : ''}">
-                            <input type="checkbox" class="hoy-check" style="width:18px;height:18px;min-width:18px;" ${t.hecho ? 'checked' : ''} onchange="toggleTareaSprint('${sp.id}','${t.id}')">
-                            <span>
-                                <b style="color:var(--cian);">[${esc(t.fase)}]</b> ${esc(t.titulo)}
-                                ${t.subtitulos?.length ? `<ul class="hoy-subs-mini">${t.subtitulos.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
-                            </span>
-                        </label>`).join('')}
-                    </div>`;
-                }).join('')}
+                ${htmlDetalle}
             </div>`;
         }).join('');
     }
